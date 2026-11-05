@@ -1,6 +1,8 @@
 # nhom-45
 SE373 Đồ án cuối kỳ — Nhóm 45: IELTS Learning Agent
 
+Toàn bộ mã nguồn do AI tạo ra đều được các thành viên trong nhóm đọc và kiểm chứng.
+
 Đã triển khai **bước 1–2 của kế hoạch UC02**: schema, tích hợp ngân hàng đề Academic hiện có,
 cấu hình môi trường, trích rubric, embedding thật, Chroma local và retrieval
 có lọc metadata. Các bước chấm bài, đếm từ, tính band, kiểm evidence với bài làm,
