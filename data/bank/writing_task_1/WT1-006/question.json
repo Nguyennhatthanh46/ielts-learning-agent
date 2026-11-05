@@ -1,0 +1,19 @@
+{
+  "item_id": "WT1-006",
+  "skill": "writing",
+  "question_type": "pie_chart",
+  "topic": "Electricity generation mix",
+  "target_band": 6.0,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-11-01",
+  "content": {
+    "prompt": "The pie charts compare the sources of electricity generated in an island region in 2015 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "title": "Electricity generation in a fictional island region",
+    "assets": {
+      "data": "data.csv",
+      "chart": "chart.png"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "item_id": "WT2-009",
+  "skill": "writing",
+  "question_type": "two_part_question",
+  "topic": "young_adults_and_family_relationships",
+  "target_band": 6.0,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-10-27",
+  "content": {
+    "prompt": "Some young adults choose to live in a different town or city from their parents.\n\nWhy do they make this choice? How does living apart affect their relationship with their parents?"
+  }
+}

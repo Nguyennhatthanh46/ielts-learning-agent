@@ -1,0 +1,16 @@
+.env
+.venv/
+.local/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+tmp/
+docs/ielts_learning_agent.docx
+# Source PDFs and their extracted text are local installation inputs.
+docs/writing_resources/*.pdf
+data/knowledge/*.json
+data/knowledge/*.jsonl
+data/knowledge/*.txt

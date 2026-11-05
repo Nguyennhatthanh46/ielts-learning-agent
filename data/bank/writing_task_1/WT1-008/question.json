@@ -1,0 +1,18 @@
+{
+  "item_id": "WT1-008",
+  "skill": "writing",
+  "question_type": "table",
+  "topic": "Museum attendance",
+  "target_band": 6.0,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-11-01",
+  "content": {
+    "prompt": "The table shows the number of visits to four museums in 2014, 2019 and 2024.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "title": "Visits to four fictional museums",
+    "assets": {
+      "table": "table.csv"
+    }
+  }
+}

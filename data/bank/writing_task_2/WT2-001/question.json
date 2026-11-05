@@ -1,0 +1,14 @@
+{
+  "item_id": "WT2-001",
+  "skill": "writing",
+  "question_type": "opinion",
+  "topic": "education_and_practical_skills",
+  "target_band": 5.5,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-10-27",
+  "content": {
+    "prompt": "Some people believe that secondary schools should teach all students how to repair everyday household items.\n\nTo what extent do you agree or disagree?"
+  }
+}
