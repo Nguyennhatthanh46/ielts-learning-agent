@@ -1,4 +1,5 @@
-# IELTS Learning Agent
+# nhom-45
+SE373 Đồ án cuối kỳ — Nhóm 45: IELTS Learning Agent
 
 Đã triển khai **bước 1–2 của kế hoạch UC02**: schema, tích hợp ngân hàng đề Academic hiện có,
 cấu hình môi trường, trích rubric, embedding thật, Chroma local và retrieval
@@ -133,3 +134,4 @@ Chưa có dữ liệu người học thật hoặc benchmark trong phần triể
 
 Tham chiếu API: [Gemini embeddings](https://ai.google.dev/gemini-api/docs/embeddings),
 [Chroma metadata filtering](https://docs.trychroma.com/docs/querying-collections/metadata-filtering).
+
