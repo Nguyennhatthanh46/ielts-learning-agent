@@ -1,0 +1,7 @@
+The line graph compares the average monthly number of bike-sharing journeys in An Loc, Binh Son and Cam Ha between 2016 and 2024.
+
+Overall, bike sharing became more popular in all three cities. Binh Son recorded the highest figure at the beginning, while Cam Ha had the lowest. By the end of the period, however, Cam Ha had overtaken both of the other cities.
+
+In 2016, Binh Son had 35 journeys per month, compared with 12 in An Loc and only 8 in Cam Ha. An Loc then increased steadily, reaching 20 in 2018 and 32 in 2020. It continued to rise to 48 in 2022 and finished at 60 in 2024.
+
+Cam Ha experienced an even larger increase. Its figure rose from 8 to 15 and then 25 during the first four years. After that, it reached 45 in 2022 and 65 in 2024. In contrast, the number in Binh Son grow from 35 to 38 before falling to 30 in 2020. It recovered to 42 in 2022 and ended at 50, which was the smallest final figure among the three cities.

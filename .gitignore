@@ -8,7 +8,10 @@ __pycache__/
 build/
 dist/
 tmp/
+tests/
+output/
 docs/ielts_learning_agent.docx
+~$*.docx
 # Source PDFs and their extracted text are local installation inputs.
 docs/writing_resources/*.pdf
 data/knowledge/*.json

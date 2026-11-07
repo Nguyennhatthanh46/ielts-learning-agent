@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ielts-learning-agent"
 version = "0.1.0"
-description = "Academic Writing assessment schemas and local rubric retrieval"
+description = "Academic Writing assessment with local rubric retrieval and validated evidence"
 requires-python = ">=3.11"
 dependencies = [
   "pydantic>=2.11,<3",
@@ -20,6 +20,7 @@ dev = ["pytest>=8,<10"]
 
 [project.scripts]
 ielts-rubric = "ielts_agent.ingest:main"
+ielts-assess = "ielts_agent.main:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

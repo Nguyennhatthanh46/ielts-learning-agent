@@ -3,12 +3,11 @@ SE373 Đồ án cuối kỳ — Nhóm 45: IELTS Learning Agent
 
 Toàn bộ mã nguồn do AI tạo ra đều được các thành viên trong nhóm đọc và kiểm chứng.
 
-Dự án hiện hỗ trợ ngân hàng đề IELTS Writing Academic, schema kết quả, trích xuất rubric, tạo embedding bằng Gemini và truy xuất descriptor từ Chroma. Chức năng chấm bài và kiểm chứng kết quả chưa được triển khai.
+Dự án chấm IELTS Academic Writing Task 1/Task 2 bằng Gemini, dùng rubric truy xuất từ Chroma theo metadata. Kết quả qua Structured Output, Pydantic và kiểm chứng evidence/descriptor refs trước khi hiển thị hoặc xuất JSON.
 
 ## Tiến độ
-Đã triển khai bước 1–2 của kế hoạch UC02:
-1. Tạo schema, dùng một đề mỗi Task trong bank hiện có làm ví dụ, cấu hình môi trường và dependency cần thiết.
-2. Trích/duyệt rubric, tạo embedding, lưu Chroma và kiểm retrieval metadata cho cả hai Task.
+Đã hoàn thành các bước triển khai 1–5 của kế hoạch UC02.
+Chưa làm plagiarism, `flags`, benchmark Writing, trace hoặc giao diện nâng cao. Điểm chỉ là ước lượng để luyện tập, chưa được hiệu chuẩn với giám khảo.
 
 ## Cài đặt
 
@@ -20,9 +19,7 @@ python -m venv .venv
 Copy-Item .env.example .env
 ```
 
-Điền `GEMINI_API_KEY` trong `.env`. Các tùy chọn model, embedding, thư mục Chroma, rubric và ngân hàng đề có trong `.env.example`; biến môi trường của process được ưu tiên hơn `.env`.
-
-Có thể dùng `requirements.lock.txt` để cài các phiên bản đã kiểm thử trên Windows.
+Điền `GEMINI_API_KEY` trong `.env`.
 
 ## Chuẩn bị rubric
 
@@ -49,18 +46,24 @@ item = load_item("WT1-001", settings.bank_dir)
 context = retrieve_descriptors(item.test_part, settings)
 ```
 
-## Kiểm tra
+## Chấm bài
+
+Sau khi chuẩn bị index, chạy từ thư mục dự án:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -q --basetemp=tmp\pytest
-.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -X utf8 -m ielts_agent.main --item-id WT1-001 --essay-file examples\task1.txt
+.\.venv\Scripts\python.exe -X utf8 -m ielts_agent.main --item-id WT2-001 --essay-file examples\task2.txt
 ```
 
-Các kiểm thử cần PDF hoặc index sẽ được bỏ qua nếu chưa chuẩn bị dữ liệu.
+- Thay `--essay-file` bằng bài viết UTF-8 và chọn đúng `--item-id` trong `data/bank`. Các bài trong `examples/` chỉ là dữ liệu giả lập.
+- Kết quả JSON được lưu với tên duy nhất trong `output/` thuộc thư mục dự án; thư mục được tạo tự động.
+- JSON có `item_id` và `essay_sha256` để đối chiếu đề và phiên bản bài viết. Hash SHA-256 được tính trên nội dung bài sau khi đọc UTF-8, bỏ BOM nếu có và giữ nguyên ký tự xuống dòng; offsets tính theo Unicode code point trên cùng nội dung đó.
+- Mỗi lần chấm sử dụng quota Gemini API. Điểm chỉ để luyện tập, chưa được hiệu chuẩn với giám khảo và không thay thế điểm IELTS chính thức.
+- Chương trình gọi Gemini hai lần tuần tự: một lần chấm bốn tiêu chí, một lần tìm lỗi ngữ pháp và từ vựng. Mỗi phần có tối đa hai lượt sửa output riêng; nếu vẫn không hợp lệ thì không trả kết quả hoàn chỉnh.
+- Với mỗi lỗi, model cung cấp cụm gốc và ngữ cảnh nguyên văn duy nhất. Code xác định vị trí trên bài gốc, từ chối ngữ cảnh mơ hồ và sắp xếp kết quả theo vị trí. Category chỉ gồm `grammar` và `lexis`.
+
 
 ## Tài liệu
 
 - [Nguồn dữ liệu](docs/data_sources.md)
 - [Kế hoạch triển khai UC02](docs/UC02_implementation_plan.md)
-
-PDF, rubric đã trích, vector và khóa API được giữ local và không đưa vào Git.

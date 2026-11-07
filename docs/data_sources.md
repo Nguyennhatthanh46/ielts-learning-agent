@@ -11,7 +11,7 @@ Các giá trị nguồn/giấy phép của đề ở bảng trên được đọ
 không phải giấy phép hoặc chứng nhận kiểm duyệt do lượt triển khai này cấp thêm.
 Ví dụ chạy dùng `WT1-001` và `WT2-001`; loader đọc được cả 20 đề theo cùng định dạng.
 CSV được lấy từ `content.assets.data` và/hoặc `content.assets.table`; các đề kết hợp
-dùng đủ cả hai file. Không sửa nội dung đề, số liệu hoặc metadata nguồn trong bank.
+dùng đủ cả hai file. Giữ nguyên nội dung đề, số liệu và metadata nguồn; tiêu đề cột CSV được bổ sung đơn vị theo biểu đồ.
 
 Band descriptors và key criteria thuộc IELTS Partners: British Council, IDP IELTS
 và Cambridge University Press & Assessment. Đây không phải dữ liệu CC0/CC BY.

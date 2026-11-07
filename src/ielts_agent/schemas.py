@@ -77,12 +77,31 @@ class Correction(StrictModel):
     original: Text
     suggestion: Text
     reason: Text
-    category: Literal["grammar", "lexis", "cohesion", "task"]
+    category: Literal["grammar", "lexis"]
 
     @model_validator(mode="after")
     def check_change(self) -> Self:
         if self.original == self.suggestion:
             raise ValueError("A correction must change the original text.")
+        return self
+
+
+class CorrectionDraft(Correction):
+    context: Text
+
+
+class CorrectionsDraft(StrictModel):
+    corrections: list[CorrectionDraft]
+
+
+class CorrectionAssessment(Correction):
+    start_char: Annotated[int, Field(ge=0)]
+    end_char: Annotated[int, Field(gt=0)]
+
+    @model_validator(mode="after")
+    def check_span(self) -> Self:
+        if self.end_char - self.start_char != len(self.original):
+            raise ValueError("Correction offsets must span the complete original text.")
         return self
 
 
@@ -97,25 +116,28 @@ def check_criteria(criteria: list[CriterionDraft], task: TaskType | None = None)
 
 class AssessmentDraft(StrictModel):
     criteria: Annotated[list[CriterionDraft], Field(min_length=4, max_length=4)]
-    corrections: list[Correction]
 
     @model_validator(mode="after")
     def check_task_criteria(self) -> Self:
-        check_criteria(self.criteria)   
+        check_criteria(self.criteria)
         return self
 
 
 class WritingAssessment(StrictModel):
+    item_id: Annotated[str, StringConstraints(pattern=r"^WT[12]-\d{3}$")]
+    essay_sha256: Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
     task_type: TaskType
     word_count: Annotated[int, Field(ge=0)]
     criteria: Annotated[list[CriterionAssessment], Field(min_length=4, max_length=4)]
     overall_band: Annotated[float, Field(ge=0, le=9, multiple_of=0.5)]
-    corrections: list[Correction]
+    corrections: list[CorrectionAssessment]
     disclaimer: Literal[DISCLAIMER]
 
     @model_validator(mode="after")
     def check_task_criteria(self) -> Self:
         check_criteria(self.criteria, self.task_type)
+        if not self.item_id.startswith("WT1-" if self.task_type == "task1" else "WT2-"):
+            raise ValueError("The item ID does not match the assessment Task.")
         return self
 
 

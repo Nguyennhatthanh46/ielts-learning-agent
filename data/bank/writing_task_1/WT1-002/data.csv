@@ -1,4 +1,4 @@
-﻿Year,Bathrooms,Kitchens,Gardens
+﻿Year,Bathrooms (litres per household per day),Kitchens (litres per household per day),Gardens (litres per household per day)
 2005,160,70,100
 2010,150,75,90
 2015,140,80,75
