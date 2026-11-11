@@ -4,20 +4,7 @@
 
 Toàn bộ mã nguồn do AI tạo ra đều được các thành viên trong nhóm đọc và kiểm chứng.
 
-Dự án xây dựng ứng dụng Web hỗ trợ tự luyện IELTS Academic cho bốn kỹ năng. Bản demo hiện tại chạy trên CLI và chấm Writing Task 1/2 bằng Gemini, dùng rubric truy xuất theo metadata từ Chroma và kiểm dẫn chứng trước khi xuất kết quả.
-
-## Tài liệu dự án
-
-| Tài liệu | Nội dung |
-| --- | --- |
-| [Đề bài gốc](docs/ielts_learning_agent.docx) | Yêu cầu đồ án. Bản DOCX lưu cục bộ. |
-| [Quy trình phát triển 7 bước](docs/agent_guide/quy_trinh_phat_trien_phan_mem_7_buoc.md) | Cách quản lý yêu cầu, thiết kế và các vòng triển khai. |
-| [Bước 1 · Phân tích yêu cầu](docs/requirements.md) | Phạm vi, bảy use case và tiêu chí chấp nhận. |
-| [Bước 2 · Thiết kế tổng thể](docs/design/architecture.md) | Kiến trúc đích, trách nhiệm module, luồng dữ liệu và mã hiện có. |
-| [Ghi chú triển khai Writing](docs/implementation/writing_assessment.md) | Hợp đồng đang chạy và phần UC-02 chưa đáp ứng. |
-| [Nguồn dữ liệu](docs/data_sources.md) | Xuất xứ, phiên bản, giấy phép và vị trí dữ liệu. |
-
-Tài liệu tham khảo về [Structured Output](docs/agent_guide/Structured_Output_and_Tool_Calling.md), [RAG](docs/agent_guide/RAG_Knowledge_Harness.md) và [Memory](docs/agent_guide/Memory_Context_Engineering_Prompt_Caching.md) nằm trong `docs/agent_guide/`.
+Dự án xây dựng ứng dụng Web hỗ trợ tự luyện IELTS Academic cho bốn kỹ năng. Bản M1 chấm Writing Task 1/2 trên trình duyệt bằng Gemini, truy xuất rubric từ Chroma và kiểm dẫn chứng trước khi trả kết quả. CLI phục vụ demo và kiểm thử hồi quy.
 
 ## Cài đặt
 
@@ -45,6 +32,28 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 Lệnh `index` sử dụng quota Gemini API. Khi đổi nguồn, model hoặc số chiều embedding, cần trích xuất, duyệt và tạo lại index. Rubric phiên bản May 2023 gồm 80 descriptor cho hai Task; truy xuất lấy đủ 10 band cho từng criterion.
 
 Ngân hàng đề trong `data/bank/` gồm 10 đề Task 1 và 10 đề Task 2.
+
+## Chạy demo chấm Writing trên Web
+
+Sau khi chuẩn bị rubric, chạy FastAPI từ thư mục gốc:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn ielts_agent.web:app --host 127.0.0.1 --port 8000
+```
+
+Mở PowerShell thứ hai tại thư mục gốc. Dùng Node.js 22.12+ trong dòng 22 hoặc Node.js 24+.
+
+```powershell
+Set-Location frontend
+npm.cmd ci
+npm.cmd run dev
+```
+
+Mở địa chỉ localhost Vite in ra. Chọn `WT1-001` và dán bài trong `examples/task1.txt`, sau đó thử `WT2-001` với `examples/task2.txt`. Bấm dẫn chứng để đánh dấu đoạn trong bài đã nộp. Liên kết cạnh mỗi trích đoạn mở PDF nguồn tại số trang hiển thị.
+
+Demo M1 chạy trên máy cục bộ, dùng bài giả lập. Mỗi lần chấm qua Web gọi Gemini bằng khóa phía máy chủ.
+
+Từ thư mục gốc, chạy `.\.venv\Scripts\python.exe -m pytest -q web_tests` để kiểm API với model giả lập. Trong `frontend/`, chạy `npm.cmd test` và `npm.cmd run build`.
 
 ## Chạy demo chấm Writing trên CLI
 

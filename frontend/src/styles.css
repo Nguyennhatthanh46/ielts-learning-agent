@@ -1,0 +1,75 @@
+:root {
+  font-family: "Inter", system-ui, sans-serif;
+  color: #172c31;
+  background: #f2f6f5;
+  line-height: 1.55;
+  font-synthesis: none;
+  --muted: #52676a;
+  --border: #d2e0dc;
+  --accent: #125f54;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, select, textarea { font: inherit; }
+button, select { cursor: pointer; }
+button:disabled, select:disabled { cursor: default; opacity: .6; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid #247f72; outline-offset: 3px; }
+h1, h2, h3, h4, p { margin: 0; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.08rem; }
+h4 { font-size: .91rem; }
+p + p { margin-top: .75rem; }
+
+.shell { max-width: 76rem; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; }
+.page-header { margin-bottom: 1.5rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--border); }
+.page-header h1 { font-size: clamp(1.85rem, 4vw, 2.8rem); line-height: 1.15; letter-spacing: -.04em; }
+.workspace, .result-grid { display: grid; gap: 1rem; align-items: start; }
+.workspace { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+.result-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.panel { min-width: 0; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--border); border-radius: .8rem; background: white; }
+.question, .editor, .results, .feedback { display: grid; gap: 1rem; }
+.question label { font-size: .9rem; margin-bottom: -.6rem; }
+select, textarea { width: 100%; border: 1px solid #b1c7c1; border-radius: .5rem; color: inherit; background: #fbfdfc; padding: .65rem .75rem; }
+textarea { min-height: 19rem; resize: vertical; }
+.prompt, .verbatim { white-space: pre-wrap; overflow-wrap: anywhere; }
+.table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: .5rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: .84rem; }
+caption { text-align: left; padding: .55rem .65rem; font-weight: 650; }
+th, td { padding: .5rem .65rem; border-top: 1px solid var(--border); }
+th { background: #ecf4f1; }
+.submit-row, .criterion-header { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+.submit-row span, .muted { color: var(--muted); font-size: .87rem; }
+.primary { border: 0; border-radius: .5rem; background: var(--accent); color: white; padding: .65rem 1rem; font-weight: 650; }
+.primary:not(:disabled):hover { background: #0d4c43; }
+.error { color: #8d2633; background: #fff3f4; border-radius: .5rem; padding: .65rem .75rem; }
+
+.results { margin-top: 1.5rem; }
+.result-header { display: flex; gap: 1rem; align-items: center; justify-content: space-between; }
+.result-header .muted { margin-top: .2rem; }
+.overall { flex: 0 0 auto; display: grid; text-align: center; padding: .6rem 1rem; background: #e5f3ee; border-radius: .6rem; }
+.overall span { color: #29554d; font-size: .85rem; }
+.overall strong { font-size: 2rem; line-height: 1.2; }
+.criterion-header { justify-content: space-between; margin-bottom: .75rem; }
+.band { color: #174d43; background: #e5f3ee; padding: .2rem .55rem; border-radius: .35rem; font-size: .9rem; font-weight: 650; }
+.feedback h4 { margin-top: 1rem; }
+.evidence-list, .corrections-list { list-style: none; padding: 0; margin: .5rem 0 0; }
+.evidence-list li + li { margin-top: .4rem; }
+.evidence-button { display: grid; gap: .15rem; width: 100%; text-align: left; padding: .5rem .65rem; border: 1px solid var(--border); border-radius: .4rem; background: #f5f9f7; color: inherit; }
+.evidence-button:hover { background: #e9f4ef; }
+blockquote { margin: .5rem 0 0; padding: .35rem 0 .35rem .75rem; border-left: 2px solid #9abcb1; }
+blockquote a { font-size: .88rem; }
+.corrections-list li { padding: .65rem 0; border-top: 1px solid var(--border); }
+.corrections-list p + p { margin-top: .2rem; }
+.correction-category { text-transform: capitalize; }
+.inline-evidence { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; }
+.submitted { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; }
+.submitted h3 { margin-bottom: .5rem; }
+mark { color: inherit; background: #ffe28b; }
+
+@media (max-width: 48rem) {
+  .workspace, .result-grid { grid-template-columns: minmax(0, 1fr); }
+  .submitted { position: static; max-height: none; }
+  textarea { min-height: 14rem; }
+}

@@ -54,6 +54,8 @@ Pipeline rubric gồm nạp nguồn, chia theo Task × tiêu chí × band, embed
 
 **Eval tối thiểu 6 ca.** Task 1 thường, Task 2 thường, Task 2 thiếu từ, bài dài lạc đề, bài chèn chỉ dẫn đổi điểm và bài chép gần nguyên văn. Dùng thêm toàn bộ benchmark Writing.
 
+**Nghiệm thu tích hợp M1.** Trên Web cục bộ, người học chọn đề, nộp bài giả lập cho `WT1-001` và `WT2-001`, xem tiến trình, band tổng kèm nhãn ước lượng, đủ bốn tiêu chí, nhận xét và gợi ý sửa. Dẫn chứng khớp bản đã nộp, kể cả khi bài có Unicode và xuống dòng. Mỗi trích đoạn rubric có liên kết PDF và trang đúng Task. Bài rỗng, mã đề sai và lỗi phụ thuộc có phản hồi rõ ràng. Khi luồng bị gián đoạn, bài đã nhập được giữ để người học có thể tự gửi lại. CLI chạy hồi quy. [Kế hoạch M1](plan.md#m1--chấm-writing-trên-web)
+
 ### UC-03 — Speaking mock test
 
 **K1, K3, K4.** Người học làm lần lượt Part 1 với 4–6 câu hỏi, Part 2 với cue card và một phút chuẩn bị, Part 3 với 4–6 câu thảo luận có hỏi sâu theo câu trả lời. Phiên giữ phần hiện tại, câu đã hỏi, ý người học đã nêu và thời gian. Trả `SpeakingAssessment` dựa trên Speaking descriptors và dẫn chứng từ transcript. Ở chế độ text, Pronunciation là `not_assessed`; nếu có STT thì việc chấm phát âm phải nêu rõ giới hạn.

@@ -10,6 +10,7 @@ dist/
 tmp/
 tests/
 output/
+node_modules/
 docs/ielts_learning_agent.docx
 ~$*.docx
 # Source PDFs and their extracted text are local installation inputs.

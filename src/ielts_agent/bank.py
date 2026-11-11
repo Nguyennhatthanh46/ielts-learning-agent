@@ -8,6 +8,10 @@ from pathlib import Path
 from .schemas import Submission, TaskData, WritingContent, WritingItem
 
 
+class ItemNotFound(ValueError):
+    """The requested item does not exist in the bank."""
+
+
 def load_item(item_id: str, bank_dir: Path) -> WritingItem:
     match = re.fullmatch(r"WT([12])-\d{3}", item_id)
     if not match:
@@ -16,7 +20,9 @@ def load_item(item_id: str, bank_dir: Path) -> WritingItem:
     directory = bank_dir / f"writing_task_{task_number}" / item_id
     path = directory / "question.json"
     if not path.is_file():
-        raise ValueError(f"Unknown writing item ID: {item_id}")
+        if directory.is_dir():
+            raise ValueError(f"Missing question.json for {item_id}.")
+        raise ItemNotFound(f"Unknown writing item ID: {item_id}")
     payload = json.loads(path.read_text(encoding="utf-8-sig"))
     if payload.get("item_id") != item_id:
         raise ValueError("The bank directory and item ID do not match.")

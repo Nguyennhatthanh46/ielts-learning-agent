@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import chromadb
 from chromadb.config import Settings as ChromaSettings
 
-from .config import COLLECTION_NAME, RUBRIC_VERSION, Settings
+from .config import COLLECTION_NAME, DESCRIPTORS_URL, RUBRIC_VERSION, Settings
 from .rubric import DescriptorChunk
 from .schemas import TaskType, criteria_for_task
 
@@ -70,6 +70,8 @@ def retrieve_descriptors(task: TaskType, settings: Settings) -> DescriptorContex
                 chunk = DescriptorChunk.model_validate(fields | {"text": document})
                 if chunk.chunk_id != row_id or chunk.test_part != task or chunk.criterion != criterion:
                     raise RubricError("A retrieved descriptor has inconsistent identity or scope.")
+                if chunk.source_url != DESCRIPTORS_URL:
+                    raise RubricError("The descriptor source URL does not match the configured PDF.")
                 found.append(chunk)
             if {chunk.band for chunk in found} != set(range(10)):
                 raise RubricError(f"Band rows are missing or duplicated for {task}/{criterion}.")

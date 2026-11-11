@@ -5,6 +5,8 @@ import hashlib
 import math
 import re
 from collections.abc import Callable, Sequence
+from dataclasses import dataclass
+from typing import Literal
 
 from google import genai
 from google.genai import types
@@ -13,13 +15,20 @@ from pydantic import ValidationError
 from .bank import load_submission
 from .config import Settings
 from .retrieval import DescriptorContext, retrieve_descriptors
-from .schemas import DISCLAIMER, AssessmentDraft, CorrectionsDraft, WritingAssessment, WritingItem
+from .schemas import DISCLAIMER, AssessmentDraft, CorrectionsDraft, Submission, WritingAssessment, WritingItem
 from .validators import resolve_correction, resolve_evidence, validate_assessment
 from .writing_prompts import CORRECTION_INSTRUCTION, build_system_instruction
 
 
 class AssessmentError(RuntimeError):
     """The application could not produce a complete, validated assessment."""
+
+
+@dataclass(frozen=True)
+class AssessmentProgress:
+    stage: Literal["retrieving_rubric", "generating", "validating", "repairing"]
+    phase: Literal["scoring", "corrections"] | None = None
+    attempt: int | None = None
 
 
 def count_words(essay_text: str) -> int:
@@ -98,22 +107,44 @@ def assess_writing(
 ) -> WritingAssessment:
     progress("Checking submission and question.")
     item, submission = load_submission(item_id, essay_text, settings.bank_dir)
+
+    def report(event: AssessmentProgress) -> None:
+        if event.stage == "retrieving_rubric":
+            progress(f"Counted {count_words(submission.essay_text)} words. Retrieving rubric.")
+            return
+        name = "assessment" if event.phase == "scoring" else "corrections"
+        if event.stage == "repairing":
+            progress(f"Repairing {name} ({event.attempt - 1}/2).")
+        else:
+            progress(f"{event.stage.capitalize()} {name}.")
+
+    result, _ = assess_submission(item, submission, settings, report)
+    progress("Assessment completed.")
+    return result
+
+
+def assess_submission(
+    item: WritingItem, submission: Submission, settings: Settings,
+    progress: Callable[[AssessmentProgress], None],
+) -> tuple[WritingAssessment, DescriptorContext]:
+    """Assess a loaded submission and return the exact context used to validate it."""
     if not settings.api_key:
         raise AssessmentError("GEMINI_API_KEY is required to assess writing.")
-    progress(f"Counted {count_words(submission.essay_text)} words. Retrieving rubric.")
+    progress(AssessmentProgress("retrieving_rubric"))
     context = retrieve_descriptors(item.test_part, settings)
     payload = build_prompt(item, submission.essay_text, context)
     with genai.Client(
         api_key=settings.api_key,
         http_options=types.HttpOptions(timeout=120000, retry_options=types.HttpRetryOptions(attempts=1)),
     ) as client:
-        def generate_validated(name, instruction, schema, request, validate):
+        def generate_validated(phase: Literal["scoring", "corrections"], instruction, schema, request, validate):
+            name = "assessment" if phase == "scoring" else "corrections"
             config = types.GenerateContentConfig(
                 system_instruction=instruction, response_mime_type="application/json",
                 response_json_schema=schema.model_json_schema(), max_output_tokens=8192,
             )
-            for attempt in range(3):
-                progress(f"Generating {name}." if attempt == 0 else f"Repairing {name} ({attempt}/2).")
+            for attempt in range(1, 4):
+                progress(AssessmentProgress("generating" if attempt == 1 else "repairing", phase, attempt))
                 try:
                     response = client.models.generate_content(
                         model=settings.model_id, contents=json.dumps(request, ensure_ascii=True), config=config,
@@ -129,7 +160,7 @@ def assess_writing(
                 raw = response.text
                 if not raw or not raw.strip():
                     raise AssessmentError(f"Gemini returned an empty {name}.")
-                progress(f"Validating {name}.")
+                progress(AssessmentProgress("validating", phase, attempt))
                 try:
                     draft = schema.model_validate_json(raw, strict=True)
                     return validate(draft)
@@ -142,7 +173,7 @@ def assess_writing(
                     else:
                         errors = [{"field": name, "message": str(exc)}]
                     request["repair_data"] = {"previous_draft": raw, "validation_errors": errors}
-                    if attempt == 2:
+                    if attempt == 3:
                         detail = "; ".join(f"{error['field']}: {error['message']}" for error in errors)
                         raise AssessmentError(f"{name.capitalize()} validation failed after two repair attempts. {detail}") from exc
             raise AssertionError("The bounded generation loop must return or raise.")
@@ -152,7 +183,7 @@ def assess_writing(
             return draft
 
         draft = generate_validated(
-            "assessment", build_system_instruction(item.test_part), AssessmentDraft, payload,
+            "scoring", build_system_instruction(item.test_part), AssessmentDraft, payload,
             validate_scoring,
         )
         result = generate_validated(
@@ -160,5 +191,4 @@ def assess_writing(
             {"essay_text": submission.essay_text},
             lambda corrections: assemble_assessment(draft, submission.essay_text, context, corrections, item_id=item.item_id),
         )
-        progress("Assessment completed.")
-        return result
+        return result, context
