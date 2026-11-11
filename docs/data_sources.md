@@ -1,5 +1,7 @@
 # Nguồn dữ liệu và cách sử dụng
 
+Bảng dưới đây ghi các nguồn đang có trong repository hoặc được tải về lúc cài đặt. Nhu cầu dữ liệu của cả bảy UC nằm trong [yêu cầu hệ thống](requirements.md#dữ-liệu-và-nguồn).
+
 | Dữ liệu | Nguồn | Phiên bản và sử dụng |
 |---|---|---|
 | Writing Band Descriptors | [IELTS Partners](https://ielts.org/cdn/ielts-guides/ielts-writing-band-descriptors.pdf) | Pin May 2023; chỉ lấy phần Academic và quy tắc dùng chung |
@@ -21,3 +23,4 @@ khác cần sự cho phép của chủ sở hữu. Không phân phối lại PDF
 vector trong repository công khai. Script `python -m ielts_agent.ingest download`
 tải bản nguồn chính thức về máy khi cần; các file đã có không bị ghi đè.
 
+Bài viết trong [examples](../examples/) là dữ liệu giả lập để chạy CLI, chưa có điểm chuẩn. Các nguồn Speaking, Reading/Listening, corpus kiểm đạo văn, ghi chú ngôn ngữ và benchmark cần được bổ sung cùng thông tin quyền sử dụng trước khi dùng cho chức năng tương ứng.
