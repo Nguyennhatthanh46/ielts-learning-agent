@@ -1,6 +1,6 @@
 # Thiết kế tổng thể IELTS Learning Agent
 
-Thiết kế hướng tới ứng dụng Web cho UC-01 đến UC-07 trong [yêu cầu hệ thống](../requirements.md). Trình duyệt giao tiếp với tầng Web phía máy chủ, nơi các luồng nghiệp vụ Python dùng SQLite cục bộ và LangGraph cho workflow có trạng thái. Phần [hiện trạng repository](#hiện-trạng-repository) mô tả bản demo CLI chấm Writing.
+Thiết kế hướng tới ứng dụng Web cho UC-01 đến UC-07 trong [yêu cầu hệ thống](../requirements.md). Trình duyệt giao tiếp với tầng Web phía máy chủ, nơi các luồng nghiệp vụ Python dùng SQLite cục bộ và LangGraph cho workflow có trạng thái.
 
 ## Kiến trúc đích
 
@@ -111,6 +111,8 @@ Spike về checkpoint và kiểm quyền thuộc các mốc triển khai sau. Fr
 | Mã hoặc thư mục | Trách nhiệm đang có |
 | --- | --- |
 | `src/ielts_agent/main.py` | Demo CLI nhận bài UTF-8 và mã đề, hiển thị kết quả, ghi JSON tên duy nhất. |
+| `src/ielts_agent/web.py` và `frontend/` | Web chọn đề, nộp bài, hiển thị tiến trình JSON Lines, hàng chờ duyệt và kết quả Writing có liên kết PDF rubric. |
+| `src/ielts_agent/writing_store.py` và `writing_workflow.py` | Tài khoản, phiên, lượt Writing, báo cáo tuần và audit trong SQLite. LangGraph lưu điểm dừng để giáo viên duyệt và công bố. |
 | `src/ielts_agent/assessment.py` và `writing_prompts.py` | Điều phối chấm và sửa lỗi, dựng payload, gọi Gemini, tính điểm bằng code. Chỉ dẫn Gemini nằm riêng trong `writing_prompts.py`. |
 | `src/ielts_agent/schemas.py` và `validators.py` | Hợp đồng Pydantic và kiểm tra evidence, tham chiếu, trích đoạn rubric và vị trí sửa. |
 | `src/ielts_agent/bank.py` | Đọc 20 đề Writing và CSV khai báo. |
@@ -118,4 +120,4 @@ Spike về checkpoint và kiểm quyền thuộc các mốc triển khai sau. Fr
 | `src/ielts_agent/config.py` | Cấu hình môi trường và vị trí dữ liệu. |
 | `data/`, `examples/`, `tests/` | Đề Writing, bài giả lập và kiểm thử cục bộ. |
 
-UC-02 đang có luồng Writing tối thiểu cho hai Task. Kết quả hiện tại chỉ gợi ý lỗi `grammar` và `lexis`; kiểm đạo văn, cờ, quy tắc lạc đề, benchmark và trace vẫn là khoảng trống. UC-01 và UC-03 đến UC-07 chưa có luồng chạy. SQLite, LangGraph, tài khoản, duyệt và kho lịch sử trong sơ đồ là thiết kế đích. [Ghi chú triển khai Writing](../implementation/writing_assessment.md) ghi chi tiết hợp đồng hiện hành.
+UC-02 đang có luồng Writing tối thiểu cho hai Task trên Web và CLI. M2 đã triển khai duyệt Writing và báo cáo tuần của UC-07. Kiểm đạo văn, cờ, quy tắc lạc đề và benchmark thuộc M4. M3 thiết kế luồng UC-04 dùng lại Web, phiên và SQLite của M1–M2. [Hiện trạng M1](../implementation/m1_writing_web.md) · [Hiện trạng M2](../implementation/m2_writing_review.md) · [Thiết kế M3](m3_reading_listening.md)

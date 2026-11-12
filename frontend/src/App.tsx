@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { getItem, getItems, submitAssessment } from "./api.ts";
-import type { Item, ItemSummary, ProgressEvent, ResultEvent, Table, TaskType } from "./api.ts";
-import { AssessmentResult } from "./AssessmentResult.tsx";
+import { getItem, getItems, getSession, login, logout, submitAssessment } from "./api.ts";
+import type { Item, ItemSummary, ProgressEvent, Session, Table, TaskType } from "./api.ts";
+import { PracticePanel } from "./PracticePanel.tsx";
+import { ReviewPanel } from "./ReviewPanel.tsx";
+import { WritingChart } from "./WritingChart.tsx";
 
 const tasks: Record<TaskType, string> = { task1: "Task 1", task2: "Task 2" };
 
@@ -32,7 +34,7 @@ function DataTable({ table, caption }: { table: Table; caption: string }) {
   );
 }
 
-export function App() {
+function WritingForm({ onFinished }: { onFinished: () => void }) {
   const [items, setItems] = useState<ItemSummary[]>([]);
   const [itemId, setItemId] = useState("");
   const [item, setItem] = useState<Item | null>(null);
@@ -42,7 +44,6 @@ export function App() {
   const [pending, setPending] = useState(false);
   const [progress, setProgress] = useState("");
   const [assessmentError, setAssessmentError] = useState("");
-  const [completed, setCompleted] = useState<{ result: ResultEvent; essay: string } | null>(null);
   const activeSubmission = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -68,12 +69,12 @@ export function App() {
   useEffect(() => () => activeSubmission.current?.abort(), []);
 
   function selectItem(id: string) {
+    if (id === itemId) return;
     setItemId(id);
     setItem(null);
     setItemError("");
     setAssessmentError("");
     setProgress("");
-    setCompleted(null);
   }
 
   async function assess(event: FormEvent<HTMLFormElement>) {
@@ -81,17 +82,15 @@ export function App() {
     if (activeSubmission.current || !item || item.item_id !== itemId || !essay.trim()) return;
     const controller = new AbortController();
     activeSubmission.current = controller;
-    const submittedEssay = essay;
     setPending(true);
     setProgress("Submitting your essay…");
     setAssessmentError("");
-    setCompleted(null);
     try {
-      const result = await submitAssessment(itemId, submittedEssay, (event) => {
+      await submitAssessment(itemId, essay, (event) => {
         setProgress(progressMessage(event));
       }, controller.signal);
-      setCompleted({ result, essay: submittedEssay });
-      setProgress("Assessment ready.");
+      setEssay("");
+      setProgress("Submitted for teacher review.");
     } catch (error) {
       if (!controller.signal.aborted) {
         setProgress("");
@@ -99,16 +98,15 @@ export function App() {
       }
     } finally {
       activeSubmission.current = null;
-      setPending(false);
+      if (!controller.signal.aborted) {
+        setPending(false);
+        onFinished();
+      }
     }
   }
 
   return (
-    <main className="shell">
-      <header className="page-header">
-        <h1>IELTS Writing Practice</h1>
-      </header>
-      <div className="workspace">
+    <div className="workspace">
         <section className="panel question" aria-labelledby="question-title">
           <h2 id="question-title">Question</h2>
           <label htmlFor="item">Choose a writing question</label>
@@ -129,7 +127,11 @@ export function App() {
           {item && (
             <>
               <p className="prompt">{item.prompt_text}</p>
-              {item.task_data?.data && <DataTable table={item.task_data.data} caption="Chart data" />}
+              {item.task_data?.data && (
+                <WritingChart table={item.task_data.data} questionType={item.question_type} title={item.title}>
+                  <DataTable table={item.task_data.data} caption="Chart data" />
+                </WritingChart>
+              )}
               {item.task_data?.table && <DataTable table={item.task_data.table} caption="Table data" />}
             </>
           )}
@@ -146,8 +148,119 @@ export function App() {
           </div>
           {assessmentError && <p className="error" role="alert">{assessmentError}</p>}
         </form>
-      </div>
-      {completed && <AssessmentResult result={completed.result} essay={completed.essay} />}
-    </main>
+    </div>
+  );
+}
+
+export function App() {
+  const [session, setSession] = useState<Session | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [refresh, setRefresh] = useState(0);
+  const [hash, setHash] = useState(window.location.hash);
+  const practice = session?.role === "learner" && /^#practice(?:\/[^/]+)?$/.test(hash);
+  const practiceAttemptId = practice ? hash.split("/")[1] : undefined;
+
+  useEffect(() => {
+    const updateHash = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", updateHash);
+    return () => window.removeEventListener("hashchange", updateHash);
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    getSession(controller.signal).then(setSession).catch((failure: Error) => {
+      if (!controller.signal.aborted) setError(failure.message);
+    }).finally(() => {
+      if (!controller.signal.aborted) setLoading(false);
+    });
+    return () => controller.abort();
+  }, []);
+
+  async function signIn(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    setBusy(true);
+    setError("");
+    try {
+      setSession(await login(String(form.get("username")), String(form.get("password"))));
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : "Could not sign in.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function signOut() {
+    setBusy(true);
+    setError("");
+    try {
+      await logout();
+      setSession(null);
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : "Could not sign out.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <>
+      <header className="site-header">
+        <div className="shell topbar">
+          <div className="brand">
+            <span className="brand-mark" aria-hidden="true">IA</span>
+            <span>IELTS Learning Agent</span>
+          </div>
+          {session?.role === "learner" && (
+            <nav className="practice-nav" aria-label="Learner workspace">
+              <a href="#writing" aria-current={practice ? undefined : "page"}>Writing</a>
+              <a href="#practice" aria-current={practice ? "page" : undefined}>Practice</a>
+            </nav>
+          )}
+          {session && <div className="account">
+            <span>{session.username}</span>
+            <button type="button" className="secondary" disabled={busy} onClick={signOut}>Sign out</button>
+          </div>}
+        </div>
+      </header>
+      <main className="shell main-content">
+        {session && error && <p className="error" role="alert">{error}</p>}
+        {loading ? <p role="status">Checking session…</p> : session ? (
+          <div key={session.id}>
+            {!practiceAttemptId && <header className="workspace-heading">
+              <h1>{practice ? "Reading & Listening" : session.role === "learner" ? "Writing practice" : "Writing review"}</h1>
+              {practice ? <p>Choose an exercise from the bank or generate one by topic and target band.</p>
+                : session.role === "learner" ? <p>Choose a question and submit your essay for teacher review.</p>
+                  : <p>Review submissions from your class before publishing their results.</p>}
+            </header>}
+            {practice ? <PracticePanel attemptId={practiceAttemptId} /> : (
+              <>
+                {session.role === "learner" && <WritingForm onFinished={() => setRefresh((value) => value + 1)} />}
+                <ReviewPanel role={session.role} refresh={refresh} />
+              </>
+            )}
+          </div>
+        ) : (
+          <form className="panel login" onSubmit={signIn}>
+            <header className="workspace-heading">
+              <h1>Sign in</h1>
+              <p>Use your learner or teacher account.</p>
+            </header>
+            {error && <p className="error" role="alert">{error}</p>}
+            <div className="field">
+              <label htmlFor="username">Username</label>
+              <input id="username" name="username" autoComplete="username" required />
+            </div>
+            <div className="field">
+              <label htmlFor="password">Password</label>
+              <input id="password" name="password" type="password" autoComplete="current-password" required />
+            </div>
+            <button className="primary" type="submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+          </form>
+        )}
+      </main>
+    </>
   );
 }

@@ -4,7 +4,7 @@ M1 đưa luồng Writing hiện có lên trình duyệt. Người học chọn �
 
 ## Phạm vi và thành phần
 
-Backend dùng **FastAPI** trong package Python hiện có. Frontend dùng **React, Vite và TypeScript** trong `frontend/`. Vite chuyển tiếp `/api` tới FastAPI khi chạy demo cục bộ. Giao diện M1 có một trang và một ô văn bản. Chọn đề Task 1 hiển thị số liệu từ CSV theo thứ tự cột gốc. [Vite server.proxy](https://vite.dev/config/server-options.html#server-proxy)
+Backend dùng **FastAPI** trong package Python hiện có. Frontend dùng **React, Vite và TypeScript** trong `frontend/`. Vite chuyển tiếp `/api` tới FastAPI khi chạy demo cục bộ. Giao diện M1 có một trang và một ô văn bản. Web vẽ biểu đồ Task 1 từ CSV và giữ bảng số liệu để đối chiếu theo thứ tự cột gốc. [Vite server.proxy](https://vite.dev/config/server-options.html#server-proxy)
 
 FastAPI chịu trách nhiệm đọc bank, xác thực yêu cầu và gọi bộ chấm. React giữ bản văn đã gửi, hiển thị tiến trình và kết quả trong phiên trang. M1 đọc bank và Chroma hiện có. Tài khoản, lưu lượt làm, SQLite, checkpoint và duyệt điểm thuộc M2. Benchmark, đạo văn và các cờ còn thiếu thuộc M4.
 
@@ -13,7 +13,7 @@ FastAPI chịu trách nhiệm đọc bank, xác thực yêu cầu và gọi bộ
 | Endpoint | Đầu vào | Kết quả |
 | --- | --- | --- |
 | `GET /api/writing/items` | Không có | JSON `{items: [{item_id, task_type, label}]}`. `task_type` là `task1` hoặc `task2`. Sắp theo mã đề. Label lấy từ tiêu đề nếu có, dùng chủ đề nếu thiếu. |
-| `GET /api/writing/items/{item_id}` | Mã đề dạng `WT1-001` hoặc `WT2-001` | JSON `{item_id, task_type, prompt_text, task_data}`. Task 1 trả bảng `data` và/hoặc `table` dạng `{columns: string[], rows: string[][]}`. Task 2 trả `task_data: null`. |
+| `GET /api/writing/items/{item_id}` | Mã đề dạng `WT1-001` hoặc `WT2-001` | JSON `{item_id, task_type, question_type, title, prompt_text, task_data}`. Task 1 trả bảng `data` và/hoặc `table` dạng `{columns: string[], rows: string[][]}`. Web dùng `question_type` và `data` để vẽ biểu đồ. Task 2 trả `task_data: null`. |
 | `POST /api/writing/assessments` | JSON `{item_id: string, essay_text: string}` | Luồng `application/jsonl` khi yêu cầu hợp lệ. Mỗi dòng là một sự kiện UTF-8. Lỗi trước khi mở luồng trả JSON theo bảng lỗi. |
 
 Server kiểm kiểu dữ liệu và từ chối trường thừa. `item_id` phải đúng mẫu `^WT[12]-[0-9]{3}$` và tồn tại trong bank. `essay_text` cần có ít nhất một ký tự không phải khoảng trắng. Kiểm bài rỗng mà không cắt khoảng trắng của bản hợp lệ. Nội dung được chấm, băm và tính vị trí trên đúng chuỗi nhận từ JSON. Task lấy từ đề đã nạp.

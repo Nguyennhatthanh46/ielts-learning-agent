@@ -1,0 +1,229 @@
+{
+  "skill": "listening",
+  "topic": "urban_transport",
+  "target_band": 5.0,
+  "item_id": "LS-001",
+  "title": "City Station Cycle Hire Enquiry",
+  "text": "Officer: Good morning, Greenways Bike Hire at Central Station. How can I help you today?\nCaller: Hello there. I'm arriving at Central Station tomorrow morning on the train from Northwood, and I was wondering about renting a bicycle for the day.\nOfficer: Certainly! We have several options depending on what sort of riding you plan to do around the city.\nCaller: Mostly just travelling between a few meetings downtown, and maybe a gentle ride along the river path later in the afternoon.\nOfficer: In that case, our standard city hybrid bike would be ideal. It comes with seven gears and a comfortable padded seat.\nCaller: That sounds perfect. Do you also provide safety equipment, or should I bring my own?\nOfficer: Every rental automatically includes a safety helmet and a heavy-duty cable lock at no extra cost. We also supply a fluorescent vest if you think you might be riding after dark.\nCaller: I might be out until seven in the evening, so the vest would be very sensible. What are your opening times?\nOfficer: The desk opens at six in the morning and we close at eight in the evening every weekday. On weekends, we open slightly later at seven in the morning.\nCaller: Great, eight o'clock gives me plenty of time. How much is the daily rental fee?\nOfficer: For the standard hybrid, the full-day rate is fifteen pounds. If you decide to take an electric bike instead, that costs twenty-two pounds.\nCaller: Fifteen pounds is very reasonable, so I'll stick with the standard hybrid. Do I need to pay a security deposit beforehand?\nOfficer: Yes, we require a refundable deposit of thirty pounds when you collect the bicycle. You can pay that by card or cash, and it is returned immediately once the bike is checked back in.\nCaller: Understood. What documents do I need to bring along to complete the hire form?\nOfficer: You will need to show a valid photo ID, such as a passport or driver's licence, and a recent utility bill confirming your home address.\nCaller: Ah, I am staying at a hotel in the city for the week. Would a hotel booking confirmation work?\nOfficer: Yes, that is completely acceptable as proof of temporary residence. Just show it on your mobile phone.\nCaller: Wonderful. Is there somewhere safe on the bike to keep a small bag while cycling?\nOfficer: Yes, all our hybrids are fitted with a front basket that can easily hold a briefcase or a small backpack.\nCaller: That is very handy. If I get a flat tyre during the day, do you provide assistance?\nOfficer: We certainly do. Every bike frame has a sticker with our mobile emergency helpline. If you have mechanical trouble anywhere within the city zone, our repair technician will meet you within thirty minutes to swap the bike.\nCaller: That gives me great peace of mind. Can I reserve one right now for tomorrow morning at nine?\nOfficer: Absolutely. Could I take your full name and contact number to start the booking?\nCaller: Yes, of course. My name is David Mitchell, and my number is 07700 900342.\nOfficer: Thank you, Mr Mitchell. I have held a hybrid bike for you for nine o'clock tomorrow. Just pop by the desk near platform four when you exit the train.",
+  "questions": [
+    {
+      "question_id": "q1",
+      "kind": "true_false_not_given",
+      "prompt": "The caller has to pay extra money to hire a safety helmet.",
+      "options": null,
+      "max_words": null,
+      "answer": "false",
+      "evidence_span": {
+        "quote": "Every rental automatically includes a safety helmet and a heavy-duty cable lock at no extra cost.",
+        "start_char": 715,
+        "end_char": 812
+      }
+    },
+    {
+      "question_id": "q2",
+      "kind": "true_false_not_given",
+      "prompt": "At weekends, the hire desk opens at seven in the morning.",
+      "options": null,
+      "max_words": null,
+      "answer": "true",
+      "evidence_span": {
+        "quote": "On weekends, we open slightly later at seven in the morning.",
+        "start_char": 1106,
+        "end_char": 1166
+      }
+    },
+    {
+      "question_id": "q3",
+      "kind": "true_false_not_given",
+      "prompt": "Electric bikes are currently more popular with tourists than standard hybrid bikes.",
+      "options": null,
+      "max_words": null,
+      "answer": "not_given",
+      "evidence_span": null
+    },
+    {
+      "question_id": "q4",
+      "kind": "multiple_choice",
+      "prompt": "What is the cost of renting the standard hybrid bicycle for one full day?",
+      "options": [
+        {
+          "id": "A",
+          "text": "15 pounds"
+        },
+        {
+          "id": "B",
+          "text": "22 pounds"
+        },
+        {
+          "id": "C",
+          "text": "30 pounds"
+        }
+      ],
+      "max_words": null,
+      "answer": "A",
+      "evidence_span": {
+        "quote": "For the standard hybrid, the full-day rate is fifteen pounds.",
+        "start_char": 1264,
+        "end_char": 1325
+      }
+    },
+    {
+      "question_id": "q5",
+      "kind": "multiple_choice",
+      "prompt": "How can the customer pay the security deposit?",
+      "options": [
+        {
+          "id": "A",
+          "text": "by bank transfer"
+        },
+        {
+          "id": "B",
+          "text": "by card or cash"
+        },
+        {
+          "id": "C",
+          "text": "only by credit card"
+        }
+      ],
+      "max_words": null,
+      "answer": "B",
+      "evidence_span": {
+        "quote": "You can pay that by card or cash, and it is returned immediately once the bike is checked back in.",
+        "start_char": 1628,
+        "end_char": 1726
+      }
+    },
+    {
+      "question_id": "q6",
+      "kind": "multiple_choice",
+      "prompt": "What did the officer agree the caller could present instead of a utility bill?",
+      "options": [
+        {
+          "id": "A",
+          "text": "a train ticket"
+        },
+        {
+          "id": "B",
+          "text": "an employer letter"
+        },
+        {
+          "id": "C",
+          "text": "a hotel booking confirmation"
+        }
+      ],
+      "max_words": null,
+      "answer": "C",
+      "evidence_span": {
+        "quote": "Yes, that is completely acceptable as proof of temporary residence.",
+        "start_char": 2071,
+        "end_char": 2138
+      }
+    },
+    {
+      "question_id": "q7",
+      "kind": "multiple_choice",
+      "prompt": "Where can the caller store a small bag on the bike?",
+      "options": [
+        {
+          "id": "A",
+          "text": "in a rear pannier"
+        },
+        {
+          "id": "B",
+          "text": "in a front basket"
+        },
+        {
+          "id": "C",
+          "text": "under the seat"
+        }
+      ],
+      "max_words": null,
+      "answer": "B",
+      "evidence_span": {
+        "quote": "Yes, all our hybrids are fitted with a front basket that can easily hold a briefcase or a small backpack.",
+        "start_char": 2273,
+        "end_char": 2378
+      }
+    },
+    {
+      "question_id": "q9",
+      "kind": "sentence_completion",
+      "prompt": "A technician will arrive within thirty minutes to ___ the bike if there is a mechanical issue.",
+      "options": null,
+      "max_words": 1,
+      "answer": "swap",
+      "evidence_span": {
+        "quote": "If you have mechanical trouble anywhere within the city zone, our repair technician will meet you within thirty minutes to swap the bike.",
+        "start_char": 2564,
+        "end_char": 2701
+      }
+    },
+    {
+      "question_id": "q10",
+      "kind": "sentence_completion",
+      "prompt": "The caller should visit the desk situated near ___ when exiting the train.",
+      "options": null,
+      "max_words": 2,
+      "answer": "platform four",
+      "evidence_span": {
+        "quote": "Just pop by the desk near platform four when you exit the train.",
+        "start_char": 3069,
+        "end_char": 3133
+      }
+    }
+  ],
+  "question_type": [
+    "multiple_choice",
+    "sentence_completion",
+    "true_false_not_given"
+  ],
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-11-12T04:14:20.124404Z",
+  "generator_model": "gemini-3.8-flash",
+  "solver_model": "gemini-3.8-flash",
+  "prompt_version": "practice-2",
+  "verification": {
+    "run_id": "d27f1809-f028-4f47-8b70-29840f848d96",
+    "attempt": 1,
+    "questions": {
+      "q1": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q2": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q3": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q4": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q5": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q6": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q7": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q9": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q10": {
+        "rules": "passed",
+        "solver": "passed"
+      }
+    }
+  }
+}

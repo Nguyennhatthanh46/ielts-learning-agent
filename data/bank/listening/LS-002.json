@@ -1,0 +1,233 @@
+{
+  "skill": "listening",
+  "topic": "environment",
+  "target_band": 5.5,
+  "item_id": "LS-002",
+  "title": "Community Seed Exchange Volunteer Briefing",
+  "text": "Good morning, everyone, and welcome to the community hall for our volunteer orientation. As you know, our annual Green Meadow Seed Exchange takes place this coming Saturday. The primary goal of this initiative is to protect local biodiversity by encouraging residents to cultivate traditional, non-commercial plant varieties in their backyards. Last year, we focused mainly on culinary herbs, but this season we are shifting our efforts toward heirloom vegetables and native wildflowers that sustain local pollinator populations.\n\nNow, let me explain how the venue will be arranged on the day. The main hall will be divided into three operational zones. In the reception area near the entrance, volunteers will welcome visitors and check their registration cards. Please note that entry is free for all attendees, but we do ask people to register so we can track attendance figures accurately. Beside the reception, visitors will find our information desk, where they can collect printed guides explaining how to store and sow different types of seeds properly.\n\nMoving further inside, the central section of the hall is dedicated to the actual seed swap tables. Here, gardeners bring excess seeds from their own harvests and trade them for varieties they would like to try. To avoid confusion, seeds must be handed in clean paper envelopes rather than plastic bags. Plastic traps moisture, which often causes premature mould growth. Our team of sorting volunteers will inspect each donation to verify that the packets display clear labels showing the plant variety, date collected, and harvest location.\n\nIn the rear section of the hall, we will host several brief demonstration workshops throughout the afternoon. Our local horticulturist, Elena Gomez, has agreed to give practical talks on organic soil management and natural pest deterrents. Her presentations will run every forty minutes starting from one o'clock. We need two volunteers to assist Elena by handing out sample compost tubs and managing seating so the aisles do not become overcrowded.\n\nSafety and refreshments are also important points to cover today. The emergency exits are clearly indicated by illuminated green signs above the double doors at either side of the hall, and our first-aid kit is kept behind the reception counter. As for food, the community centre has kindly provided a break room down the corridor on your left. Volunteers can take turns having lunch there, and hot tea, coffee, and fruit will be available free of charge all day.\n\nFinally, let us discuss the packing up procedure when the event closes at five o'clock. Any leftover seeds that are not claimed during the swap will not be thrown away. Instead, we have arranged to donate them directly to the local primary school for their educational vegetable garden. Before anyone leaves, all tables must be wiped clean and folding chairs stacked against the east wall. Thank you so much for offering your time to make our community greener.",
+  "questions": [
+    {
+      "question_id": "q1",
+      "kind": "true_false_not_given",
+      "prompt": "The main focus of this year's seed exchange is culinary herbs.",
+      "options": null,
+      "max_words": null,
+      "answer": "false",
+      "evidence_span": {
+        "quote": "Last year, we focused mainly on culinary herbs, but this season we are shifting our efforts toward heirloom vegetables and native wildflowers",
+        "start_char": 345,
+        "end_char": 486
+      }
+    },
+    {
+      "question_id": "q2",
+      "kind": "true_false_not_given",
+      "prompt": "Visitors must pay an admission fee at the entrance.",
+      "options": null,
+      "max_words": null,
+      "answer": "false",
+      "evidence_span": {
+        "quote": "Please note that entry is free for all attendees, but we do ask people to register",
+        "start_char": 764,
+        "end_char": 846
+      }
+    },
+    {
+      "question_id": "q3",
+      "kind": "true_false_not_given",
+      "prompt": "Most of the volunteers have participated in the event before.",
+      "options": null,
+      "max_words": null,
+      "answer": "not_given",
+      "evidence_span": null
+    },
+    {
+      "question_id": "q4",
+      "kind": "true_false_not_given",
+      "prompt": "Plastic bags are discouraged because they can lead to mould forming on seeds.",
+      "options": null,
+      "max_words": null,
+      "answer": "true",
+      "evidence_span": {
+        "quote": "Plastic traps moisture, which often causes premature mould growth.",
+        "start_char": 1367,
+        "end_char": 1433
+      }
+    },
+    {
+      "question_id": "q5",
+      "kind": "multiple_choice",
+      "prompt": "What must be written on the seed packets brought by visitors?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The expected date of germination"
+        },
+        {
+          "id": "B",
+          "text": "The place where the harvest occurred"
+        },
+        {
+          "id": "C",
+          "text": "The recommended retail price"
+        }
+      ],
+      "max_words": null,
+      "answer": "B",
+      "evidence_span": {
+        "quote": "Our team of sorting volunteers will inspect each donation to verify that the packets display clear labels showing the plant variety, date collected, and harvest location.",
+        "start_char": 1434,
+        "end_char": 1604
+      }
+    },
+    {
+      "question_id": "q6",
+      "kind": "multiple_choice",
+      "prompt": "How often will Elena Gomez hold her gardening presentations?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Every thirty minutes"
+        },
+        {
+          "id": "B",
+          "text": "Every forty minutes"
+        },
+        {
+          "id": "C",
+          "text": "Every sixty minutes"
+        }
+      ],
+      "max_words": null,
+      "answer": "B",
+      "evidence_span": {
+        "quote": "Her presentations will run every forty minutes starting from one o'clock.",
+        "start_char": 1846,
+        "end_char": 1919
+      }
+    },
+    {
+      "question_id": "q7",
+      "kind": "multiple_choice",
+      "prompt": "Where will unclaimed seeds go after the event finishes?",
+      "options": [
+        {
+          "id": "A",
+          "text": "To a primary school"
+        },
+        {
+          "id": "B",
+          "text": "To a local market"
+        },
+        {
+          "id": "C",
+          "text": "To a commercial nursery"
+        }
+      ],
+      "max_words": null,
+      "answer": "A",
+      "evidence_span": {
+        "quote": "Instead, we have arranged to donate them directly to the local primary school for their educational vegetable garden.",
+        "start_char": 2691,
+        "end_char": 2808
+      }
+    },
+    {
+      "question_id": "q8",
+      "kind": "sentence_completion",
+      "prompt": "Visitors can pick up useful guides at the ___ beside the reception area.",
+      "options": null,
+      "max_words": 2,
+      "answer": "information desk",
+      "evidence_span": {
+        "quote": "Beside the reception, visitors will find our information desk, where they can collect printed guides",
+        "start_char": 894,
+        "end_char": 994
+      }
+    },
+    {
+      "question_id": "q9",
+      "kind": "sentence_completion",
+      "prompt": "Volunteers helping Elena will distribute containers of ___ to attendees.",
+      "options": null,
+      "max_words": 1,
+      "answer": "compost",
+      "evidence_span": {
+        "quote": "We need two volunteers to assist Elena by handing out sample compost tubs",
+        "start_char": 1920,
+        "end_char": 1993
+      }
+    },
+    {
+      "question_id": "q10",
+      "kind": "sentence_completion",
+      "prompt": "In an emergency, volunteers can find the ___ located behind the reception counter.",
+      "options": null,
+      "max_words": 2,
+      "answer": "first-aid kit",
+      "evidence_span": {
+        "quote": "our first-aid kit is kept behind the reception counter.",
+        "start_char": 2247,
+        "end_char": 2302
+      }
+    }
+  ],
+  "question_type": [
+    "multiple_choice",
+    "sentence_completion",
+    "true_false_not_given"
+  ],
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-11-12T04:14:49.155335Z",
+  "generator_model": "gemini-3.8-flash",
+  "solver_model": "gemini-3.8-flash",
+  "prompt_version": "practice-2",
+  "verification": {
+    "run_id": "6f483012-0066-47ef-a10a-8fcd9b20e139",
+    "attempt": 1,
+    "questions": {
+      "q1": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q2": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q3": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q4": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q5": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q6": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q7": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q8": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q9": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q10": {
+        "rules": "passed",
+        "solver": "passed"
+      }
+    }
+  }
+}

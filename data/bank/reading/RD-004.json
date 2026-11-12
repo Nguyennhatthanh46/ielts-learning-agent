@@ -1,0 +1,241 @@
+{
+  "skill": "reading",
+  "topic": "urban_transport",
+  "target_band": 6.5,
+  "item_id": "RD-004",
+  "title": "Bicycle Parking Solutions for Modern Transit Hubs",
+  "text": "In the fictional metropolitan region of Oakhaven, regional planners have long grappled with the challenges of integrating private transport with suburban rail networks. As commuter numbers surged over the past decade, train stations faced severe congestion around entrance plazas. A major factor was the haphazard leaving of bicycles by daily travellers attempting to catch morning express trains. To address this mounting urban transit issue, the local transport authority selected two intermediate stations—Ellerby and Highfield—to pilot contrasting approaches to bicycle storage: an automated subterranean silo and a staffed multi-level pavilion.\n\nAt Ellerby Station, engineers opted for a fully automated underground facility called the CycloVault. The system relies on a robotic elevator mechanism installed within a 15-metre-deep vertical shaft directly below the station concourse. Commuters wheel their bicycles into an entry booth at ground level, swipe a pre-loaded transit card, and step back as automated mechanical clamps grip the front wheel. The bicycle is then rapidly transferred down into a honeycomb of steel racking bays. The entire retrieval process takes approximately twenty-five seconds, allowing passengers to quickly access their transport upon returning in the evening.\n\nAdvocates of the CycloVault point to its impressive spatial efficiency and high security. Because the bikes are stored entirely underground in a sealed, climate-controlled environment, theft and vandalism have been reduced to zero since operations began. Furthermore, the small surface footprint of the entry kiosks freed up pedestrian space that was previously clogged with rusted metal racks. However, the system is not without significant drawbacks. Construction required expensive deep excavation into complex sandstone formations, and ongoing maintenance of the hydraulic lift machinery demands specialized technicians whose call-out fees represent a considerable drain on municipal funds.\n\nAdditionally, the CycloVault imposes rigid mechanical limitations on the types of bicycles it can accept. The robotic gripping arms are calibrated strictly for conventional commuter bicycles with standard wheel diameters between 26 and 28 inches. Cargo bikes, recumbents, and models equipped with wide baskets or child seats cannot be processed by the machinery. This technological inflexibility has alienated parents and courier workers who rely on non-standard frames, forcing some commuters to revert to securing their gear to street furniture adjacent to the station perimeter.\n\nIn contrast, the approach adopted at Highfield Station emphasizes human oversight and modular surface architecture. Designers there erected the Cycle Haven, a two-storey timber-and-glass pavilion constructed adjacent to the eastern platform. The building features gentle access ramps and wide aisles that lead to double-decker parking racks. Unlike Ellerby’s automated silo, the Cycle Haven is staffed throughout operating hours by customer service attendants. These workers manage turnstile admissions, assist cyclists who struggle with heavy lifting onto the upper tiers, and perform minor mechanical adjustments such as tire inflation and brake checks.\n\nThe staffing model at Highfield has generated unexpected social and economic benefits. The presence of personnel has almost eliminated opportunistic crime while fostering a supportive commuter culture. A dedicated workshop corner within the structure even hosts free weekend maintenance seminars taught by municipal volunteers. From an infrastructural standpoint, the timber pavilion was significantly cheaper to construct than Ellerby's underground shaft, requiring no specialized subterranean drilling and utilizing renewable regional materials that match the town's historical architectural character.\n\nNevertheless, the Highfield model poses distinct operational challenges, primarily centered on recurrent labour costs. While capital expenditure was low, funding permanent staff wages requires an annual municipal subsidy that may prove unsustainable during fiscal downturns. Furthermore, the human-operated pavilion requires a substantial plot of land. While Highfield possessed surplus railway yard space that could be repurposed, regional planners acknowledge that similar surface-level designs cannot be replicated at dense urban stations where vacant real estate commands exorbitant commercial prices.\n\nAfter eighteen months of testing, comparative surveys reveal high commuter satisfaction at both locations, yet each serves distinct transit needs. Urban planners now propose a hybrid model for future station refurbishments across the Oakhaven network. This proposed compromise envisions automated underground storage units dedicated exclusively to standard frames, paired with smaller, unstaffed secure cages at surface level for oversized cargo bikes. By balancing mechanical efficiency with practical accommodation, the transit authority hopes to establish a sustainable blueprint for suburbs adapting to green transit.",
+  "questions": [
+    {
+      "question_id": "q1",
+      "kind": "true_false_not_given",
+      "prompt": "Vandalism of bicycles has completely ceased at Ellerby Station since the CycloVault began operating.",
+      "options": null,
+      "max_words": null,
+      "answer": "true",
+      "evidence_span": {
+        "quote": "theft and vandalism have been reduced to zero since operations began.",
+        "start_char": 1483,
+        "end_char": 1552
+      }
+    },
+    {
+      "question_id": "q2",
+      "kind": "true_false_not_given",
+      "prompt": "Local sandstone conditions made the construction of the CycloVault take longer than originally planned.",
+      "options": null,
+      "max_words": null,
+      "answer": "not_given",
+      "evidence_span": null
+    },
+    {
+      "question_id": "q3",
+      "kind": "true_false_not_given",
+      "prompt": "The Cycle Haven at Highfield Station was built entirely out of imported metal components.",
+      "options": null,
+      "max_words": null,
+      "answer": "false",
+      "evidence_span": {
+        "quote": "utilizing renewable regional materials that match the town's historical architectural character.",
+        "start_char": 3742,
+        "end_char": 3838
+      }
+    },
+    {
+      "question_id": "q4",
+      "kind": "true_false_not_given",
+      "prompt": "Staff at Highfield Station charge commuters an additional fee for tire inflation.",
+      "options": null,
+      "max_words": null,
+      "answer": "not_given",
+      "evidence_span": null
+    },
+    {
+      "question_id": "q5",
+      "kind": "multiple_choice",
+      "prompt": "What main limitation of the CycloVault is discussed in the fourth paragraph?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It frequently suffers electrical breakdowns during rush hours."
+        },
+        {
+          "id": "B",
+          "text": "It cannot accommodate bicycles that have non-standard dimensions."
+        },
+        {
+          "id": "C",
+          "text": "It requires users to undergo extensive registration procedures."
+        },
+        {
+          "id": "D",
+          "text": "It fails to prevent damage to bike components during storage."
+        }
+      ],
+      "max_words": null,
+      "answer": "B",
+      "evidence_span": {
+        "quote": "The robotic gripping arms are calibrated strictly for conventional commuter bicycles with standard wheel diameters between 26 and 28 inches.",
+        "start_char": 2100,
+        "end_char": 2240
+      }
+    },
+    {
+      "question_id": "q6",
+      "kind": "multiple_choice",
+      "prompt": "According to the passage, the primary ongoing expense associated with the Highfield facility is",
+      "options": [
+        {
+          "id": "A",
+          "text": "specialized subterranean drilling contracts."
+        },
+        {
+          "id": "B",
+          "text": "the upkeep of complex hydraulic lift machinery."
+        },
+        {
+          "id": "C",
+          "text": "the salaries required to employ on-site attendants."
+        },
+        {
+          "id": "D",
+          "text": "commercial rental fees for railway land."
+        }
+      ],
+      "max_words": null,
+      "answer": "C",
+      "evidence_span": {
+        "quote": "While capital expenditure was low, funding permanent staff wages requires an annual municipal subsidy that may prove unsustainable during fiscal downturns.",
+        "start_char": 3959,
+        "end_char": 4114
+      }
+    },
+    {
+      "question_id": "q7",
+      "kind": "multiple_choice",
+      "prompt": "Why might the Highfield pavilion design be difficult to build at other transit hubs?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It demands a considerable amount of available ground area."
+        },
+        {
+          "id": "B",
+          "text": "Local volunteers are reluctant to teach maintenance classes."
+        },
+        {
+          "id": "C",
+          "text": "Most commuters prefer interacting with automated kiosks."
+        },
+        {
+          "id": "D",
+          "text": "Building materials such as timber are increasingly scarce."
+        }
+      ],
+      "max_words": null,
+      "answer": "A",
+      "evidence_span": {
+        "quote": "Furthermore, the human-operated pavilion requires a substantial plot of land.",
+        "start_char": 4115,
+        "end_char": 4192
+      }
+    },
+    {
+      "question_id": "q8",
+      "kind": "sentence_completion",
+      "prompt": "The storage structure built at Highfield Station is a two-storey timber-and-glass ___ located near the platform.",
+      "options": null,
+      "max_words": 1,
+      "answer": "pavilion",
+      "evidence_span": {
+        "quote": "Designers there erected the Cycle Haven, a two-storey timber-and-glass pavilion constructed adjacent to the eastern platform.",
+        "start_char": 2693,
+        "end_char": 2818
+      }
+    },
+    {
+      "question_id": "q9",
+      "kind": "sentence_completion",
+      "prompt": "The presence of on-site workers has practically prevented instances of ___ at the Highfield facility.",
+      "options": null,
+      "max_words": 2,
+      "answer": "opportunistic crime",
+      "evidence_span": {
+        "quote": "The presence of personnel has almost eliminated opportunistic crime while fostering a supportive commuter culture.",
+        "start_char": 3321,
+        "end_char": 3435
+      }
+    },
+    {
+      "question_id": "q10",
+      "kind": "sentence_completion",
+      "prompt": "For future hub upgrades, regional planners intend to implement a ___ that blends both approaches.",
+      "options": null,
+      "max_words": 2,
+      "answer": "hybrid model",
+      "evidence_span": {
+        "quote": "Urban planners now propose a hybrid model for future station refurbishments across the Oakhaven network.",
+        "start_char": 4594,
+        "end_char": 4698
+      }
+    }
+  ],
+  "question_type": [
+    "multiple_choice",
+    "sentence_completion",
+    "true_false_not_given"
+  ],
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-11-12T04:12:29.182011Z",
+  "generator_model": "gemini-3.8-flash",
+  "solver_model": "gemini-3.8-flash",
+  "prompt_version": "practice-2",
+  "verification": {
+    "run_id": "a92ac929-745e-4174-93ce-36ec33fdcf0c",
+    "attempt": 1,
+    "questions": {
+      "q1": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q2": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q3": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q4": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q5": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q6": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q7": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q8": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q9": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q10": {
+        "rules": "passed",
+        "solver": "passed"
+      }
+    }
+  }
+}

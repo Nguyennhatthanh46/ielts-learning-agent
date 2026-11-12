@@ -1,0 +1,246 @@
+{
+  "skill": "listening",
+  "topic": "study_work",
+  "target_band": 6.5,
+  "item_id": "LS-005",
+  "title": "Heritage Centre Exhibition Planning",
+  "text": "Instructor: Come in, Mark. Let's look over your preparations for the upcoming maritime display at the Westbury Heritage Centre.\n\nTrainee: Thanks, Karen. I've finished the initial outline, but I'm still deciding how to arrange the main gallery.\n\nInstructor: Right. Remember, our primary audience will be local schoolchildren and visiting families, so the layout must be easy to navigate.\n\nTrainee: Absolutely. Originally, I thought about organizing the artefacts chronologically, starting with early wooden fishing boats, but now I think grouping them by trade activities would tell a clearer story.\n\nInstructor: That makes sense. It highlights the everyday lives of the harbor workers. What about the interactive elements?\n\nTrainee: I've planned an audio station near the entrance where visitors can hear recorded interviews from retired dockworkers.\n\nInstructor: Good. Just make sure the recordings aren't too long. Three minutes per clip is usually the limit for keeping people engaged.\n\nTrainee: I'll edit them down. I also wanted to ask about the protective cases. The storage room has some older glass cabinets, but they look quite scratched.\n\nInstructor: Don't use those. We've just received a budget grant to rent modern acrylic display units. They offer much better visibility and security.\n\nTrainee: That's a relief. I was worried they would detract from the rarer ship models.\n\nInstructor: Speaking of fragile items, how are you handling the navigation journals from the eighteenth century?\n\nTrainee: The archivist suggested keeping the ambient light low, so I've requested specialized fiber-optic spotlights that don't emit heat.\n\nInstructor: Perfect. Have you coordinated with the volunteer guides yet?\n\nTrainee: Not yet. I'm meeting them on Thursday to run through the floor plan and distribute the information sheets.\n\nInstructor: Excellent. Be sure to remind them that guided tours should not exceed forty minutes, otherwise the gallery gets congested.\n\nTrainee: Noted. What should we do regarding promotional signage outside the building?\n\nInstructor: The town council only approved temporary banners along the railings. We aren't permitted to place sandwich boards on the pavement.\n\nTrainee: Okay, I'll contact the print shop this afternoon to get those banners produced.\n\nInstructor: Make sure you give them our official logo file, which is saved on the shared drive under marketing assets.\n\nTrainee: Will do. Finally, what about the feedback collection?\n\nInstructor: Instead of paper forms, we want visitors to use the digital tablet mounted by the exit door.\n\nTrainee: That will certainly save time compiling the survey results later.\n\nInstructor: Exactly. Let's meet again next Tuesday to inspect the final installation before opening day.\n\nTrainee: I'll bring a printed floor plan so we can walk through the gallery together.\n\nInstructor: Good idea. We can make any last adjustments before the doors open.",
+  "questions": [
+    {
+      "question_id": "q1",
+      "kind": "true_false_not_given",
+      "prompt": "Mark originally intended to arrange the artefacts in chronological order.",
+      "options": null,
+      "max_words": null,
+      "answer": "true",
+      "evidence_span": {
+        "quote": "Originally, I thought about organizing the artefacts chronologically, starting with early wooden fishing boats",
+        "start_char": 409,
+        "end_char": 519
+      }
+    },
+    {
+      "question_id": "q2",
+      "kind": "true_false_not_given",
+      "prompt": "The recorded interviews at the audio station have already been edited to three minutes.",
+      "options": null,
+      "max_words": null,
+      "answer": "false",
+      "evidence_span": {
+        "quote": "Three minutes per clip is usually the limit for keeping people engaged.\n\nTrainee: I'll edit them down.",
+        "start_char": 917,
+        "end_char": 1019
+      }
+    },
+    {
+      "question_id": "q3",
+      "kind": "true_false_not_given",
+      "prompt": "The heritage centre plans to hire a professional photographer for opening day.",
+      "options": null,
+      "max_words": null,
+      "answer": "not_given",
+      "evidence_span": null
+    },
+    {
+      "question_id": "q4",
+      "kind": "multiple_choice",
+      "prompt": "Why will the exhibition use rented acrylic display units instead of the old glass cabinets?",
+      "options": [
+        {
+          "id": "A",
+          "text": "They were donated free of charge by the council."
+        },
+        {
+          "id": "B",
+          "text": "They provide superior security and viewing quality."
+        },
+        {
+          "id": "C",
+          "text": "They are much lighter and easier to transport."
+        }
+      ],
+      "max_words": null,
+      "answer": "B",
+      "evidence_span": {
+        "quote": "We've just received a budget grant to rent modern acrylic display units. They offer much better visibility and security.",
+        "start_char": 1178,
+        "end_char": 1298
+      }
+    },
+    {
+      "question_id": "q5",
+      "kind": "multiple_choice",
+      "prompt": "What limitation has been set for the volunteer-led tours?",
+      "options": [
+        {
+          "id": "A",
+          "text": "They must have no more than ten visitors per group."
+        },
+        {
+          "id": "B",
+          "text": "They should only run during the morning hours."
+        },
+        {
+          "id": "C",
+          "text": "They must not last longer than forty minutes."
+        }
+      ],
+      "max_words": null,
+      "answer": "C",
+      "evidence_span": {
+        "quote": "Be sure to remind them that guided tours should not exceed forty minutes, otherwise the gallery gets congested.",
+        "start_char": 1856,
+        "end_char": 1967
+      }
+    },
+    {
+      "question_id": "q6",
+      "kind": "multiple_choice",
+      "prompt": "What type of outdoor promotion did the council authorize?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Temporary banners fixed to the railings"
+        },
+        {
+          "id": "B",
+          "text": "Sandwich boards placed on the public pavement"
+        },
+        {
+          "id": "C",
+          "text": "Posters displayed in nearby shop windows"
+        }
+      ],
+      "max_words": null,
+      "answer": "A",
+      "evidence_span": {
+        "quote": "The town council only approved temporary banners along the railings.",
+        "start_char": 2068,
+        "end_char": 2136
+      }
+    },
+    {
+      "question_id": "q7",
+      "kind": "multiple_choice",
+      "prompt": "How will visitor feedback be collected at the exhibition?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Via printed feedback slips"
+        },
+        {
+          "id": "B",
+          "text": "Through a digital tablet near the exit"
+        },
+        {
+          "id": "C",
+          "text": "By verbal questions from the guides"
+        }
+      ],
+      "max_words": null,
+      "answer": "B",
+      "evidence_span": {
+        "quote": "Instead of paper forms, we want visitors to use the digital tablet mounted by the exit door.",
+        "start_char": 2486,
+        "end_char": 2578
+      }
+    },
+    {
+      "question_id": "q8",
+      "kind": "sentence_completion",
+      "prompt": "To protect historical journals from heat damage, Mark requested ___ spotlights.",
+      "options": null,
+      "max_words": 1,
+      "answer": "fiber-optic",
+      "evidence_span": {
+        "quote": "The archivist suggested keeping the ambient light low, so I've requested specialized fiber-optic spotlights that don't emit heat.",
+        "start_char": 1511,
+        "end_char": 1640
+      }
+    },
+    {
+      "question_id": "q9",
+      "kind": "sentence_completion",
+      "prompt": "Mark plans to give guides copies of the ___ during their Thursday meeting.",
+      "options": null,
+      "max_words": 2,
+      "answer": "information sheets",
+      "evidence_span": {
+        "quote": "I'm meeting them on Thursday to run through the floor plan and distribute the information sheets.",
+        "start_char": 1734,
+        "end_char": 1831
+      }
+    },
+    {
+      "question_id": "q10",
+      "kind": "sentence_completion",
+      "prompt": "The trainee must retrieve the centre's official ___ from the shared drive.",
+      "options": null,
+      "max_words": 2,
+      "answer": "logo file",
+      "evidence_span": {
+        "quote": "Make sure you give them our official logo file, which is saved on the shared drive under marketing assets.",
+        "start_char": 2302,
+        "end_char": 2408
+      }
+    }
+  ],
+  "question_type": [
+    "multiple_choice",
+    "sentence_completion",
+    "true_false_not_given"
+  ],
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-11-12T05:09:59.588744Z",
+  "generator_model": "gemini-3.8-flash",
+  "solver_model": "gemini-3.8-flash",
+  "prompt_version": "practice-3",
+  "verification": {
+    "run_id": "b61645ae-a56a-403b-a0bd-cd82d737c178",
+    "attempt": 1,
+    "questions": {
+      "q1": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q2": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q3": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q4": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q5": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q6": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q7": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q8": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q9": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q10": {
+        "rules": "passed",
+        "solver": "passed"
+      }
+    }
+  }
+}

@@ -70,12 +70,12 @@ Pipeline rubric gồm nạp nguồn, chia theo Task × tiêu chí × band, embed
 
 ### UC-04 — Sinh bài Reading và Listening có kiểm chứng
 
-**K2, K7.** Người học chọn kỹ năng, chủ đề và band mục tiêu. Skill bắt buộc `reading-item-generation` sinh bài đọc hoặc script, câu hỏi, đáp án và dẫn chứng. Kiểm tra quy tắc trước, sau đó dùng solver độc lập với đáp án gốc. Câu bất đồng phải được đánh dấu, sinh lại hoặc loại. Nếu loại quá 20% câu, sinh lại cả bài tối đa hai lần rồi báo lỗi.
+**K2, K7.** Người học chọn kỹ năng, chủ đề và band mục tiêu. Skill bắt buộc `reading-item-generation` sinh bài đọc hoặc script, câu hỏi, đáp án và dẫn chứng. Kiểm tra quy tắc trước, sau đó dùng solver độc lập với đáp án gốc. Câu bất đồng phải được đánh dấu, sinh lại hoặc loại. Nếu loại quá 20% câu, sinh lại cả bài tối đa hai lần rồi báo lỗi. Trong Web, bài Listening có audio từ script đã kiểm với tối đa hai người nói. Transcript chỉ xuất hiện sau khi người học xác nhận nộp.
 
 1. 100% bài đưa cho người học qua cả hai lớp kiểm tra và có trace. Lớp quy tắc kiểm đáp án Completion nguyên văn và đúng giới hạn từ, vị trí evidence hợp lệ và câu Not Given không có dẫn chứng khẳng định/phủ định trực tiếp.
 2. Trên ít nhất 40 câu có đáp án do người kiểm, phát hiện ít nhất 85% câu cài đáp án sai và loại nhầm tối đa 15% câu đúng.
 3. 100% bài đúng độ dài 600–900 từ với Reading, 400–700 từ với Listening, có 8–13 câu và ít nhất ba dạng câu hỏi.
-4. Bài mới không vượt ngưỡng trùng lặp đã công bố với ngân hàng đề.
+4. Bài mới không vượt ngưỡng trùng lặp đã công bố với ngân hàng đề. M3 chặn văn bản trùng toàn phần trong cùng kỹ năng sau khi thống nhất Unicode và dấu xuống dòng.
 5. Mỗi bài được lưu với `source=llm_generated_verified`, model, phiên bản prompt và kết quả kiểm.
 
 **Eval tối thiểu 5 ca.** Reading đủ dạng, Listening Completion giới hạn hai từ, câu T/F/NG có đáp án sai, Completion quá giới hạn từ, và chủ đề không phù hợp được từ chối hoặc thay thế.
@@ -151,5 +151,5 @@ Báo cáo các chỉ số trong mục 6.2 của đề bài. Writing/Speaking/h�
 ## Các điểm cần chốt trước thiết kế chi tiết
 
 - Xác nhận cách áp dụng giới hạn câu Listening khi nghiệm thu ngân hàng đề. Đối chiếu với giảng viên cách tính ngân sách sửa output UC-02 nếu tiêu chí được áp dụng cho toàn bộ kết quả.
-- Nhóm cần công bố quy tắc lên/xuống độ khó và dừng ở UC-01, giới hạn lượt ở UC-03, ngưỡng trùng lặp ở UC-02/04, quy tắc đánh dấu cần duyệt ở UC-07 và thời hạn lưu giữ ở UC-05. Các giá trị này chưa được ấn định trong đề bài.
+- Nhóm cần công bố quy tắc lên/xuống độ khó và dừng ở UC-01, giới hạn lượt ở UC-03, ngưỡng trùng lặp ở UC-02, quy tắc đánh dấu cần duyệt ở UC-07 và thời hạn lưu giữ ở UC-05. Các giá trị này chưa được ấn định trong đề bài.
 - Xác minh nguồn, quyền sử dụng và nhãn người chấm cho các tập chuẩn. Giới hạn chi phí và độ trễ cần được xác nhận sau khi có số đo trên luồng thực tế.

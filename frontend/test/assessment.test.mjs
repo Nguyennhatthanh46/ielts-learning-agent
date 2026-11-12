@@ -16,10 +16,12 @@ function stream(...events) {
 
 test("decodes progress and UTF-8 content split across network chunks", async () => {
   const progress = { type: "progress", stage: "retrieving_rubric" };
-  const result = { type: "result", assessment: { comment: "Bài viết 🚲" } };
+  const result = { type: "pending_review", status: "pending_review", attempt_id: "test-attempt" };
   const received = [];
   assert.deepEqual(await readAssessment(stream(progress, result), (event) => received.push(event)), result);
   assert.deepEqual(received, [progress]);
+  const error = { type: "error", error: { code: "assessment_failed", message: "Bài viết 🚲" } };
+  await assert.rejects(readAssessment(stream(progress, error), () => {}), /Bài viết 🚲/);
 });
 
 test("reports interruption when the response ends before the terminal event", async () => {
@@ -32,7 +34,7 @@ test("reports interruption when the response ends before the terminal event", as
 test("reports the API error and rejects events after a terminal result", async () => {
   const error = { type: "error", error: { code: "assessment_failed", message: "Could not assess." } };
   await assert.rejects(readAssessment(stream(error), () => {}), /Could not assess/);
-  await assert.rejects(readAssessment(stream({ type: "result" }, error), () => {}), /interrupted/);
+  await assert.rejects(readAssessment(stream({ type: "pending_review" }, error), () => {}), /interrupted/);
 });
 
 test("locates Python code-point offsets with emoji and CRLF", () => {

@@ -1,0 +1,245 @@
+{
+  "skill": "reading",
+  "topic": "study_work",
+  "target_band": 6.0,
+  "item_id": "RD-005",
+  "title": "The Art of the Repair Journal",
+  "text": "Nestled in an industrial quarter of the city, the Oakhaven Mechanical Workshop presents an unusual sight in the modern vocational landscape. While most contemporary technical academies rely almost exclusively on digital diagnostic tablets and automated schematics, Oakhaven insists that every apprentice maintain a handwritten, illustrated notebook. These bound volumes, filled with pencil sketches, technical diagrams, and detailed commentary, are considered central to the learning experience. Master technician Clara Vance, who established the training scheme twelve years ago, believes that the physical act of drawing an intricate mechanism forces a trainee to look far more carefully at how distinct components interact than merely glancing at a screen.\n\nThe workshop focuses on restoring antique clocks, mid-century sewing machines, and early industrial gearboxes. These historic mechanisms frequently lack manufacturer manuals or standardized replacement parts, meaning standard repair protocols cannot easily be applied. When an apprentice takes apart a damaged mechanism, they must document each stage of disassembly. This involves sketching the spatial orientation of cogs, labeling tension springs, and noting visible signs of stress or wear. By recording these details manually, trainees build an intimate mental map of the machine before any cleaning or retooling begins, drastically reducing the likelihood of errors during reassembly.\n\nEducational researchers have recently taken an interest in Oakhaven's pedagogical methods. Dr. Julian Reyes, an expert in cognitive development and vocational pedagogy, spent six months observing the apprentices. He discovered that trainees who maintained rigorous sketches demonstrated superior spatial reasoning and diagnostic intuition compared to those studying in paperless environments. Drawing by hand, Dr. Reyes notes, activates specific neural pathways linked to memory retention and problem analysis. Furthermore, the slow pace demanded by traditional drafting prevents apprentices from rushing through the assessment phase, encouraging a habit of deliberate observation that serves them well when encountering unfamiliar machinery.\n\nAside from personal cognition, the illustrated notebooks serve a vital collaborative function within the workshop. In traditional trade settings, specialized techniques are often retained solely in the heads of senior craftspeople, risking the permanent loss of knowledge when someone leaves or retires. At Oakhaven, completed notebooks are cataloged in a shared reference library. If a junior mechanic encounters an uncommon lock mechanism or an obsolete hydraulic valve, they can retrieve older journals produced by former students. These pages contain frank notes about past mistakes and unconventional adjustments, offering practical guidance that published manuals rarely provide.\n\nFor the apprentices themselves, keeping a notebook can initially feel like an unnecessary chore. Many enter the workshop accustomed to instantaneous smartphone photos and online video demonstrations. Nineteen-year-old apprentice Marcus Thorne admits that he was initially frustrated by the policy. He found it tedious to measure gear teeth with calipers and reproduce their contours on paper when a digital snapshot took only a fraction of a second. However, after mistakenly installing a backward escapement wheel on his first pocket watch—an error he spent three full days troubleshooting—he recognized that a hasty photograph had failed to capture the slight bevel on the component's reverse side.\n\nTo help newcomers overcome these initial hurdles, Oakhaven incorporates basic technical drafting and cross-hatching into its introductory curriculum. Trainees are not expected to produce fine art; instead, the emphasis is entirely on structural clarity and accurate proportions. Weekly critique sessions allow instructors to evaluate not only the mechanical repairs themselves, but also the clarity of the documentation. Clara Vance reviews the notebooks regularly, grading them on whether a colleague could recreate the repair using only the drawn diagrams and written steps. If an illustration is ambiguous, the apprentice must redo it before returning the restored machine to the client.\n\nThis deliberate synthesis of craft and documentation also yields surprising professional advantages for graduates. Employers in high-precision sectors, such as aerospace engineering, medical equipment servicing, and specialized robotics, have begun actively recruiting from Oakhaven. Recruiters emphasize that while digital literacy can easily be taught on the job, the habits of patience, meticulous record-keeping, and analytical deduction embodied by the notebooks are exceedingly difficult to cultivate. The physical journals often serve as compelling portfolios during job interviews, providing tangible evidence of an applicant's problem-solving methods and dedication to craft.\n\nLooking toward the future, Clara Vance has no intention of abandoning the notebook system, though she is not entirely opposed to new technology. The workshop has recently introduced digital cameras to archive the completed journals for an open-access online repository, ensuring that Oakhaven's historical repair insights can benefit enthusiasts worldwide. Nevertheless, for the trainees sitting at the repair benches, pencil and paper remain non-negotiable tools. Vance insists that as technology becomes more automated, the human capacity for tactile engagement, thoughtful observation, and personal documentation becomes more precious, ensuring that the art of patient restoration survives in an impatient age.",
+  "questions": [
+    {
+      "question_id": "q1",
+      "kind": "true_false_not_given",
+      "prompt": "Clara Vance founded the training program at Oakhaven Mechanical Workshop twelve years ago.",
+      "options": null,
+      "max_words": null,
+      "answer": "true",
+      "evidence_span": {
+        "quote": "Master technician Clara Vance, who established the training scheme twelve years ago, believes that the physical act of drawing an intricate mechanism forces a trainee to look far more carefully at how distinct components interact than merely glancing at a screen.",
+        "start_char": 496,
+        "end_char": 759
+      }
+    },
+    {
+      "question_id": "q2",
+      "kind": "true_false_not_given",
+      "prompt": "Oakhaven apprentices only repair items that were manufactured after the mid-twentieth century.",
+      "options": null,
+      "max_words": null,
+      "answer": "false",
+      "evidence_span": {
+        "quote": "The workshop focuses on restoring antique clocks, mid-century sewing machines, and early industrial gearboxes.",
+        "start_char": 761,
+        "end_char": 871
+      }
+    },
+    {
+      "question_id": "q3",
+      "kind": "true_false_not_given",
+      "prompt": "Dr. Julian Reyes received funding from the government to study Oakhaven's apprentices.",
+      "options": null,
+      "max_words": null,
+      "answer": "not_given",
+      "evidence_span": null
+    },
+    {
+      "question_id": "q4",
+      "kind": "true_false_not_given",
+      "prompt": "Finished journals are placed in a collective library to assist other workers.",
+      "options": null,
+      "max_words": null,
+      "answer": "true",
+      "evidence_span": {
+        "quote": "At Oakhaven, completed notebooks are cataloged in a shared reference library.",
+        "start_char": 2500,
+        "end_char": 2577
+      }
+    },
+    {
+      "question_id": "q5",
+      "kind": "multiple_choice",
+      "prompt": "What mistake led Marcus Thorne to understand the value of sketching components?",
+      "options": [
+        {
+          "id": "A",
+          "text": "He broke a set of measurement calipers while recording gear sizes."
+        },
+        {
+          "id": "B",
+          "text": "He relied on a photograph that missed a subtle feature on a watch part."
+        },
+        {
+          "id": "C",
+          "text": "He lost his technical notebook during his first pocket watch repair."
+        },
+        {
+          "id": "D",
+          "text": "He followed an outdated manual that contained incorrect measurements."
+        }
+      ],
+      "max_words": null,
+      "answer": "B",
+      "evidence_span": {
+        "quote": "However, after mistakenly installing a backward escapement wheel on his first pocket watch—an error he spent three full days troubleshooting—he recognized that a hasty photograph had failed to capture the slight bevel on the component's reverse side.",
+        "start_char": 3333,
+        "end_char": 3583
+      }
+    },
+    {
+      "question_id": "q6",
+      "kind": "multiple_choice",
+      "prompt": "How are the notebooks evaluated during weekly critique sessions?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Instructors assess their artistic beauty and shading technique."
+        },
+        {
+          "id": "B",
+          "text": "Clients assign grades based on how quickly the repair was carried out."
+        },
+        {
+          "id": "C",
+          "text": "They are judged on whether another technician could replicate the repair using the notes."
+        },
+        {
+          "id": "D",
+          "text": "Apprentices must prove that their diagrams match manufacturer manuals exactly."
+        }
+      ],
+      "max_words": null,
+      "answer": "C",
+      "evidence_span": {
+        "quote": "Clara Vance reviews the notebooks regularly, grading them on whether a colleague could recreate the repair using only the drawn diagrams and written steps.",
+        "start_char": 4006,
+        "end_char": 4161
+      }
+    },
+    {
+      "question_id": "q7",
+      "kind": "multiple_choice",
+      "prompt": "Why are recruiters in high-precision sectors interested in Oakhaven graduates?",
+      "options": [
+        {
+          "id": "A",
+          "text": "They already possess advanced certifications in automated robotics."
+        },
+        {
+          "id": "B",
+          "text": "They exhibit traits like patience and meticulousness that are hard to teach."
+        },
+        {
+          "id": "C",
+          "text": "They refuse to rely on modern digital tools during manufacturing."
+        },
+        {
+          "id": "D",
+          "text": "They agree to work for lower starting salaries than university graduates."
+        }
+      ],
+      "max_words": null,
+      "answer": "B",
+      "evidence_span": {
+        "quote": "Recruiters emphasize that while digital literacy can easily be taught on the job, the habits of patience, meticulous record-keeping, and analytical deduction embodied by the notebooks are exceedingly difficult to cultivate.",
+        "start_char": 4561,
+        "end_char": 4784
+      }
+    },
+    {
+      "question_id": "q8",
+      "kind": "sentence_completion",
+      "prompt": "The slow pace required for traditional drafting helps trainees develop a habit of ___ during machinery inspections.",
+      "options": null,
+      "max_words": 2,
+      "answer": "deliberate observation",
+      "evidence_span": {
+        "quote": "Furthermore, the slow pace demanded by traditional drafting prevents apprentices from rushing through the assessment phase, encouraging a habit of deliberate observation that serves them well when encountering unfamiliar machinery.",
+        "start_char": 1963,
+        "end_char": 2194
+      }
+    },
+    {
+      "question_id": "q9",
+      "kind": "sentence_completion",
+      "prompt": "In job interviews, physical notebooks often function as impressive ___ that demonstrate an applicant's skills.",
+      "options": null,
+      "max_words": 1,
+      "answer": "portfolios",
+      "evidence_span": {
+        "quote": "The physical journals often serve as compelling portfolios during job interviews, providing tangible evidence of an applicant's problem-solving methods and dedication to craft.",
+        "start_char": 4785,
+        "end_char": 4961
+      }
+    },
+    {
+      "question_id": "q10",
+      "kind": "sentence_completion",
+      "prompt": "The workshop uses digital cameras to upload completed notebooks to an ___ for global access.",
+      "options": null,
+      "max_words": 2,
+      "answer": "online repository",
+      "evidence_span": {
+        "quote": "The workshop has recently introduced digital cameras to archive the completed journals for an open-access online repository, ensuring that Oakhaven's historical repair insights can benefit enthusiasts worldwide.",
+        "start_char": 5108,
+        "end_char": 5319
+      }
+    }
+  ],
+  "question_type": [
+    "multiple_choice",
+    "sentence_completion",
+    "true_false_not_given"
+  ],
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-11-12T04:13:09.087648Z",
+  "generator_model": "gemini-3.8-flash",
+  "solver_model": "gemini-3.8-flash",
+  "prompt_version": "practice-2",
+  "verification": {
+    "run_id": "41cf6a38-cb0d-44f8-9572-48c40927ab24",
+    "attempt": 1,
+    "questions": {
+      "q1": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q2": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q3": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q4": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q5": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q6": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q7": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q8": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q9": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q10": {
+        "rules": "passed",
+        "solver": "passed"
+      }
+    }
+  }
+}

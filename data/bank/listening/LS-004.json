@@ -1,0 +1,246 @@
+{
+  "skill": "listening",
+  "topic": "environment",
+  "target_band": 7.0,
+  "item_id": "LS-004",
+  "title": "Campus Rain Gardens Study",
+  "text": "Good morning, everyone. Today, I'll be presenting our preliminary findings from the campus rain garden initiative that we launched twelve months ago. As many of you know, urbanization tends to replace permeable soil with impervious surfaces like asphalt and concrete, creating significant volumes of untreated stormwater runoff. In response to recurring localized flooding near the engineering quadrangle, our interdisciplinary team designed and installed three experimental bioretention cells, commonly referred to as rain gardens.\n\nEach garden was engineered with a depression depth of fifteen centimetres, layered over an engineered soil matrix consisting of sixty percent sand, twenty percent compost, and twenty percent topsoil. Underneath this substrate, we embedded perforated collection pipes enveloped in washed gravel to safely divert excess filtered water toward the municipal drainage network during severe storms. Crucially, the surface of each basin was planted with hardy native perennials, including swamp milkweed and blue flag iris, chosen specifically because they tolerate both prolonged inundation and seasonal dry spells without requiring artificial irrigation.\n\nOver the course of the academic year, our sensors tracked twenty-four distinct rainfall events. The primary objective was to measure hydraulic retention, which is the system's capacity to decelerate and diminish peak runoff volumes. Across all monitored events, the rain gardens achieved an average peak discharge reduction of seventy-two percent. In fact, for rainfall events delivering under twenty millimetres of total precipitation, virtually zero surface outflow was recorded, meaning the installations successfully retained the entirety of the incoming runoff on site.\n\nBeyond simple volume control, our chemistry department evaluated pollutant sequestration across several critical parameters. Water samples drawn from inflow flumes showed elevated concentrations of petroleum hydrocarbons and particulate zinc, largely deposited by vehicular traffic on adjacent service roads. By the time runoff percolated through the engineered soil matrix and reached the sub-surface drainage pipes, hydrocarbon concentrations had decreased by roughly eighty-eight percent, and heavy metal concentrations were lowered by seventy-five percent. This filtration is largely facilitated by the root microbiomes of the native flora, which immobilize and metabolize trace contaminants.\n\nNevertheless, the study revealed certain operational challenges that warrant attention. During early spring, decaying organic debris and sediment deposition began to cause surface clogging, which temporarily elevated ponding times beyond our forty-eight-hour target threshold. Prolonged ponding is problematic because it increases the risk of mosquito larvae maturation and can potentially suffocate plant roots due to oxygen depletion. Consequently, our maintenance team had to introduce a bi-monthly raking protocol to dislodge fine silt accumulations and ensure regular infiltration capacity.\n\nLooking forward to next semester, we intend to scale up this research by integrating automated moisture sensors throughout the upper soil stratum. This technological upgrade will transmit continuous hydrological telemetry, allowing us to predict precisely when soil aeration is necessary. In summary, our initial year confirms that localized bioretention provides a robust and scalable method for campus stormwater management, providing environmental benefits while mitigating infrastructure strain.",
+  "questions": [
+    {
+      "question_id": "q1",
+      "kind": "true_false_not_given",
+      "prompt": "The rain gardens were constructed to address flooding near the engineering quadrangle.",
+      "options": null,
+      "max_words": null,
+      "answer": "true",
+      "evidence_span": {
+        "quote": "In response to recurring localized flooding near the engineering quadrangle, our interdisciplinary team designed and installed three experimental bioretention cells, commonly referred to as rain gardens.",
+        "start_char": 329,
+        "end_char": 532
+      }
+    },
+    {
+      "question_id": "q2",
+      "kind": "true_false_not_given",
+      "prompt": "The selected plant species required supplemental watering during dry periods.",
+      "options": null,
+      "max_words": null,
+      "answer": "false",
+      "evidence_span": {
+        "quote": "chosen specifically because they tolerate both prolonged inundation and seasonal dry spells without requiring artificial irrigation.",
+        "start_char": 1051,
+        "end_char": 1183
+      }
+    },
+    {
+      "question_id": "q3",
+      "kind": "true_false_not_given",
+      "prompt": "The installation costs of the rain gardens were covered by an external environmental grant.",
+      "options": null,
+      "max_words": null,
+      "answer": "not_given",
+      "evidence_span": null
+    },
+    {
+      "question_id": "q4",
+      "kind": "multiple_choice",
+      "prompt": "What proportion of peak discharge volume was eliminated by the rain gardens on average?",
+      "options": [
+        {
+          "id": "A",
+          "text": "60 percent"
+        },
+        {
+          "id": "B",
+          "text": "72 percent"
+        },
+        {
+          "id": "C",
+          "text": "88 percent"
+        }
+      ],
+      "max_words": null,
+      "answer": "B",
+      "evidence_span": {
+        "quote": "Across all monitored events, the rain gardens achieved an average peak discharge reduction of seventy-two percent.",
+        "start_char": 1418,
+        "end_char": 1532
+      }
+    },
+    {
+      "question_id": "q5",
+      "kind": "multiple_choice",
+      "prompt": "According to the speaker, what was the primary source of the zinc detected in the inflow flumes?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Vehicular traffic"
+        },
+        {
+          "id": "B",
+          "text": "Washed gravel"
+        },
+        {
+          "id": "C",
+          "text": "Engineering machinery"
+        }
+      ],
+      "max_words": null,
+      "answer": "A",
+      "evidence_span": {
+        "quote": "largely deposited by vehicular traffic on adjacent service roads.",
+        "start_char": 2004,
+        "end_char": 2069
+      }
+    },
+    {
+      "question_id": "q6",
+      "kind": "multiple_choice",
+      "prompt": "Why was excessive water retention on the surface considered a potential hazard?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It degraded the perforated collection pipes."
+        },
+        {
+          "id": "B",
+          "text": "It created conditions suitable for breeding mosquitoes."
+        },
+        {
+          "id": "C",
+          "text": "It washed away the upper compost layer."
+        }
+      ],
+      "max_words": null,
+      "answer": "B",
+      "evidence_span": {
+        "quote": "Prolonged ponding is problematic because it increases the risk of mosquito larvae maturation",
+        "start_char": 2736,
+        "end_char": 2828
+      }
+    },
+    {
+      "question_id": "q7",
+      "kind": "multiple_choice",
+      "prompt": "How did the maintenance team resolve the issue of reduced water infiltration?",
+      "options": [
+        {
+          "id": "A",
+          "text": "By replacing the native perennials"
+        },
+        {
+          "id": "B",
+          "text": "By executing a bi-monthly raking protocol"
+        },
+        {
+          "id": "C",
+          "text": "By deepening the surface depressions"
+        }
+      ],
+      "max_words": null,
+      "answer": "B",
+      "evidence_span": {
+        "quote": "our maintenance team had to introduce a bi-monthly raking protocol to dislodge fine silt accumulations and ensure regular infiltration capacity.",
+        "start_char": 2910,
+        "end_char": 3054
+      }
+    },
+    {
+      "question_id": "q8",
+      "kind": "sentence_completion",
+      "prompt": "Runoff percolating through the soil was purified partly because the root ___ processed trace pollutants.",
+      "options": null,
+      "max_words": 1,
+      "answer": "microbiomes",
+      "evidence_span": {
+        "quote": "This filtration is largely facilitated by the root microbiomes of the native flora, which immobilize and metabolize trace contaminants.",
+        "start_char": 2322,
+        "end_char": 2457
+      }
+    },
+    {
+      "question_id": "q9",
+      "kind": "sentence_completion",
+      "prompt": "Excessive standing water threatened flora because of the risk of ___ depletion.",
+      "options": null,
+      "max_words": 1,
+      "answer": "oxygen",
+      "evidence_span": {
+        "quote": "and can potentially suffocate plant roots due to oxygen depletion.",
+        "start_char": 2829,
+        "end_char": 2895
+      }
+    },
+    {
+      "question_id": "q10",
+      "kind": "sentence_completion",
+      "prompt": "In the upcoming semester, the team plans to deploy ___ sensors in the upper soil layer.",
+      "options": null,
+      "max_words": 2,
+      "answer": "automated moisture",
+      "evidence_span": {
+        "quote": "we intend to scale up this research by integrating automated moisture sensors throughout the upper soil stratum.",
+        "start_char": 3090,
+        "end_char": 3202
+      }
+    }
+  ],
+  "question_type": [
+    "multiple_choice",
+    "sentence_completion",
+    "true_false_not_given"
+  ],
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-11-12T04:15:43.569646Z",
+  "generator_model": "gemini-3.8-flash",
+  "solver_model": "gemini-3.8-flash",
+  "prompt_version": "practice-2",
+  "verification": {
+    "run_id": "5b36e50f-a734-48de-b0a4-9f2685740d77",
+    "attempt": 1,
+    "questions": {
+      "q1": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q2": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q3": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q4": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q5": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q6": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q7": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q8": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q9": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q10": {
+        "rules": "passed",
+        "solver": "passed"
+      }
+    }
+  }
+}

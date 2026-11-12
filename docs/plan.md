@@ -1,12 +1,6 @@
 # Kế hoạch phát triển IELTS Learning Agent
 
-Kế hoạch bước 3 của [quy trình 7 bước](agent_guide/quy_trinh_phat_trien_phan_mem_7_buoc.md), dựa trên [yêu cầu UC-01 đến UC-07](requirements.md) và [kiến trúc Web](design/architecture.md). M3 là mốc demo ba use case chạy đầu-cuối trên trình duyệt. Nghiệm thu đầy đủ từng UC theo các tiêu chí và bộ eval của mốc tương ứng.
-
-## Điểm xuất phát
-
-- Tái sử dụng ngân hàng 20 đề Writing, pipeline rubric Writing và luồng chấm có kiểm tra schema, trích dẫn và vị trí. [Hiện trạng bản demo CLI](implementation/writing_assessment.md)
-- Còn thiếu Web, tài khoản và lịch sử, checkpoint LangGraph, nén context, hàng duyệt và các chức năng ngoài bản demo Writing. M1–M3 giữ kiểm thử hồi quy cho bộ chấm đang có.
-- Hai bài trong `examples/` là dữ liệu demo. Bắt đầu tìm corpus, nguồn có quyền sử dụng và người chấm benchmark Writing từ M1 để chuẩn bị cho M4. [Nguồn dữ liệu](data_sources.md)
+Kế hoạch bước 3 của [quy trình 7 bước](project_guide/workflow.md), dựa trên [yêu cầu UC-01 đến UC-07](requirements.md) và [kiến trúc Web](design/architecture.md). M3 là mốc demo ba use case chạy đầu-cuối trên trình duyệt. Nghiệm thu đầy đủ từng UC theo các tiêu chí và bộ eval của mốc tương ứng.
 
 ## Thứ tự milestone
 
@@ -15,7 +9,7 @@ Chủ dự án phụ trách toàn bộ milestone và task. Dự án chưa có h�
 | Mốc | Đầu ra có thể demo | Phụ thuộc chính | Công sức |
 | --- | --- | --- | --- |
 | [M1](#m1--chấm-writing-trên-web) | Nộp Writing Task 1 hoặc Task 2 và xem band, dẫn chứng, trích dẫn PDF đúng trang. | Bank và bộ chấm Writing hiện có. | Lớn |
-| [M2](#m2--writing-có-giáo-viên-duyệt) | Workflow LangGraph chấm Writing, nén context, lưu checkpoint và tiếp tục sau khi giáo viên duyệt. Báo cáo tuần Writing hiển thị điểm đã công bố. | M1 và dữ liệu người học, giáo viên giả lập. | Rất lớn |
+| [M2](#m2--writing-có-giáo-viên-duyệt) | Workflow LangGraph chấm Writing, lưu checkpoint và tiếp tục sau khi giáo viên duyệt. Báo cáo tuần Writing hiển thị điểm đã công bố. | M1 và dữ liệu người học, giáo viên giả lập. | Rất lớn |
 | [M3](#m3--reading-listening-và-demo-ba-use-case) | Sinh và làm bài Reading/Listening có kiểm chứng. Demo ba UC và đủ bốn yêu cầu. | Web M1, tài khoản và workflow M2, dữ liệu UC-04. | Rất lớn |
 | [M4](#m4--hoàn-thiện-uc-02-và-đo-đường-cơ-sở) | Writing đủ tiêu chí UC-02, có benchmark chấm đơn để so với hội đồng. | Luồng Writing M1–M2, corpus và điểm chuẩn hợp lệ. Thực hiện sau mốc demo M3. | Rất lớn |
 | [M5](#m5--speaking-mock-test-dạng-text) | Chạy Speaking Part 1–3, mở lại phiên, xem chấm điểm có dẫn chứng. | Web M1, lưu lượt làm và checkpoint M2, nguồn Speaking. | Lớn |
@@ -25,14 +19,12 @@ Chủ dự án phụ trách toàn bộ milestone và task. Dự án chưa có h�
 | [M9](#m9--hoàn-thiện-báo-cáo-và-giáo-viên-duyệt) | Giáo viên xử lý hàng duyệt Writing/Speaking, người học xem báo cáo đa kỹ năng theo quyền. | Duyệt Writing M2, lịch sử M3–M6, kế hoạch M7 và ca chuyển duyệt M8. | Lớn |
 | [M10](#m10--nghiệm-thu-và-bàn-giao-web) | Bản Web chạy ở môi trường đích, kèm minh chứng và hướng dẫn bàn giao. | M1–M9 và các tập eval đã chuẩn bị. | Vừa |
 
-Task đầu tiên là **M1.1**, thiết kế chi tiết luồng Writing trên Web. Khởi động phần tìm nguồn và người chấm của M3.1, M4.1 và M5.1 ngay trong M1 khi có thể. Điểm chuẩn hợp lệ và số đo đạt ngưỡng là điều kiện đóng các mốc có yêu cầu benchmark. Mỗi mốc áp dụng [DoD chung](#cách-theo-dõi-và-đóng-mốc).
-
 ## Tiêu chí demo đến hết M3
 
 | Yêu cầu | Kiểm chứng trên bản Web tích hợp | Mốc tạo bằng chứng |
 | --- | --- | --- |
 | RAG có trích dẫn nguồn | Mở trích dẫn từ từng tiêu chí Writing và đối chiếu trích đoạn với PDF đúng trang. Kiểm tham chiếu thuộc tập chunk đã truy xuất cho đúng Task. | M1 |
-| Lưu state, dừng rồi chạy tiếp, nén context | Chạy một ca Writing giả lập có lịch sử đủ dài để kích hoạt nén. Dừng ở bước chờ duyệt, khởi động lại máy chủ và tiếp tục cùng lượt làm. Trace ghi số token trước/sau, xác nhận phần context gửi vào lần gọi model giảm và quyết định, mã lượt làm, dẫn chứng cần thiết còn truy cập được. | M2 |
+| Lưu state, dừng rồi chạy tiếp | Dừng ở bước chờ duyệt, khởi động lại máy chủ và tiếp tục cùng lượt làm. Đối chiếu mã lượt, quyết định duyệt và dẫn chứng sau công bố. | M2 |
 | LangGraph có người duyệt | Giáo viên đúng lớp duyệt trên Web. Người học và giáo viên khác lớp không duyệt được. Kết quả đang chờ chưa xuất hiện ở màn hình kết quả, báo cáo hoặc file xuất của người học. Sau khi duyệt, kiểm một lần công bố và audit. | M2 |
 | Ít nhất ba use case chạy được | Demo đầu-cuối UC-02 Writing, UC-07 duyệt và báo cáo tuần Writing, UC-04 sinh và làm bài Reading/Listening có kiểm chứng. | M3 |
 
@@ -57,16 +49,19 @@ M1.1 đã thống nhất thiết kế. M1.2–M1.4 đã triển khai và chạy 
 
 ### M2 — Writing có giáo viên duyệt
 
-**Deliverable.** Luồng duyệt và báo cáo tuần Writing của [UC-07](requirements.md#uc-07--báo-cáo-tiến-bộ-và-duyệt-điểm), có LangGraph, checkpoint SQLite và nén context. **Nghiệm thu.** Bài giả lập thuộc diện cần duyệt đi từ chấm đến chờ duyệt. Sau khi khởi động lại máy chủ, giáo viên đúng lớp duyệt và workflow tiếp tục đúng lượt làm. Người học xem được điểm đã công bố kèm nhãn nguồn trong báo cáo tuần Writing. Kiểm quyền, số lần công bố và kết quả nén context theo [tiêu chí demo](#tiêu-chí-demo-đến-hết-m3).
+**Deliverable.** Luồng duyệt và báo cáo tuần Writing của [UC-07](requirements.md#uc-07--báo-cáo-tiến-bộ-và-duyệt-điểm), có LangGraph và checkpoint SQLite. **Nghiệm thu.** Mọi bài Writing nộp qua Web đều vào hàng chờ sau khi chấm thành công. Sau khi khởi động lại máy chủ, giáo viên đúng lớp duyệt và workflow tiếp tục đúng lượt làm. Người học xem được điểm đã công bố kèm nhãn nguồn trong báo cáo tuần Writing. Kiểm quyền, khôi phục trạng thái và số lần công bố theo [tiêu chí demo](#tiêu-chí-demo-đến-hết-m3).
+
 
 | Task | Ưu tiên | Đầu ra và điều kiện nghiệm thu |
 | --- | --- | --- |
-| M2.1 | Ưu tiên sớm | Thiết kế checkpoint và ranh giới công bố điểm. Chốt với chủ dự án ca Writing cần duyệt trong demo, quyền giáo viên theo lớp, cách đo nén context và quy tắc tiếp tục khi yêu cầu duyệt được gửi lại. |
+| M2.1 | Ưu tiên sớm | [Thiết kế chi tiết M2](design/m2_writing_review.md) ghi quy tắc duyệt mọi bài Web, tài khoản giả lập, quyền theo lớp, checkpoint và xử lý yêu cầu duyệt lặp. |
 | M2.2 | Bắt buộc | Lưu tài khoản, lớp, lượt làm và trạng thái bằng SQLite. Gắn mã lượt làm ổn định với run ID. Kiểm qua người học và giáo viên giả lập ở hai lớp rằng dữ liệu và file xuất có phạm vi truy cập đúng. |
 | M2.3 | Bắt buộc | Bọc bộ chấm Writing trong workflow LangGraph. Lưu checkpoint ở bước chờ duyệt, tích hợp hàng đợi Web và tiếp tục sau quyết định hợp lệ. Công bố một lần và ghi audit. |
-| M2.4 | Bắt buộc | Nén lịch sử và ghi chú dùng để dựng context cho phần nhận xét tiến bộ sau khi duyệt. Lưu bài gốc, trích dẫn và dữ liệu duyệt để truy xuất chính xác. Dùng ca lịch sử dài để đo token trước/sau và kiểm lần gọi model sau khi khôi phục checkpoint thực sự dùng context đã nén. |
-| M2.5 | Bắt buộc | Làm báo cáo tuần Writing từ các điểm đã công bố, kèm nhãn nguồn và nhận xét tiến bộ. Tính và đối chiếu số liệu bằng code. Kiểm bài đang chờ vắng mặt trong báo cáo, màn hình kết quả và bản xuất của người học. |
-| M2.6 | Bắt buộc | Chạy kịch bản trình duyệt chấm → chờ duyệt → khởi động lại → duyệt → xem báo cáo. Kiểm ca sai vai trò, sai lớp và gửi lặp. Lưu trace đã lọc dữ liệu và kết quả so token để dùng lại ở M3. |
+| M2.4 | Bắt buộc | Lưu bài gốc, trích dẫn và dữ liệu duyệt để đối chiếu đúng lượt làm sau khi khôi phục checkpoint. |
+| M2.5 | Bắt buộc | Tính và đối chiếu báo cáo tuần Writing từ SQLite, gồm điểm đã công bố và nhãn nguồn. Kiểm bài đang chờ vắng mặt trong báo cáo, màn hình kết quả và bản xuất của người học. |
+| M2.6 | Bắt buộc | Chạy kịch bản trình duyệt chấm → chờ duyệt → khởi động lại → duyệt → xem báo cáo. Kiểm ca sai vai trò, sai lớp và gửi lặp. Lưu trace đã lọc dữ liệu để dùng lại ở M3. |
+
+M2.2–M2.6 đã triển khai và kiểm thử, chờ chủ dự án review. [Kết quả kiểm chứng M2](implementation/m2_writing_review.md)
 
 ### M3 — Reading Listening và demo ba use case
 
@@ -74,10 +69,25 @@ M1.1 đã thống nhất thiết kế. M1.2–M1.4 đã triển khai và chạy 
 
 | Task | Ưu tiên | Đầu ra và điều kiện nghiệm thu |
 | --- | --- | --- |
-| M3.1 | Ưu tiên sớm | Chuẩn bị đề, fixture đáp án và bộ nhãn kiểm chứng. Mỗi mục có nguồn, giấy phép, kỹ năng, dạng và band mục tiêu. Có câu cố tình gắn đáp án sai để đo hai loại lỗi. |
-| M3.2 | Bắt buộc | Viết skill `reading-item-generation`, rule validator, solver độc lập và kiểm trùng. Chỉ lưu bài qua hai lớp với trace và metadata. Kiểm giới hạn độ dài, số/dạng câu và dừng sau ngân sách sinh lại. |
+| M3.1 | Ưu tiên sớm | Soạn 6 bài Reading và 4 script Listening theo [quy tắc xây đề](#quy-tắc-xây-đề-m3). Ghi nguồn, giấy phép, kỹ năng, dạng và band mục tiêu. Chuẩn bị bộ nhãn có cả câu đúng và câu cài đáp án sai. |
+| M3.2 | Bắt buộc | Viết skill `reading-item-generation`, validator bằng code, solver độc lập và kiểm trùng. Kiểm cấu trúc theo kỹ năng, thứ tự câu, độ dài, số/dạng câu, đáp án và dẫn chứng. Chỉ lưu bài đạt hai lớp cùng trace và metadata. |
 | M3.3 | Bắt buộc | Tích hợp Web chọn bài, làm, xác nhận nộp, chấm đáp án bằng code và lưu lượt làm. Test cả đường gọi trực tiếp để xác nhận người dùng chỉ thấy đáp án sau nộp. Chạy eval UC-04. |
-| M3.4 | Bắt buộc | Chạy demo tích hợp UC-02, UC-07 và UC-04 trên trình duyệt. Ghi kịch bản tái lập, trace của lần dừng/tiếp tục, số token trước/sau và bằng chứng truy cập nguồn rubric. Chạy hồi quy quyền duyệt và công bố từ M2. |
+| M3.4 | Bắt buộc | Chạy demo tích hợp UC-02, UC-07 và UC-04 trên trình duyệt. Ghi kịch bản tái lập, trace của lần dừng/tiếp tục và bằng chứng truy cập nguồn rubric. Chạy hồi quy quyền duyệt và công bố từ M2. |
+
+Bank M3.1 đã có sáu bài Reading và bốn script Listening qua hai lớp kiểm. M3.2 đã triển khai skill và pipeline. M3.3 đã tích hợp luồng Practice trên Web. M3.4 đã chạy demo ba use case trên cùng bản Web. Tập ít nhất 40 câu có nhãn người kiểm do chủ dự án cung cấp còn chờ để chạy eval nghiệm thu. [Thiết kế chi tiết M3](design/m3_reading_listening.md) · [Triển khai và kiểm chứng M3](implementation/m3_reading_listening.md)
+
+#### Quy tắc xây đề M3
+
+M3.1 dùng hai trang IELTS chính thức dưới đây để soạn đề. M3.2 đối chiếu cùng nguồn khi viết skill sinh đề và validator.
+
+- [IELTS Academic Reading – Định dạng bài thi và các dạng câu hỏi](https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading)
+- [IELTS Academic Listening – Định dạng bài thi và các dạng câu hỏi](https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-listening)
+
+Mỗi đề luyện có 8–13 câu và ít nhất ba dạng. Dùng chủ đề trong danh sách đã chốt và nội dung gốc của dự án. Mỗi câu đúng được 1 điểm, kết quả hiển thị số câu đúng trên tổng số câu. Band mục tiêu dùng để chọn độ khó khi soạn hoặc sinh đề.
+
+- **Reading.** Mỗi đề dùng một bài đọc 600–900 từ, viết cho người đọc không chuyên. Giải thích ngắn các thuật ngữ cần để hiểu bài. Phân bổ 6 bài qua các lối viết như tường thuật, mô tả và lập luận. Có ít nhất một bài có lập luận theo trình tự rõ ràng. Dùng True/False/Not Given, Multiple Choice chọn một trong bốn đáp án và Sentence Completion. Xếp câu Multiple Choice và Sentence Completion theo thứ tự thông tin trong từng nhóm. Câu False cần thông tin mâu thuẫn trong bài. Câu Not Given dùng khi bài không đủ thông tin để xác nhận hay bác bỏ.
+- **Listening.** Mỗi đề dùng một script 400–700 từ. Bốn script seed lần lượt mô phỏng hội thoại đời thường, độc thoại về sinh hoạt xã hội, hội thoại học tập hoặc đào tạo và độc thoại về chủ đề học thuật. Ưu tiên 10 câu cho mỗi script seed. Xếp Multiple Choice và Sentence Completion theo thứ tự thông tin trong script. Với Multiple Choice chọn một trong ba đáp án. Dùng True/False/Not Given làm nhóm bài luyện bổ trợ để dùng chung cách hiển thị và chấm với Reading.
+- **Completion và đáp án.** Ghi rõ giới hạn 1 hoặc 2 từ cho chỗ trống. Đáp án lấy nguyên văn từ bài đọc hoặc script, từ có gạch nối tính là một từ. Chỉ công bố khóa và dẫn chứng sau khi người học nộp bài.
 
 ### M4 — Hoàn thiện UC-02 và đo đường cơ sở
 
@@ -159,7 +169,7 @@ M1.1 đã thống nhất thiết kế. M1.2–M1.4 đã triển khai và chạy 
 | Hai chỗ cần đối chiếu với giảng viên về Listening và ngân sách sửa output Writing | Có thể thay đổi bộ ca nghiệm thu và hợp đồng chấm. | Ghi kết luận cùng căn cứ ở mục [các điểm cần chốt](requirements.md#các-điểm-cần-chốt-trước-thiết-kế-chi-tiết) trước khi nghiệm thu các phần liên quan. |
 | Thiếu quyết định nghiệp vụ theo từng UC | Ảnh hưởng các ngưỡng, điều kiện dừng, thời hạn lưu và chuyển giáo viên duyệt. | Chốt với người phụ trách tại bước thiết kế chi tiết của UC liên quan, sau đó cập nhật tiêu chí kiểm thử. |
 | Checkpoint và trạng thái công bố không nhất quán sau khi khởi động lại | Có thể mất phiên, ghi lặp hoặc hiển thị điểm chưa duyệt. | Kiểm việc dừng, tiếp tục, thao tác lặp và ranh giới quyền ngay trong M2. Chạy lại ca khi mở rộng duyệt ở M8–M9. |
-| Context nén làm mất thông tin hoặc giữ dữ liệu đã xóa | Có thể tiếp tục sai lượt làm, mất căn cứ hoặc đưa dữ liệu cũ vào lần gọi model. | M2 kiểm token và thông tin cần giữ qua checkpoint. M7 kiểm việc xóa trên dữ liệu dẫn xuất và context nén. |
+| Mất dữ liệu khi khôi phục checkpoint hoặc giữ dữ liệu đã xóa | Có thể tiếp tục sai lượt làm, mất căn cứ hoặc đưa dữ liệu cũ vào lần gọi model. | M2 kiểm mã lượt và dẫn chứng sau khi khôi phục checkpoint. M7 kiểm việc xóa trên dữ liệu dẫn xuất và context nén. |
 | Phạm vi demo được chấm theo tiêu chí hoàn tất toàn bộ UC | UC-02 và UC-07 mới demo một phần ở M3. | Xác nhận cách tính với giảng viên trước khi dùng M3 làm mốc nghiệm thu chính thức. Nếu cần đủ toàn bộ ba UC, M4 và M9 là các mốc hoàn tất tương ứng cho Writing và báo cáo/duyệt. |
 | Quota, chi phí hoặc độ trễ model | Ảnh hưởng demo và các lượt eval dùng model thật. | Ghi số lượt gọi, độ trễ, token và chi phí theo run. Dùng phản hồi giả lập cho kiểm thử xác định được, dành ngân sách model thật cho eval chất lượng và smoke test. |
 | Kiểm thử hồi quy hiện có chỉ nằm cục bộ | Checkout sạch cần cách riêng để tái lập test tích hợp Web. | M1.4 đưa test Web mới và fixture giả lập vào Git, ghi lệnh chạy từ checkout sạch. Chạy bộ hồi quy hiện có trên máy phát triển. |

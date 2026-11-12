@@ -1,9 +1,9 @@
 import { useRef, useState } from "react";
 import { criterionLabels } from "./api.ts";
-import type { ResultEvent, Span } from "./api.ts";
+import type { AssessmentPayload, Span } from "./api.ts";
 import { locateEvidence } from "./evidence.ts";
 
-export function AssessmentResult({ result, essay }: { result: ResultEvent; essay: string }) {
+export function AssessmentResult({ result, essay, source }: { result: AssessmentPayload; essay: string; source: string }) {
   const { assessment, rubric_sources } = result;
   const [selected, setSelected] = useState<(Span & { quote: string }) | null>(null);
   const submittedEssay = useRef<HTMLElement>(null);
@@ -20,6 +20,7 @@ export function AssessmentResult({ result, essay }: { result: ResultEvent; essay
         <div>
           <h2 id="results-title">Writing assessment</h2>
           <p className="muted">{assessment.item_id} · {assessment.word_count} words</p>
+          <p className="muted">{source}</p>
           <p>{assessment.disclaimer}</p>
         </div>
         <div className="overall">

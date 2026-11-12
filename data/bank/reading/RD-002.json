@@ -1,0 +1,232 @@
+{
+  "skill": "reading",
+  "topic": "environment",
+  "target_band": 7.0,
+  "item_id": "RD-002",
+  "title": "A Dual Strategy for Urban Cooling in Oakwood",
+  "text": "The town of Oakwood faces an escalating environmental crisis: the urban heat island effect. As concrete structures absorb solar radiation, our streets remain sweltering long after sunset. While traditional environmental policies often prioritize either long-term infrastructure like shade trees or immediate relief like temporary shelters, this dichotomy is fundamentally flawed. To effectively mitigate rising temperatures, Oakwood must fund these initiatives as an integrated strategy. Shade trees provide long-term ecological cooling, while temporary shelters offer immediate, tangible protection for vulnerable citizens during extreme weather events. Relying on just one approach leaves a critical gap in our town's overall resilience plan.  Long-term tree planting initiatives require years of dedicated investment before the canopy is sufficient to provide genuine shade. Once matured, these trees serve as living air conditioning, reducing ground surface temperatures by blocking direct sunlight and promoting moisture release through transpiration, a process where plants lose water vapor through their leaves. However, these trees cannot provide help during a sudden heatwave before their branches have reached the necessary span. Therefore, waiting for trees alone to solve our heat problem is reckless. Without immediate safety nets, the most elderly and young members of our community remain at significant risk during the initial decades of our reforestation project.  Temporary shelters represent the logical counterpart to tree planting. These structures, fitted with reflective materials and ventilation systems, can be deployed rapidly to offer instant respite. They fill the temporal void created by the slow growth rate of urban forests. By funding shelters simultaneously, the town can address the immediate survival needs of its population. This dual funding model acknowledges that while we must plan for a cooler future through nature-based solutions, we have an undeniable moral obligation to protect lives in the here and now. The shelters are not just structures; they are necessary buffers against current extremes.  Critics might argue that dividing the budget could weaken both initiatives, but this perspective ignores the compounding benefits of combined investment. When shaded areas are adjacent to cooling shelters, the surrounding temperature is lower, which drastically reduces the energy demand required to run the shelter's internal ventilation systems. This synergy means that the total cost of maintaining the shelters is lowered by the presence of the growing canopy. It is a virtuous cycle: the trees protect the shelter, and the shelter protects the people while the trees mature. Both components are mutually reinforcing in a well-planned urban layout.  Furthermore, community support for environmental policy is strongest when residents see immediate benefits alongside long-term goals. Citizens who find comfort in a cooling shelter during a heatwave are far more likely to support long-term tax levies for tree planting programs. It creates a psychological connection between the town's immediate support and its vision for the future. By bundling these initiatives in our budget requests, we demonstrate a comprehensive understanding of the environmental challenge. We are showing that Oakwood is capable of managing the immediate crisis while simultaneously investing in a sustainable, lush environment for the next generation.  The implementation of this strategy requires a shift in how we categorize public works. We must move away from the binary mindset of nature versus technology. Instead, we should view them as elements of a singular climate-adaptation framework. The shade tree provides a psychological and physical cooling effect, enhancing property values and air quality, while the cooling shelter provides a focused emergency response. Neither is a complete solution on its own. A city with only shelters feels like a disaster zone, while a city with only young trees provides no protection from current extreme heat.  Financially, this integrated approach optimizes the allocation of town resources. By planning the location of shelters in tandem with urban reforestation zones, we can coordinate infrastructure work, such as irrigation for trees and electrical grid access for shelters, during the same construction phase. This avoids the inefficiency of digging up pavements multiple times for separate projects. It minimizes disruption to local businesses and residents, making the overall transition to a cooler town more palatable. The logistical savings alone justify the unified funding request, as shared infrastructure reduces the overhead of two separate environmental departments working in isolation.  In conclusion, Oakwood stands at a crossroads. We can continue with fragmented efforts that fail to satisfy either our immediate safety concerns or our long-term climate goals, or we can embrace a holistic approach. By funding shade trees and temporary shelters together, we create a robust defense against rising temperatures. We protect the vulnerable today while sowing the seeds of a cooler, more sustainable city for tomorrow. It is time to treat environmental resilience as a single project. The choice is clear: we must combine these essential resources to ensure the health and prosperity of our community.",
+  "questions": [
+    {
+      "question_id": "q1",
+      "kind": "true_false_not_given",
+      "prompt": "The author argues that funding shade trees and temporary shelters as separate projects is an inefficient use of resources.",
+      "options": null,
+      "max_words": null,
+      "answer": "true",
+      "evidence_span": {
+        "quote": "To effectively mitigate rising temperatures, Oakwood must fund these initiatives as an integrated strategy.",
+        "start_char": 380,
+        "end_char": 487
+      }
+    },
+    {
+      "question_id": "q2",
+      "kind": "true_false_not_given",
+      "prompt": "Transpiration is the primary way that newly planted trees provide immediate relief during a heatwave.",
+      "options": null,
+      "max_words": null,
+      "answer": "false",
+      "evidence_span": {
+        "quote": "However, these trees cannot provide help during a sudden heatwave before their branches have reached the necessary span.",
+        "start_char": 1119,
+        "end_char": 1239
+      }
+    },
+    {
+      "question_id": "q3",
+      "kind": "true_false_not_given",
+      "prompt": "Some residents in Oakwood are opposed to the use of tax levies for environmental projects.",
+      "options": null,
+      "max_words": null,
+      "answer": "not_given",
+      "evidence_span": null
+    },
+    {
+      "question_id": "q4",
+      "kind": "multiple_choice",
+      "prompt": "What does the author suggest is the main benefit of placing cooling shelters near shade trees?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It makes the shelters more aesthetically pleasing to the public."
+        },
+        {
+          "id": "B",
+          "text": "It decreases the electricity required to keep the shelters cool."
+        },
+        {
+          "id": "C",
+          "text": "It allows the trees to grow faster by providing additional water."
+        },
+        {
+          "id": "D",
+          "text": "It prevents the trees from needing frequent maintenance."
+        }
+      ],
+      "max_words": null,
+      "answer": "B",
+      "evidence_span": {
+        "quote": "When shaded areas are adjacent to cooling shelters, the surrounding temperature is lower, which drastically reduces the energy demand required to run the shelter's internal ventilation systems.",
+        "start_char": 2298,
+        "end_char": 2491
+      }
+    },
+    {
+      "question_id": "q5",
+      "kind": "multiple_choice",
+      "prompt": "According to the passage, why is combining funding requests beneficial for public support?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It proves the project will cost less than original estimates."
+        },
+        {
+          "id": "B",
+          "text": "It allows citizens to vote on individual components of the plan."
+        },
+        {
+          "id": "C",
+          "text": "It links visible immediate benefits to long-term environmental goals."
+        },
+        {
+          "id": "D",
+          "text": "It promises that tax increases will be temporary rather than permanent."
+        }
+      ],
+      "max_words": null,
+      "answer": "C",
+      "evidence_span": {
+        "quote": "Citizens who find comfort in a cooling shelter during a heatwave are far more likely to support long-term tax levies for tree planting programs.",
+        "start_char": 2932,
+        "end_char": 3076
+      }
+    },
+    {
+      "question_id": "q6",
+      "kind": "multiple_choice",
+      "prompt": "What is described as a logistical advantage of the integrated funding strategy?",
+      "options": [
+        {
+          "id": "A",
+          "text": "It reduces the amount of pavement needing to be removed."
+        },
+        {
+          "id": "B",
+          "text": "It allows for the hiring of experts from outside the town."
+        },
+        {
+          "id": "C",
+          "text": "It enables the town to skip certain safety inspections."
+        },
+        {
+          "id": "D",
+          "text": "It results in higher wages for local construction workers."
+        }
+      ],
+      "max_words": null,
+      "answer": "A",
+      "evidence_span": {
+        "quote": "This avoids the inefficiency of digging up pavements multiple times for separate projects.",
+        "start_char": 4388,
+        "end_char": 4478
+      }
+    },
+    {
+      "question_id": "q8",
+      "kind": "sentence_completion",
+      "prompt": "Temporary shelters use materials that are ___ to help them remain cool.",
+      "options": null,
+      "max_words": 1,
+      "answer": "reflective",
+      "evidence_span": {
+        "quote": "These structures, fitted with reflective materials and ventilation systems, can be deployed rapidly to offer instant respite.",
+        "start_char": 1553,
+        "end_char": 1678
+      }
+    },
+    {
+      "question_id": "q9",
+      "kind": "sentence_completion",
+      "prompt": "The author notes that cities with only shelters can feel like a ___.",
+      "options": null,
+      "max_words": 2,
+      "answer": "disaster zone",
+      "evidence_span": {
+        "quote": "A city with only shelters feels like a disaster zone",
+        "start_char": 3942,
+        "end_char": 3994
+      }
+    },
+    {
+      "question_id": "q10",
+      "kind": "sentence_completion",
+      "prompt": "To be successful, Oakwood must treat resilience as a ___ project.",
+      "options": null,
+      "max_words": 1,
+      "answer": "single",
+      "evidence_span": {
+        "quote": "It is time to treat environmental resilience as a single project.",
+        "start_char": 5210,
+        "end_char": 5275
+      }
+    }
+  ],
+  "question_type": [
+    "multiple_choice",
+    "sentence_completion",
+    "true_false_not_given"
+  ],
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-11-12T04:00:53.006283Z",
+  "generator_model": "gemini-3.1-flash-lite",
+  "solver_model": "gemini-3.1-flash-lite",
+  "prompt_version": "practice-2",
+  "verification": {
+    "run_id": "be5e5f0a-8709-42fe-96f4-f50a94f3b2be",
+    "attempt": 1,
+    "questions": {
+      "q1": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q2": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q3": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q4": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q5": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q6": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q7": {
+        "rules": "completion_answer",
+        "solver": null
+      },
+      "q8": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q9": {
+        "rules": "passed",
+        "solver": "passed"
+      },
+      "q10": {
+        "rules": "passed",
+        "solver": "passed"
+      }
+    }
+  }
+}

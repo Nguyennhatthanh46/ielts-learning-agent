@@ -4,7 +4,7 @@
 
 Toàn bộ mã nguồn do AI tạo ra đều được các thành viên trong nhóm đọc và kiểm chứng.
 
-Dự án xây dựng ứng dụng Web hỗ trợ tự luyện IELTS Academic cho bốn kỹ năng. Bản M1 chấm Writing Task 1/2 trên trình duyệt bằng Gemini, truy xuất rubric từ Chroma và kiểm dẫn chứng trước khi trả kết quả. CLI phục vụ demo và kiểm thử hồi quy.
+Dự án xây dựng ứng dụng Web hỗ trợ tự luyện IELTS Academic cho bốn kỹ năng. Web chấm Writing Task 1/2 bằng Gemini, truy xuất rubric từ Chroma và kiểm dẫn chứng. Giáo viên duyệt bài trước khi người học xem điểm và báo cáo tuần. Trang Practice cho phép người học chọn hoặc sinh bài Reading và Listening. Bài Listening có audio, và người học xem đáp án kèm dẫn chứng sau khi nộp. CLI phục vụ demo và kiểm thử hồi quy Writing.
 
 ## Cài đặt
 
@@ -31,11 +31,11 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 
 Lệnh `index` sử dụng quota Gemini API. Khi đổi nguồn, model hoặc số chiều embedding, cần trích xuất, duyệt và tạo lại index. Rubric phiên bản May 2023 gồm 80 descriptor cho hai Task; truy xuất lấy đủ 10 band cho từng criterion.
 
-Ngân hàng đề trong `data/bank/` gồm 10 đề Task 1 và 10 đề Task 2.
+Ngân hàng đề trong `data/bank/` có 10 đề Writing Task 1, 10 đề Writing Task 2, 6 bài Reading và 4 script Listening.
 
 ## Chạy demo chấm Writing trên Web
 
-Sau khi chuẩn bị rubric, chạy FastAPI từ thư mục gốc:
+Sau khi chuẩn bị rubric, điền bốn biến `IELTS_DEMO_LEARNER_A_PASSWORD`, `IELTS_DEMO_TEACHER_A_PASSWORD`, `IELTS_DEMO_LEARNER_B_PASSWORD` và `IELTS_DEMO_TEACHER_B_PASSWORD` trong `.env`. Chạy FastAPI từ thư mục gốc:
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn ielts_agent.web:app --host 127.0.0.1 --port 8000
@@ -49,9 +49,11 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Mở địa chỉ localhost Vite in ra. Chọn `WT1-001` và dán bài trong `examples/task1.txt`, sau đó thử `WT2-001` với `examples/task2.txt`. Bấm dẫn chứng để đánh dấu đoạn trong bài đã nộp. Liên kết cạnh mỗi trích đoạn mở PDF nguồn tại số trang hiển thị.
+Mở địa chỉ localhost Vite in ra. Đăng nhập `learner_a`, chọn `WT1-001` và dán bài trong `examples/task1.txt`. Khi bài vào hàng chờ, có thể khởi động lại FastAPI rồi đăng nhập `teacher_a`, mở bài và bấm **Approve**. Đăng nhập lại `learner_a` để xem báo cáo tuần, mở bài đã công bố và tải JSON. Bấm dẫn chứng để đánh dấu đoạn trong bài đã nộp. Liên kết cạnh mỗi trích đoạn mở PDF nguồn tại số trang hiển thị. Dùng `learner_b` và `teacher_b` để thử phạm vi của lớp thứ hai.
 
-Demo M1 chạy trên máy cục bộ, dùng bài giả lập. Mỗi lần chấm qua Web gọi Gemini bằng khóa phía máy chủ.
+Demo chạy trên máy cục bộ với dữ liệu giả lập. Gemini chấm bài bằng khóa phía máy chủ. Duyệt bài và tính báo cáo tuần dùng dữ liệu đã lưu trong SQLite. Xem [ghi chú triển khai M2](docs/implementation/m2_writing_review.md) để biết vị trí dữ liệu và cách kiểm thử.
+
+Đăng nhập người học và mở **Practice** để chọn đề Reading hoặc Listening từ bank. Tạo đề mới dùng model trong `IELTS_PRACTICE_MODEL_ID`. Audio Listening dùng `IELTS_PRACTICE_TTS_MODEL_ID`, mặc định `gemini-3.8-flash-lite-tts`. Transcript xuất hiện sau khi nộp bài. [Ghi chú triển khai M3](docs/implementation/m3_reading_listening.md)
 
 Từ thư mục gốc, chạy `.\.venv\Scripts\python.exe -m pytest -q web_tests` để kiểm API với model giả lập. Trong `frontend/`, chạy `npm.cmd test` và `npm.cmd run build`.
 

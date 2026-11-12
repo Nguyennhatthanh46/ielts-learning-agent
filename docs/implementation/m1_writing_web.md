@@ -4,6 +4,7 @@ M1 đưa bộ chấm Writing hiện có lên Web cục bộ. Chạy FastAPI và 
 
 - FastAPI nạp đề và các CSV khai báo, kiểm yêu cầu, rồi gửi tiến trình và kết quả theo JSON Lines. Worker dừng ở callback kế tiếp khi kết nối ngắt. Lượt gọi Gemini đang chạy có thể tiếp tục đến khi trả về hoặc hết timeout.
 - Web và CLI gọi chung lõi chấm hai phần. Web lấy URL và trang PDF từ context Chroma đã dùng để kiểm trích dẫn. CLI tiếp tục xuất `WritingAssessment` vào `output/`.
+- Writing Task 1 vẽ biểu đồ đường, cột hoặc tròn trên Web từ CSV của đề. Người học có thể mở **View chart data** để xem số liệu gốc. Bảng riêng của đề kết hợp hiển thị bên dưới biểu đồ.
 - React giữ bản văn nộp trong phiên trang và dùng vị trí theo Unicode code point để đánh dấu đúng dẫn chứng. Trình duyệt gửi bài lại khi người học bấm chấm. Tài khoản, lịch sử và duyệt điểm thuộc M2.
 
 ## Kiểm chứng
