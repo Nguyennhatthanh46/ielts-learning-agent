@@ -1,0 +1,22 @@
+{
+  "item_id": "PLC-W-04",
+  "skill": "writing",
+  "task_type": "task2",
+  "question_type": "problem_solution",
+  "topic": "sedentary_lifestyle_and_health",
+  "bank_partition": "placement",
+  "target_band": 6.0,
+  "difficulty": "mid",
+  "recommended_minutes": null,
+  "source": "self_written",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-06",
+  "provenance": null,
+  "min_words": 100,
+  "max_words": null,
+  "content": {
+    "prompt": "Many people today spend most of their working and free time sitting indoors in front of screens, which leads to lower levels of physical activity.\n\nWhat are the main causes of this problem, and what measures can be taken to encourage a more active lifestyle?"
+  },
+  "answer_key": null
+}

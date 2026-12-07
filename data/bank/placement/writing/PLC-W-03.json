@@ -1,0 +1,22 @@
+{
+  "item_id": "PLC-W-03",
+  "skill": "writing",
+  "task_type": "task2",
+  "question_type": "advantages_disadvantages",
+  "topic": "cashless_payment_systems",
+  "bank_partition": "placement",
+  "target_band": 6.0,
+  "difficulty": "mid",
+  "recommended_minutes": null,
+  "source": "self_written",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-06",
+  "provenance": null,
+  "min_words": 100,
+  "max_words": null,
+  "content": {
+    "prompt": "In many countries, people are increasingly using digital payment methods instead of cash for everyday purchases.\n\nDo the advantages of this trend outweigh the disadvantages?"
+  },
+  "answer_key": null
+}

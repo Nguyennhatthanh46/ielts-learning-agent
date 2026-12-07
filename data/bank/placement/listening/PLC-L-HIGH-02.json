@@ -1,0 +1,165 @@
+{
+  "item_id": "PLC-L-HIGH-02",
+  "bank_partition": "placement",
+  "skill": "listening",
+  "question_type": "placement_cluster",
+  "question_types": [
+    "note_completion"
+  ],
+  "topic": "bioluminescent_marine_organisms",
+  "target_band": 7.0,
+  "difficulty": "high",
+  "total_questions": 5,
+  "recommended_minutes": null,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-07",
+  "provenance": null,
+  "content": {
+    "title": "Functions of bioluminescence in deep-sea ecosystems",
+    "parts": [
+      {
+        "part_number": 1,
+        "topic": "bioluminescent_marine_organisms",
+        "title": "Functions of bioluminescence in deep-sea ecosystems",
+        "subtitle": null,
+        "audio_path": "placement/listening/audio/PLC-L-HIGH-02.wav",
+        "speakers": [
+          "Professor Evans"
+        ],
+        "word_count": 309,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "In today's marine biology lecture, we're examining bioluminescence—the production of visible light by living organisms—specifically within the ocean's twilight and midnight zones, where sunlight barely penetrates. Contrary to popular belief, light emission in the deep sea is not a rare curiosity; surveys using remotely operated vehicles indicate that roughly three-quarters of pelagic animals below two hundred metres can generate light."
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "At the biochemical level, the reaction is remarkably efficient. Unlike an incandescent bulb, which wastes most of its energy as heat, bioluminescence converts chemical energy almost entirely into photons. The reaction requires a light-emitting molecule known as luciferin, an enzyme called luciferase, and dissolved oxygen. Interestingly, while many fish synthesise these compounds themselves, certain deep-sea squid acquire their glow by hosting symbiotic bacteria inside specialised organs."
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "Turning now to ecological functions, survival in open water without physical shelter depends heavily on visual deception. One widespread defensive strategy is counter-illumination. Hatchetfish, for instance, emit faint blue light from their undersides that matches the dim sunlight filtering down from above. This erases their dark silhouette when viewed by predators swimming underneath."
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "Other species use light more aggressively to escape. When startled, several types of deep-sea shrimp release a luminous cloud into the water, blinding or distracting an attacker long enough to flee. Meanwhile, a few remarkable predators turn the system around: the stoplight loosejaw produces red light, a wavelength that almost all deep-sea prey are completely blind to, effectively giving the fish a private searchlight during hunting."
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "Finally, why does this matter beyond pure ecology? Biologists have adapted bioluminescent proteins as non-invasive markers in medical imaging, allowing researchers to track cell behaviour in real time. At the same time, marine engineers warn that rising deep-sea mining could stir up dense sediment plumes, disrupting light-based communication across vast stretches of the ocean floor—a reminder of how fragile these dark ecosystems truly are."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "note_completion",
+            "question_range": [
+              1,
+              5
+            ],
+            "instruction": "Complete the lecture notes below. Write NO MORE THAN TWO WORDS for each answer.",
+            "word_limit": 2,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": {
+              "format": "notes",
+              "title": "DEEP-SEA BIOLUMINESCENCE — Lecture Notes",
+              "body": "Biochemical mechanism:\n- Energy is converted directly into photons with almost no wasted heat.\n- While many fish produce the chemicals internally, some squid rely on {{1}} housed in dedicated organs.\n\nDefensive and hunting strategies:\n- Hatchetfish emit blue light underneath to hide their {{2}} from predators below.\n- Certain shrimp expel a {{3}} to confuse attackers while escaping.\n- The stoplight loosejaw emits {{4}}, which most prey cannot detect, to locate food.\n\nHuman impact & applications:\n- Bioluminescent proteins are used as tracking markers in medical imaging.\n- Deep-sea mining risks creating {{5}} that interfere with light-based signalling.",
+              "table": null
+            },
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "note_completion",
+                "prompt": "Some deep-sea squid rely on {{1}} housed in dedicated organs to produce light.",
+                "options": null,
+                "word_limit": 2
+              },
+              {
+                "question_number": 2,
+                "question_type": "note_completion",
+                "prompt": "Hatchetfish emit blue light underneath to hide their {{2}} from predators below.",
+                "options": null,
+                "word_limit": 2
+              },
+              {
+                "question_number": 3,
+                "question_type": "note_completion",
+                "prompt": "Certain shrimp expel a {{3}} to confuse attackers while escaping.",
+                "options": null,
+                "word_limit": 2
+              },
+              {
+                "question_number": 4,
+                "question_type": "note_completion",
+                "prompt": "The stoplight loosejaw emits {{4}}, which most prey cannot detect, to locate food.",
+                "options": null,
+                "word_limit": 2
+              },
+              {
+                "question_number": 5,
+                "question_type": "note_completion",
+                "prompt": "Deep-sea mining risks creating {{5}} that interfere with light-based signalling.",
+                "options": null,
+                "word_limit": 2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "symbiotic bacteria",
+        "bacteria"
+      ],
+      "evidence_span": "certain deep-sea squid acquire their glow by hosting symbiotic bacteria inside specialised organs.",
+      "explanation": "Một số loài mực biển sâu phát sáng nhờ nuôi 'symbiotic bacteria' (vi khuẩn cộng sinh) trong cơ quan chuyên biệt."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "dark silhouette",
+        "silhouette"
+      ],
+      "evidence_span": "This erases their dark silhouette when viewed by predators swimming underneath.",
+      "explanation": "Ánh sáng xanh phát ra ở mặt bụng giúp xóa đi 'dark silhouette' (bóng tối/hình bóng) khi nhìn từ bên dưới."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "luminous cloud"
+      ],
+      "evidence_span": "several types of deep-sea shrimp release a luminous cloud into the water, blinding or distracting an attacker long enough to flee.",
+      "explanation": "Một số loài tôm biển sâu phóng ra 'luminous cloud' (đám mây phát sáng) để làm chói mắt hoặc đánh lạc hướng kẻ săn mồi."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "red light"
+      ],
+      "evidence_span": "the stoplight loosejaw produces red light, a wavelength that almost all deep-sea prey are completely blind to",
+      "explanation": "Loài cá stoplight loosejaw phát ra 'red light' (ánh sáng đỏ) mà hầu hết con mồi biển sâu không nhìn thấy được."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "sediment plumes"
+      ],
+      "evidence_span": "rising deep-sea mining could stir up dense sediment plumes, disrupting light-based communication",
+      "explanation": "Khai thác đáy biển sâu có nguy cơ khuấy động 'sediment plumes' (các cột/đám mây trầm tích) làm gián đoạn giao tiếp bằng ánh sáng."
+    }
+  ]
+}

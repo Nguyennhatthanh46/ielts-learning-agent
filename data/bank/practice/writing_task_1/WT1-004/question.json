@@ -1,0 +1,31 @@
+{
+  "item_id": "WT1-004",
+  "bank_partition": "practice",
+  "skill": "writing",
+  "task_type": "task1",
+  "question_type": "bar_chart",
+  "topic": "recycling_by_material",
+  "target_band": 6.0,
+  "difficulty": "mid",
+  "min_words": 150,
+  "recommended_minutes": 20,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-11-01",
+  "provenance": null,
+  "content": {
+    "title": "Household recycling rates in four fictional districts, 2025",
+    "prompt": "The bar chart compares the percentages of household paper, glass and plastic waste recycled in four districts of a city in 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "assets": {
+      "data_tables": [
+        {
+          "label": "Household recycling percentages by material",
+          "path": "data.csv"
+        }
+      ],
+      "chart_image": "chart.png"
+    }
+  },
+  "answer_key": null
+}

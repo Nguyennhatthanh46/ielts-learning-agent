@@ -1,0 +1,263 @@
+{
+  "item_id": "PLC-L-HIGH-01",
+  "bank_partition": "placement",
+  "skill": "listening",
+  "question_type": "placement_cluster",
+  "question_types": [
+    "multiple_choice",
+    "matching_features"
+  ],
+  "topic": "urban_cool_roof_study",
+  "target_band": 7.0,
+  "difficulty": "high",
+  "total_questions": 5,
+  "recommended_minutes": null,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-07",
+  "provenance": null,
+  "content": {
+    "title": "Evaluating reflective roof coatings in cities",
+    "parts": [
+      {
+        "part_number": 1,
+        "topic": "urban_cool_roof_study",
+        "title": "Evaluating reflective roof coatings in cities",
+        "subtitle": null,
+        "audio_path": "placement/listening/audio/PLC-L-HIGH-01.wav",
+        "speakers": [
+          "Dr Patel",
+          "Hannah"
+        ],
+        "word_count": 359,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "Dr Patel: Come in, Hannah. I've read your draft chapter on reflective roof coatings and urban heat reduction. Your literature synthesis is thorough, though I want to probe your methodology before you start collecting thermal readings."
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "Hannah: Thanks, Dr Patel. I was actually worried the sample of twelve commercial warehouses might be considered too narrow."
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "Dr Patel: Twelve buildings is perfectly defensible for a master's dissertation, and your sensor calibration protocol is solid. What concerns me is your reliance on surface temperature alone. A white coating can drop roof-surface heat dramatically, yet if the building already has thick loft insulation, the indoor cooling benefit—and therefore actual electricity savings—may be negligible."
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "Hannah: Right, so I should pair the rooftop sensors with indoor energy-meter logs rather than inferring energy savings from roof heat alone."
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "Dr Patel: Exactly. Also, have you accounted for seasonal trade-offs? In temperate cities, reflecting sunlight away in winter can increase heating demand, sometimes offsetting a third of the summer cooling gains."
+          },
+          {
+            "id": "6",
+            "label": null,
+            "text": "Hannah: I hadn't modelled winter heating at all because my monitoring window only runs from June to August. Since I can't extend data collection into January, I'll incorporate historical winter heating figures from the municipal database into my simulation model instead."
+          },
+          {
+            "id": "7",
+            "label": null,
+            "text": "Dr Patel: Smart workaround. Now, let's check how you're citing two benchmark papers. First, the Meridian Study—what did you make of its conclusion that reflective paint loses half its effectiveness within two years?"
+          },
+          {
+            "id": "8",
+            "label": null,
+            "text": "Hannah: At first I thought their paint formula was inferior, but when I checked their appendix, the buildings were all next to a major freight corridor. Airborne soot darkened the roofs rapidly, and they never washed the surfaces during the trial—so it was really an unaddressed maintenance factor rather than chemical degradation."
+          },
+          {
+            "id": "9",
+            "label": null,
+            "text": "Dr Patel: Good catch. And the Harbour District Trial? They claimed massive cooling benefits across an entire residential block."
+          },
+          {
+            "id": "10",
+            "label": null,
+            "text": "Hannah: Yes, though their comparison group was a set of older brick terraces with no air conditioning, whereas the coated roofs were all on newly renovated apartments. Because the two building types differed so much structurally, you can't isolate how much cooling came from the coating itself."
+          },
+          {
+            "id": "11",
+            "label": null,
+            "text": "Dr Patel: Precisely. Highlight both of those methodological caveats in your discussion section, and your argument will be far more persuasive."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "multiple_choice",
+            "question_range": [
+              1,
+              3
+            ],
+            "instruction": "Choose the correct letter, A, B or C.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "multiple_choice",
+                "prompt": "What is Dr Patel's main criticism of Hannah's proposed methodology?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "Her sample of twelve warehouses is statistically too small."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Roof surface readings alone may not reflect real energy savings."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Her rooftop thermal sensors have not been properly calibrated."
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 2,
+                "question_type": "multiple_choice",
+                "prompt": "What seasonal drawback of reflective roofs in temperate cities does Dr Patel point out?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "Coatings peel more rapidly during winter frosts."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Higher winter heating use can cancel out part of the summer savings."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Cloudy winter weather prevents sensors from recording accurately."
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 3,
+                "question_type": "multiple_choice",
+                "prompt": "How does Hannah decide to address the issue of winter heating demand?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "by extending her live sensor monitoring until January"
+                  },
+                  {
+                    "key": "B",
+                    "text": "by excluding temperate cities from her dissertation scope"
+                  },
+                  {
+                    "key": "C",
+                    "text": "by adding existing municipal winter records to her model"
+                  }
+                ],
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "matching_features",
+            "question_range": [
+              4,
+              5
+            ],
+            "instruction": "What methodological flaw does Hannah identify in each previous study? Choose TWO answers from the box and write the correct letter, A-D, next to questions 4-5.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": [
+              {
+                "key": "A",
+                "text": "The control group differed structurally from the test buildings."
+              },
+              {
+                "key": "B",
+                "text": "The researchers used a low-quality paint formula."
+              },
+              {
+                "key": "C",
+                "text": "Surface dirt accumulation was not controlled through cleaning."
+              },
+              {
+                "key": "D",
+                "text": "The monitoring period was too short to record summer peaks."
+              }
+            ],
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 4,
+                "question_type": "matching_features",
+                "prompt": "The Meridian Study",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 5,
+                "question_type": "matching_features",
+                "prompt": "The Harbour District Trial",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "What concerns me is your reliance on surface temperature alone. A white coating can drop roof-surface heat dramatically, yet if the building already has thick loft insulation, the indoor cooling benefit—and therefore actual electricity savings—may be negligible.",
+      "explanation": "Dr Patel đánh giá cỡ mẫu 12 tòa nhà và quy trình hiệu chuẩn đều ổn (loại A, C); điểm ông lo ngại là chỉ đo nhiệt độ bề mặt mái không phản ánh đúng mức tiết kiệm điện thực tế (B)."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "In temperate cities, reflecting sunlight away in winter can increase heating demand, sometimes offsetting a third of the summer cooling gains.",
+      "explanation": "Dr Patel lưu ý ở các thành phố ôn đới, việc phản xạ ánh nắng vào mùa đông làm tăng nhu cầu sưởi ấm, đôi khi triệt tiêu một phần ba lợi ích làm mát mùa hè (B)."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "Since I can't extend data collection into January, I'll incorporate historical winter heating figures from the municipal database into my simulation model instead.",
+      "explanation": "Hannah không thể kéo dài đo thực tế tới tháng 1 (loại A) nên quyết định tích hợp số liệu sưởi ấm mùa đông lịch sử từ cơ sở dữ liệu thành phố vào mô hình mô phỏng (C)."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "Airborne soot darkened the roofs rapidly, and they never washed the surfaces during the trial—so it was really an unaddressed maintenance factor rather than chemical degradation.",
+      "explanation": "Hannah ban đầu tưởng công thức sơn kém (loại B), nhưng phát hiện nguyên nhân là bụi muội làm tối mái và nghiên cứu không vệ sinh bề mặt trong thử nghiệm (C)."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "A"
+      ],
+      "evidence_span": "Because the two building types differed so much structurally, you can't isolate how much cooling came from the coating itself.",
+      "explanation": "Nhóm đối chứng là nhà gạch cũ không điều hòa còn nhóm thử nghiệm là căn hộ mới cải tạo, khác biệt cấu trúc nên không tách bạch được tác dụng của lớp sơn (A)."
+    }
+  ]
+}

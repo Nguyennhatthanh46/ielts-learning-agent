@@ -1,0 +1,246 @@
+{
+  "item_id": "PLC-L-MID-02",
+  "bank_partition": "placement",
+  "skill": "listening",
+  "question_type": "placement_cluster",
+  "question_types": [
+    "multiple_choice",
+    "sentence_completion"
+  ],
+  "topic": "campus_commuting_survey",
+  "target_band": 5.5,
+  "difficulty": "mid",
+  "total_questions": 5,
+  "recommended_minutes": null,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-07",
+  "provenance": null,
+  "content": {
+    "title": "Planning a student commuting survey",
+    "parts": [
+      {
+        "part_number": 1,
+        "topic": "campus_commuting_survey",
+        "title": "Planning a student commuting survey",
+        "subtitle": null,
+        "audio_path": "placement/listening/audio/PLC-L-MID-02.wav",
+        "speakers": [
+          "Liam",
+          "Sophia"
+        ],
+        "word_count": 336,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "Liam: Thanks for meeting up, Sophia. We need to finalise our research design for the campus commuting project before Friday's tutorial."
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "Sophia: Right. I ran a small pilot questionnaire with twenty engineering students yesterday. One thing really caught me off guard. I assumed the main reason students avoided cycling was the hilly route up to the science block, or maybe the cost of buying a bike. Actually, almost two-thirds of them said they already owned a bicycle, but stopped using it because there aren't enough covered racks to keep bikes dry."
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "Liam: That's a great insight—we'd never have guessed that without the pilot. Now, how should we collect data for the main survey? I was thinking of posting a link on the student union website so we can reach five hundred people quickly."
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "Sophia: Hmm, online links are fast, but usually only students who feel strongly about transport bother clicking them, which skews the sample. What if we stand outside the main library and intercept people face to face?"
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "Liam: Good point about bias, though doing it all in person would take ages. Why don't we combine both: use the online link for broad numbers, and do fifty short interviews at the bus stop to check whether the responses match?"
+          },
+          {
+            "id": "6",
+            "label": null,
+            "text": "Sophia: That sounds balanced and realistic for our deadline. Let's go with that."
+          },
+          {
+            "id": "7",
+            "label": null,
+            "text": "Liam: Great. What about the questions themselves? Dr Miller warned us that our first draft was too long."
+          },
+          {
+            "id": "8",
+            "label": null,
+            "text": "Sophia: Yes, people skipped the last page in my pilot. I've cut the questions about weekend travel completely, since our brief only covers weekday trips to lectures. We should keep the section on bus fares, though—everyone answered that carefully."
+          },
+          {
+            "id": "9",
+            "label": null,
+            "text": "Liam: Agreed. Before we send out the final version, we still have to get written approval from the ethics committee, which takes at least three days."
+          },
+          {
+            "id": "10",
+            "label": null,
+            "text": "Sophia: I'll submit that form tonight. Meanwhile, could you draft the short summary explaining how the data will stay anonymous? We need to attach it as a cover sheet."
+          },
+          {
+            "id": "11",
+            "label": null,
+            "text": "Liam: Sure, I'll email you the cover sheet first thing tomorrow morning."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "multiple_choice",
+            "question_range": [
+              1,
+              3
+            ],
+            "instruction": "Choose the correct letter, A, B or C.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "multiple_choice",
+                "prompt": "What surprised Sophia about the results of her pilot questionnaire?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "Many students found the route to campus too steep."
+                  },
+                  {
+                    "key": "B",
+                    "text": "A lack of sheltered bicycle storage discouraged cycling."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Few engineering students could afford to buy a bicycle."
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 2,
+                "question_type": "multiple_choice",
+                "prompt": "How do Liam and Sophia agree to collect data for the main survey?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "by relying solely on an online link to reach 500 students"
+                  },
+                  {
+                    "key": "B",
+                    "text": "by conducting all interviews in person outside the library"
+                  },
+                  {
+                    "key": "C",
+                    "text": "by pairing an online questionnaire with a small set of interviews"
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 3,
+                "question_type": "multiple_choice",
+                "prompt": "Which part of the questionnaire has Sophia removed?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "questions about weekend journeys"
+                  },
+                  {
+                    "key": "B",
+                    "text": "questions about bus ticket prices"
+                  },
+                  {
+                    "key": "C",
+                    "text": "questions about weekday trips to lectures"
+                  }
+                ],
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "sentence_completion",
+            "question_range": [
+              4,
+              5
+            ],
+            "instruction": "Complete the sentences below. Write NO MORE THAN TWO WORDS for each answer.",
+            "word_limit": 2,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 4,
+                "question_type": "sentence_completion",
+                "prompt": "Before distributing the survey, the students must obtain permission from the {{4}}.",
+                "options": null,
+                "word_limit": 2
+              },
+              {
+                "question_number": 5,
+                "question_type": "sentence_completion",
+                "prompt": "Liam will write a {{5}} that reassures participants their responses will remain anonymous.",
+                "options": null,
+                "word_limit": 2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "almost two-thirds of them said they already owned a bicycle, but stopped using it because there aren't enough covered racks to keep bikes dry.",
+      "explanation": "Sophia từng đoán là do đường dốc (A) hoặc chi phí mua xe (C), nhưng thực tế gây bất ngờ là thiếu giá để xe có mái che (covered racks = sheltered bicycle storage, B)."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "Why don't we combine both: use the online link for broad numbers, and do fifty short interviews at the bus stop to check whether the responses match?",
+      "explanation": "Hai sinh viên thống nhất kết hợp khảo sát trực tuyến với 50 cuộc phỏng vấn ngắn tại trạm xe buýt (C)."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "A"
+      ],
+      "evidence_span": "I've cut the questions about weekend travel completely, since our brief only covers weekday trips to lectures.",
+      "explanation": "Sophia đã xóa hoàn toàn phần câu hỏi về di chuyển cuối tuần (A) và giữ lại phần giá vé xe buýt."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "ethics committee"
+      ],
+      "evidence_span": "we still have to get written approval from the ethics committee, which takes at least three days.",
+      "explanation": "Liam nêu rõ cần xin phê duyệt bằng văn bản từ 'ethics committee' trước khi phát khảo sát."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "cover sheet"
+      ],
+      "evidence_span": "We need to attach it as a cover sheet.",
+      "explanation": "Sophia yêu cầu đính kèm bản giải thích ẩn danh như một 'cover sheet' và Liam đồng ý gửi vào sáng hôm sau."
+    }
+  ]
+}

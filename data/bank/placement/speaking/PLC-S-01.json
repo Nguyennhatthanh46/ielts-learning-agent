@@ -1,0 +1,45 @@
+{
+  "item_id": "PLC-S-01",
+  "skill": "speaking",
+  "question_type": "part1_interview",
+  "topic": "study_work_and_daily_routine",
+  "bank_partition": "placement",
+  "target_band": 6.0,
+  "difficulty": "mid",
+  "recommended_minutes": null,
+  "source": "self_written",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-06",
+  "provenance": null,
+  "total_questions": 6,
+  "content": {
+    "part1_questions": [
+      {
+        "question_number": 1,
+        "prompt": "Do you work or are you a student at the moment? Could you tell me a little about what you do?"
+      },
+      {
+        "question_number": 2,
+        "prompt": "What do you enjoy most about your studies or your job?"
+      },
+      {
+        "question_number": 3,
+        "prompt": "Is there anything you would like to change about your current study or work routine in the future? Why or why not?"
+      },
+      {
+        "question_number": 4,
+        "prompt": "What part of the day do you usually feel most productive, and why?"
+      },
+      {
+        "question_number": 5,
+        "prompt": "How do you usually spend your evenings after a busy day?"
+      },
+      {
+        "question_number": 6,
+        "prompt": "How has your daily routine changed compared to a few years ago?"
+      }
+    ]
+  },
+  "answer_key": null
+}

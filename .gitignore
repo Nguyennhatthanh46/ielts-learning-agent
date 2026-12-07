@@ -1,20 +1,24 @@
+# Environment & secrets
 .env
+
+# Python
 .venv/
-.local/
+venv/
 __pycache__/
 *.py[cod]
-*.egg-info/
 .pytest_cache/
-build/
-dist/
-tmp/
-tests/
-output/
+*.egg-info/
+
+# Frontend / Node
 node_modules/
-docs/ielts_learning_agent.docx
-~$*.docx
-# Source PDFs and their extracted text are local installation inputs.
-docs/writing_resources/*.pdf
-data/knowledge/*.json
-data/knowledge/*.jsonl
-data/knowledge/*.txt
+frontend/dist/
+
+# Runtime & generated artifacts
+data/runtime/
+*.db-wal
+*.db-shm
+data/knowledge/plagiarism_corpus/raw/
+data/bank/practice/reading/passages/GEN-*.json
+data/bank/practice/listening/parts/GEN-*.json
+data/bank/practice/listening/parts/audio/GEN-*.wav
+evals/reports/

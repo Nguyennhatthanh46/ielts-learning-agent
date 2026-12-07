@@ -1,0 +1,22 @@
+{
+  "item_id": "WT2-002",
+  "bank_partition": "practice",
+  "skill": "writing",
+  "task_type": "task2",
+  "question_type": "opinion",
+  "topic": "work_and_personal_time",
+  "target_band": 6.5,
+  "difficulty": "mid",
+  "min_words": 250,
+  "max_words": null,
+  "recommended_minutes": 40,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-10-27",
+  "provenance": null,
+  "content": {
+    "prompt": "Office workers should not be expected to read or reply to work messages outside their normal working hours.\n\nTo what extent do you agree or disagree?"
+  },
+  "answer_key": null
+}

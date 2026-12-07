@@ -1,0 +1,438 @@
+{
+  "item_id": "LP-003",
+  "bank_partition": "practice",
+  "skill": "listening",
+  "question_type": "single_part",
+  "question_types": [
+    "multiple_choice",
+    "matching_features",
+    "table_completion"
+  ],
+  "topic": "urban_pollinator_roof_study",
+  "target_band": 6.5,
+  "difficulty": "mid",
+  "total_questions": 10,
+  "recommended_minutes": 8,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-07",
+  "provenance": null,
+  "content": {
+    "title": "Planning a research project on rooftop pollinator gardens",
+    "parts": [
+      {
+        "part_number": 1,
+        "topic": "urban_pollinator_roof_study",
+        "title": "Planning a research project on rooftop pollinator gardens",
+        "subtitle": null,
+        "audio_path": "practice/listening/parts/audio/LP-003.wav",
+        "speakers": [
+          "Speaker 1",
+          "Speaker 2"
+        ],
+        "word_count": 514,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "Speaker 1: Thanks for meeting me in the library, Sam. We need to finalise our fieldwork plan for the urban ecology module before Dr Patel's deadline on Friday."
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "Speaker 2: Definitely. I read through the three journal articles we picked last week on green roofs and urban bees. What struck me most was how inconsistent the building heights were across those studies."
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "Speaker 1: Right! Earlier I thought the main problem with rooftop gardens was wind exposure, or maybe a lack of watering in July. Yet the Montreal survey showed that solitary bees rarely fly higher than five storeys unless there are flowering balconies along the way."
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "Speaker 2: Exactly, which means we shouldn't compare a two-storey library roof with a twelve-storey office tower without controlling for elevation. Luckily, the university estate office gave us permission to access six campus buildings, all between three and four storeys tall."
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "Speaker 1: That keeps our sample clean. Speaking of sampling, I was planning to use coloured pan traps filled with soapy water to collect insects, since that's standard in agricultural surveys."
+          },
+          {
+            "id": "6",
+            "label": null,
+            "text": "Speaker 2: Hmm, Dr Patel warned against lethal traps for small urban sites because removing even twenty bees can distort local counts over a month. Why don't we walk fixed transect lines and record every insect visit on a smartphone camera instead?"
+          },
+          {
+            "id": "7",
+            "label": null,
+            "text": "Speaker 1: Good point—photographs let us double-check species identification with the biology technician later, and nothing gets harmed. What about the questionnaire for building managers? I'm worried we won't have time to analyse open-ended interviews."
+          },
+          {
+            "id": "8",
+            "label": null,
+            "text": "Speaker 2: True, though if we drop maintenance history completely, we won't know which roofs had pesticides sprayed last spring. Let's keep it brief—just a short checklist they can tick in five minutes."
+          },
+          {
+            "id": "9",
+            "label": null,
+            "text": "Speaker 1: Agreed. Now let's review the four sections of our proposal draft so we know what to edit tonight. First, the literature review—I felt mine was a bit long."
+          },
+          {
+            "id": "10",
+            "label": null,
+            "text": "Speaker 2: Actually, the length is fine, and Dr Patel liked our summary of European roof studies. The gap is that we didn't cite any data from warm coastal cities, so we should add two recent case studies from there."
+          },
+          {
+            "id": "11",
+            "label": null,
+            "text": "Speaker 1: Makes sense. What about the plant-diversity chart I drafted? I spent ages formatting the colour bars."
+          },
+          {
+            "id": "12",
+            "label": null,
+            "text": "Speaker 2: It looks sharp, honestly—no need to redo the layout or add more variables. Let's leave it exactly as it is."
+          },
+          {
+            "id": "13",
+            "label": null,
+            "text": "Speaker 1: Relief! And the budget section? I included thirty pounds for printing laminated identification cards and forty pounds for bus fares."
+          },
+          {
+            "id": "14",
+            "label": null,
+            "text": "Speaker 2: Since all six roofs are now right here on campus, we don't need the travel allowance at all. Let's cut that line completely so the department approves our equipment request faster."
+          },
+          {
+            "id": "15",
+            "label": null,
+            "text": "Speaker 1: Smart move. Let's also map out our three-week observation timetable clearly in a table. In Week 1, we'll inspect each roof's soil depth and record all native flowers using a wooden quadrat."
+          },
+          {
+            "id": "16",
+            "label": null,
+            "text": "Speaker 2: And in Week 2, we do morning pollinator counts on dry, calm days, noting air temperature with a digital thermometer."
+          },
+          {
+            "id": "17",
+            "label": null,
+            "text": "Speaker 1: Then in Week 3, we'll group our photographs by insect family and run a simple statistical comparison in spreadsheet software before drafting the poster."
+          },
+          {
+            "id": "18",
+            "label": null,
+            "text": "Speaker 2: Sounds realistic. Let's divide the edits now and check in tomorrow afternoon."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "multiple_choice",
+            "question_range": [
+              1,
+              4
+            ],
+            "instruction": "Choose the correct letter, A, B or C.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "multiple_choice",
+                "prompt": "What surprised Speaker 1 most about the Montreal rooftop survey?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "Strong winds stopped bees from landing on flowers."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Solitary bees seldom visited roofs above five storeys without stepping-stone plants."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Summer watering shortages killed most rooftop wildflowers."
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 2,
+                "question_type": "multiple_choice",
+                "prompt": "Why do the six campus buildings provide a suitable study sample?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "They are all situated at comparable heights."
+                  },
+                  {
+                    "key": "B",
+                    "text": "They were planted with identical flower mixtures."
+                  },
+                  {
+                    "key": "C",
+                    "text": "They are taller than buildings used in previous studies."
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 3,
+                "question_type": "multiple_choice",
+                "prompt": "Why do the students decide against using coloured pan traps?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "The traps are too expensive for the module budget."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Killing bees at small urban sites could skew monthly population counts."
+                  },
+                  {
+                    "key": "C",
+                    "text": "The biology technician refused to identify trapped specimens."
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 4,
+                "question_type": "multiple_choice",
+                "prompt": "What do the students agree to do regarding building managers?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "cancel all contact with them to save analysis time"
+                  },
+                  {
+                    "key": "B",
+                    "text": "conduct recorded open-ended interviews on site"
+                  },
+                  {
+                    "key": "C",
+                    "text": "ask them to complete a brief tick-box checklist about past roof care"
+                  }
+                ],
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "matching_features",
+            "question_range": [
+              5,
+              7
+            ],
+            "instruction": "What do the students decide to do about each section of their proposal draft? Choose THREE answers from the box and write the correct letter, A–E, next to Questions 5–7.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": [
+              {
+                "key": "A",
+                "text": "keep it unchanged"
+              },
+              {
+                "key": "B",
+                "text": "shorten its overall word count"
+              },
+              {
+                "key": "C",
+                "text": "remove an unnecessary expense item"
+              },
+              {
+                "key": "D",
+                "text": "include extra examples from another climate type"
+              },
+              {
+                "key": "E",
+                "text": "redesign the colour scheme"
+              }
+            ],
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 5,
+                "question_type": "matching_features",
+                "prompt": "Literature review",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 6,
+                "question_type": "matching_features",
+                "prompt": "Plant-diversity chart",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 7,
+                "question_type": "matching_features",
+                "prompt": "Budget section",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G3",
+            "question_type": "table_completion",
+            "question_range": [
+              8,
+              10
+            ],
+            "instruction": "Complete the timetable below. Write NO MORE THAN TWO WORDS for each answer.",
+            "word_limit": 2,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": {
+              "format": "table",
+              "title": "Three-Week Rooftop Observation Schedule",
+              "body": null,
+              "table": {
+                "headers": [
+                  "Stage",
+                  "Main Activity",
+                  "Tool / Software Used"
+                ],
+                "rows": [
+                  [
+                    "Week 1",
+                    "Check soil depth and record native flowers",
+                    "a {{8}}"
+                  ],
+                  [
+                    "Week 2",
+                    "Carry out morning counts and measure air temperature",
+                    "a {{9}}"
+                  ],
+                  [
+                    "Week 3",
+                    "Sort images by insect family and compare data",
+                    "{{10}}"
+                  ]
+                ]
+              }
+            },
+            "questions": [
+              {
+                "question_number": 8,
+                "question_type": "table_completion",
+                "prompt": "Week 1 — Tool / Software Used: a {{8}}",
+                "options": null,
+                "word_limit": 2
+              },
+              {
+                "question_number": 9,
+                "question_type": "table_completion",
+                "prompt": "Week 2 — Tool / Software Used: a {{9}}",
+                "options": null,
+                "word_limit": 2
+              },
+              {
+                "question_number": 10,
+                "question_type": "table_completion",
+                "prompt": "Week 3 — Tool / Software Used: {{10}}",
+                "options": null,
+                "word_limit": 2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "Yet the Montreal survey showed that solitary bees rarely fly higher than five storeys unless there are flowering balconies along the way.",
+      "explanation": "Wind exposure (A) and July watering (C) were Speaker 1's earlier assumptions; the Montreal survey highlighted the five-storey height limit without flowering balconies."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "A"
+      ],
+      "evidence_span": "Luckily, the university estate office gave us permission to access six campus buildings, all between three and four storeys tall.",
+      "explanation": "Having all six buildings between three and four storeys controls for elevation."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "Dr Patel warned against lethal traps for small urban sites because removing even twenty bees can distort local counts over a month.",
+      "explanation": "They reject pan traps because killing bees on small urban roofs can distort counts over a month."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "Let's keep it brief—just a short checklist they can tick in five minutes.",
+      "explanation": "They rule out open-ended interviews (B) and dropping maintenance history altogether (A), choosing a brief five-minute checklist instead."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "D"
+      ],
+      "evidence_span": "The gap is that we didn't cite any data from warm coastal cities, so we should add two recent case studies from there.",
+      "explanation": "They decide the length is fine (eliminating B) and opt to add two case studies from warm coastal cities ('D')."
+    },
+    {
+      "question_number": 6,
+      "accepted_answers": [
+        "A"
+      ],
+      "evidence_span": "It looks sharp, honestly—no need to redo the layout or add more variables. Let's leave it exactly as it is.",
+      "explanation": "Speaker 2 confirms the plant-diversity chart needs no changes ('A')."
+    },
+    {
+      "question_number": 7,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "Since all six roofs are now right here on campus, we don't need the travel allowance at all. Let's cut that line completely so the department approves our equipment request faster.",
+      "explanation": "They remove the bus-fare travel allowance from the budget ('C')."
+    },
+    {
+      "question_number": 8,
+      "accepted_answers": [
+        "wooden quadrat",
+        "quadrat"
+      ],
+      "evidence_span": "In Week 1, we'll inspect each roof's soil depth and record all native flowers using a wooden quadrat.",
+      "explanation": "Speaker 1 specifies using a wooden quadrat in Week 1."
+    },
+    {
+      "question_number": 9,
+      "accepted_answers": [
+        "digital thermometer",
+        "thermometer"
+      ],
+      "evidence_span": "And in Week 2, we do morning pollinator counts on dry, calm days, noting air temperature with a digital thermometer.",
+      "explanation": "Speaker 2 specifies measuring air temperature with a digital thermometer in Week 2."
+    },
+    {
+      "question_number": 10,
+      "accepted_answers": [
+        "spreadsheet software"
+      ],
+      "evidence_span": "Then in Week 3, we'll group our photographs by insect family and run a simple statistical comparison in spreadsheet software before drafting the poster.",
+      "explanation": "Speaker 1 states they will run the comparison in spreadsheet software in Week 3."
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "item_id": "PLC-L-LOW-02",
+  "bank_partition": "placement",
+  "skill": "listening",
+  "question_type": "placement_cluster",
+  "question_types": [
+    "note_completion",
+    "multiple_choice"
+  ],
+  "topic": "local_market_stall_booking",
+  "target_band": 4.5,
+  "difficulty": "low",
+  "total_questions": 5,
+  "recommended_minutes": null,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-07",
+  "provenance": null,
+  "content": {
+    "title": "Booking a stall at Oakfield Weekend Market",
+    "parts": [
+      {
+        "part_number": 1,
+        "topic": "local_market_stall_booking",
+        "title": "Booking a stall at Oakfield Weekend Market",
+        "subtitle": null,
+        "audio_path": "placement/listening/audio/PLC-L-LOW-02.wav",
+        "speakers": [
+          "Mark",
+          "Priya"
+        ],
+        "word_count": 251,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "Mark: Oakfield Market Office, Mark speaking. How may I help?"
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "Priya: Hi Mark. I'd like to reserve a stall for this coming Sunday. I haven't traded at Oakfield before."
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "Mark: Welcome! Let me open a new trader form. Could I take your surname first?"
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "Priya: Yes, it's Kendall. K-E-N-D-A-L-L."
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "Mark: Thanks, Ms Kendall. And what kind of goods will you be selling? We group stalls by category so customers can find things easily."
+          },
+          {
+            "id": "6",
+            "label": null,
+            "text": "Priya: I make jams at home during the summer, but this weekend I'll only be bringing honey from our family hives."
+          },
+          {
+            "id": "7",
+            "label": null,
+            "text": "Mark: Lovely, I'll place you in the local produce row. A standard pitch costs thirty-two pounds for the day. If you need electricity, there's an extra eight-pound charge, making it forty."
+          },
+          {
+            "id": "8",
+            "label": null,
+            "text": "Priya: I don't need power, so the standard pitch is fine. Just to check, where do stallholders park after unloading?"
+          },
+          {
+            "id": "9",
+            "label": null,
+            "text": "Mark: You can drive onto the square between six-thirty and seven-thirty to drop off your boxes. After that, vehicles aren't allowed near the stalls. The car park behind the town hall is reserved for shoppers, so traders must move their vans to the railway station car park—it's free on Sundays."
+          },
+          {
+            "id": "10",
+            "label": null,
+            "text": "Priya: That's very clear. One last question: what happens if there's heavy rain on Sunday morning?"
+          },
+          {
+            "id": "11",
+            "label": null,
+            "text": "Mark: Light showers don't stop us, and we don't cancel unless there are dangerous winds. If it pours, we simply shift the produce stalls inside the old corn exchange next to the square. You'll get a text message by six o'clock if we do that."
+          },
+          {
+            "id": "12",
+            "label": null,
+            "text": "Priya: That's reassuring. Thanks so much, Mark."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "note_completion",
+            "question_range": [
+              1,
+              3
+            ],
+            "instruction": "Complete the booking notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "word_limit": 1,
+            "allow_number": true,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": {
+              "format": "notes",
+              "title": "OAKFIELD WEEKEND MARKET — New Trader Booking",
+              "body": "- Trader surname: {{1}}\n- Product to sell this Sunday: {{2}}\n- Total pitch fee to pay: £ {{3}}",
+              "table": null
+            },
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "note_completion",
+                "prompt": "Trader surname: {{1}}",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 2,
+                "question_type": "note_completion",
+                "prompt": "Product to sell this Sunday: {{2}}",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 3,
+                "question_type": "note_completion",
+                "prompt": "Total pitch fee to pay: £ {{3}}",
+                "options": null,
+                "word_limit": 1
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "multiple_choice",
+            "question_range": [
+              4,
+              5
+            ],
+            "instruction": "Choose the correct letter, A, B or C.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 4,
+                "question_type": "multiple_choice",
+                "prompt": "Where must traders park their vehicles after unloading?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "on the market square"
+                  },
+                  {
+                    "key": "B",
+                    "text": "behind the town hall"
+                  },
+                  {
+                    "key": "C",
+                    "text": "at the railway station"
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 5,
+                "question_type": "multiple_choice",
+                "prompt": "What happens to produce stalls if it rains heavily on Sunday?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "The market is cancelled for the day."
+                  },
+                  {
+                    "key": "B",
+                    "text": "They are moved into a nearby building."
+                  },
+                  {
+                    "key": "C",
+                    "text": "They open later in the morning."
+                  }
+                ],
+                "word_limit": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "Kendall"
+      ],
+      "evidence_span": "Yes, it's Kendall. K-E-N-D-A-L-L.",
+      "explanation": "Priya đánh vần rõ họ là K-E-N-D-A-L-L."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "honey"
+      ],
+      "evidence_span": "this weekend I'll only be bringing honey from our family hives.",
+      "explanation": "Jams chỉ làm vào mùa hè (distractor); cuối tuần này Priya chỉ bán honey."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "32",
+        "thirty-two"
+      ],
+      "evidence_span": "A standard pitch costs thirty-two pounds for the day.",
+      "explanation": "Priya không cần điện nên không trả thêm £8 (£40 là distractor); phí phải trả là £32."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "traders must move their vans to the railway station car park—it's free on Sundays.",
+      "explanation": "Quảng trường chỉ dùng để dỡ hàng trước 7h30; bãi sau tòa thị chính dành cho khách mua sắm; người bán phải đỗ xe ở bãi ga tàu (C)."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "If it pours, we simply shift the produce stalls inside the old corn exchange next to the square.",
+      "explanation": "Chợ chỉ hủy khi có gió nguy hiểm; nếu mưa lớn, các quầy nông sản được chuyển vào trong tòa nhà old corn exchange ngay cạnh quảng trường (B)."
+    }
+  ]
+}

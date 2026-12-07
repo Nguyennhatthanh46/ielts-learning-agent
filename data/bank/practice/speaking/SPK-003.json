@@ -1,0 +1,43 @@
+{
+  "item_id": "SPK-003",
+  "bank_partition": "practice",
+  "skill": "speaking",
+  "question_type": "full_3part",
+  "topic": "everyday_technology",
+  "target_band": 6.0,
+  "difficulty": "mid",
+  "recommended_minutes": 15,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-06",
+  "provenance": null,
+  "content": {
+    "part1_questions": [
+      "What do you spend most of your time doing at work or in your studies?",
+      "Which part of a normal working or study day goes by fastest for you?",
+      "Where do you usually run into your neighbours?",
+      "What is a small favour neighbours do for each other where you live?",
+      "What do you enjoy making when you have time to cook?",
+      "How do you decide what to put in a dish you've never made before?"
+    ],
+    "part2_cue_card": {
+      "topic": "Describe a time a feature on a device helped you do something you had found difficult.",
+      "bullets": [
+        "what you had been trying to do",
+        "which feature you used",
+        "how you found out how it worked",
+        "explain why it made a difference on that occasion"
+      ],
+      "follow_up_question": "Would you use that feature again?"
+    },
+    "part3_seed_questions": [
+      "Why do some useful features take a long time to catch on?",
+      "What makes a device easy for a first-time user to explore?",
+      "How much help should a shop offer after it sells someone a device?",
+      "In which situations is it important to offer people a way to do a task by hand?",
+      "How should designers choose which features to leave out of a new product?"
+    ]
+  },
+  "answer_key": null
+}

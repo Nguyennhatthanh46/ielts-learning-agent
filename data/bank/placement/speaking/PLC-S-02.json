@@ -1,0 +1,45 @@
+{
+  "item_id": "PLC-S-02",
+  "skill": "speaking",
+  "question_type": "part1_interview",
+  "topic": "hometown_and_weather",
+  "bank_partition": "placement",
+  "target_band": 6.0,
+  "difficulty": "mid",
+  "recommended_minutes": null,
+  "source": "self_written",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-06",
+  "provenance": null,
+  "total_questions": 6,
+  "content": {
+    "part1_questions": [
+      {
+        "question_number": 1,
+        "prompt": "Where is your hometown, and what is it like to live there?"
+      },
+      {
+        "question_number": 2,
+        "prompt": "What is your favourite place to visit in your hometown or local area?"
+      },
+      {
+        "question_number": 3,
+        "prompt": "How has your hometown changed since you were a child?"
+      },
+      {
+        "question_number": 4,
+        "prompt": "What kind of weather do you prefer, and why?"
+      },
+      {
+        "question_number": 5,
+        "prompt": "How does the weather usually affect the plans you make for your free time?"
+      },
+      {
+        "question_number": 6,
+        "prompt": "Which season of the year do you find least enjoyable, and why?"
+      }
+    ]
+  },
+  "answer_key": null
+}

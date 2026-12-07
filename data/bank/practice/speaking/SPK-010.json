@@ -1,0 +1,43 @@
+{
+  "item_id": "SPK-010",
+  "bank_partition": "practice",
+  "skill": "speaking",
+  "question_type": "full_3part",
+  "topic": "information_and_media",
+  "target_band": 6.5,
+  "difficulty": "mid",
+  "recommended_minutes": 15,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-06",
+  "provenance": null,
+  "content": {
+    "part1_questions": [
+      "Where do you usually do your work or studying?",
+      "What helps you get started on a busy working or study day?",
+      "How do you usually wind down before going to sleep?",
+      "Where do you find it easiest to get a good night's sleep?",
+      "When did you last draw something, even a quick sketch?",
+      "What did you like drawing when you were younger?"
+    ],
+    "part2_cue_card": {
+      "topic": "Describe a time you checked a piece of everyday information before acting on it.",
+      "bullets": [
+        "what you needed to decide",
+        "where you first heard or read the information",
+        "what you did to check it",
+        "explain why checking mattered to you that day"
+      ],
+      "follow_up_question": "Did you share what you found with anyone?"
+    },
+    "part3_seed_questions": [
+      "What makes people trust advice from someone they know?",
+      "When is it worth looking for a second source of information?",
+      "Why might two reliable sources give different accounts of the same event?",
+      "How can an organisation make sure a correction reaches the people who saw the original message?",
+      "How should responsibility be shared when outdated information affects someone's plans?"
+    ]
+  },
+  "answer_key": null
+}

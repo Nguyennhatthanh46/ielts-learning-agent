@@ -1,0 +1,185 @@
+{
+  "item_id": "PLC-R-MID-03",
+  "bank_partition": "placement",
+  "skill": "reading",
+  "question_type": "placement_cluster",
+  "question_types": [
+    "matching_features",
+    "sentence_completion"
+  ],
+  "topic": "coastal_dune_restoration",
+  "target_band": 5.5,
+  "difficulty": "mid",
+  "total_questions": 5,
+  "recommended_minutes": null,
+  "source": "self_written",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-05",
+  "provenance": null,
+  "content": {
+    "title": "Helping Coastal Dunes Recover",
+    "passages": [
+      {
+        "passage_number": 1,
+        "topic": "coastal_dune_restoration",
+        "title": "Helping Coastal Dunes Recover",
+        "subtitle": null,
+        "word_count": 456,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "On a beach backed by dunes, the neatest path is not always the most durable one. At a small coastal reserve, staff noticed that visitors kept opening new routes across the dunes, even though a marked path already led to the beach. The unmarked routes widened during the summer. Where many people walked side by side, patches of low plants disappeared, leaving exposed sand. The staff wanted to restore vegetation without blocking access to the shore. They tried three measures in different parts of the reserve."
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "In the northern section, they built a raised boardwalk across a busy stretch. The old route crossed a hollow that often filled with water after rain. Visitors would step around the water and make the path wider. The boardwalk gave them a dry route while leaving space for plants below. Staff placed its entrance directly in line with the path from the car park. When a boardwalk at a neighbouring reserve had been built to one side of a familiar route, many visitors had continued straight ahead, even after signs directed them to the new structure."
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "Farther south, the main problem was a broken ridge of sand left by a storm. Staff installed low fences made of widely spaced wooden slats. Wind could still carry sand through the gaps, but it slowed near the fence, allowing some sand to settle. The fences were positioned on bare ground and checked regularly to see where sand was building up. Their purpose was to encourage a new ridge to form. When the ridge grew above the top of a fence, staff could install another line slightly farther back."
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "Near the village entrance, there was already enough sand to support plant growth, but a summer of heavy foot traffic had left several large patches bare. The team planted small groups of dune grass in these areas. They placed temporary markers around each group until the roots had spread. At first, some markers were barely visible from the beach. The team replaced them with taller posts after noticing that people walking back from the shore often approached the planted areas from below and could not see the original markers in time."
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "Staff assessed the measures using photographs taken once a month. They set a metal peg in the ground at each camera position and noted the direction in which the camera should face. This made it easier to compare changes at the same location over time. They also kept a separate record of storm dates. A drop in plant cover immediately after a storm would be difficult to interpret if the photographs were the only evidence. After one full year, the team could use the two records together to decide which areas needed further work."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "matching_features",
+            "question_range": [
+              1,
+              3
+            ],
+            "instruction": "Match each statement with the correct measure, A–C.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": [
+              {
+                "key": "A",
+                "text": "Raised boardwalk"
+              },
+              {
+                "key": "B",
+                "text": "Low fences"
+              },
+              {
+                "key": "C",
+                "text": "Planting dune grass"
+              }
+            ],
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "matching_features",
+                "prompt": "This measure altered the movement of wind so that more sand would be deposited.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 2,
+                "question_type": "matching_features",
+                "prompt": "This measure required more visible protection for people approaching from lower ground.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 3,
+                "question_type": "matching_features",
+                "prompt": "This measure was placed to match the direction in which visitors were already walking from the car park.",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "sentence_completion",
+            "question_range": [
+              4,
+              5
+            ],
+            "instruction": "Use NO MORE THAN TWO WORDS from the passage for each answer.",
+            "word_limit": 2,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 4,
+                "question_type": "sentence_completion",
+                "prompt": "At each photography location, staff used a {{4}} to mark where the camera should be positioned.",
+                "options": null,
+                "word_limit": 2
+              },
+              {
+                "question_number": 5,
+                "question_type": "sentence_completion",
+                "prompt": "To help interpret changes in plant cover, staff kept a separate record of {{5}}.",
+                "options": null,
+                "word_limit": 2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "Wind could still carry sand through the gaps, but it slowed near the fence, allowing some sand to settle.",
+      "explanation": "Paragraph 3 explains that the low fences (B) slowed the wind so sand would settle and build up."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "The team replaced them with taller posts after noticing that people walking back from the shore often approached the planted areas from below and could not see the original markers in time.",
+      "explanation": "Paragraph 4 describes replacing markers around planted dune grass (C) with taller posts for people walking up from the shore."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "A"
+      ],
+      "evidence_span": "Staff placed its entrance directly in line with the path from the car park.",
+      "explanation": "Paragraph 2 states that the entrance of the raised boardwalk (A) was aligned directly with the path from the car park."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "metal peg"
+      ],
+      "evidence_span": "They set a metal peg in the ground at each camera position and noted the direction in which the camera should face.",
+      "explanation": "Paragraph 5 states staff set a metal peg in the ground at each camera position."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "storm dates"
+      ],
+      "evidence_span": "They also kept a separate record of storm dates.",
+      "explanation": "Paragraph 5 states staff kept a separate record of storm dates to interpret drops in plant cover."
+    }
+  ]
+}

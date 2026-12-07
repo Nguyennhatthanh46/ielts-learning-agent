@@ -1,0 +1,22 @@
+{
+  "item_id": "PLC-W-02",
+  "skill": "writing",
+  "task_type": "task2",
+  "question_type": "discussion",
+  "topic": "urban_parks_and_housing",
+  "bank_partition": "placement",
+  "target_band": 6.0,
+  "difficulty": "mid",
+  "recommended_minutes": null,
+  "source": "self_written",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-06",
+  "provenance": null,
+  "min_words": 100,
+  "max_words": null,
+  "content": {
+    "prompt": "Some people think that city governments should use available land to build more housing, while others believe it is more important to create public parks and green spaces.\n\nDiscuss both these views and give your own opinion."
+  },
+  "answer_key": null
+}

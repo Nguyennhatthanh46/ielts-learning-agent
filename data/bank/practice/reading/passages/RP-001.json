@@ -1,0 +1,334 @@
+{
+  "item_id": "RP-001",
+  "bank_partition": "practice",
+  "skill": "reading",
+  "question_type": "single_passage",
+  "question_types": [
+    "true_false_not_given",
+    "table_completion",
+    "short_answer"
+  ],
+  "topic": "ice_harvesting_trade",
+  "target_band": 5.0,
+  "difficulty": "low",
+  "total_questions": 12,
+  "recommended_minutes": 20,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-07",
+  "provenance": null,
+  "content": {
+    "title": "The Nineteenth-Century Natural Ice Trade",
+    "passages": [
+      {
+        "passage_number": 1,
+        "topic": "ice_harvesting_trade",
+        "title": "The Nineteenth-Century Natural Ice Trade",
+        "subtitle": null,
+        "word_count": 652,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "Before mechanical refrigeration became affordable in the twentieth century, keeping food fresh during warm weather was a constant struggle. For most people in the early 1800s, ice was a local luxury collected from winter ponds and stored in underground cellars for a few wealthy estates. Yet within a few decades, blocks of frozen lake water from New England were being shipped across the Atlantic and Indian Oceans to tropical ports such as Havana, Rio de Janeiro, and Calcutta. The man most closely associated with turning winter ice into a global commodity was Frederic Tudor, a Boston merchant who first attempted the venture in 1806."
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "Tudor’s initial shipment of 130 tons of ice to the Caribbean island of Martinique ended in heavy financial loss. Local residents had no icehouses in which to store the cargo, and shopkeepers were unsure how to sell a product that melted within hours in humid air. Critics in Boston ridiculed the scheme as foolish. Rather than abandoning the idea, Tudor spent the next decade studying insulation and building double-walled wooden storage depots at his destination ports. He discovered that packing tightly stacked ice blocks in dry pine sawdust slowed melting far more effectively than hay or straw, because sawdust filled every narrow gap and blocked warm air currents."
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "Equally important to the expansion of the trade was a breakthrough in harvesting technology. In the earliest years, labourers cut ice by hand using heavy axes and long saws, a slow process that left jagged blocks of uneven sizes. Irregular blocks were awkward to load onto ships and melted faster because air pockets formed between them. In 1825, Tudor’s foreman, Nathaniel Wyeth, invented a horse-drawn ice plough fitted with parallel iron teeth. The plough scored a frozen pond into a neat grid of straight grooves, allowing crews to snap off uniform rectangular cakes at a fraction of the previous cost. Because the blocks now fitted together like bricks, a single ship could carry much larger loads with far less shrinkage during a four-month voyage."
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "Harvesting itself followed a strict winter routine. Crews waited until lake ice reached a thickness of at least twelve inches, ensuring it could safely support horses and wooden sleds. First, workers cleared away any loose snow, since a blanket of snow insulated the water below and slowed further freezing. Next, the horse-drawn plough cut deep lines across the surface, after which men used iron bars to break free long strips and float them along narrow channels to the shore. Steam-powered conveyor belts, introduced in the 1840s, then lifted the blocks into vast lakeside icehouses, where they remained stacked in sawdust until railway wagons or sailing ships arrived."
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "As supply became reliable, natural ice transformed everyday life far beyond cold drinks. Fishing fleets packed their catch in crushed ice, allowing fresh cod and haddock to reach inland markets hundreds of miles from the coast. Dairy farmers chilled milk before sending it to growing cities, reducing spoilage and lowering infant illness during summer months. By the 1860s, domestic iceboxes—wooden cabinets lined with zinc and filled weekly by delivery wagons—had become a familiar fixture in middle-class American kitchens. In Europe, meanwhile, Norwegian exporters took advantage of clear fjord lakes and short sea routes to supply London’s fishmongers and restaurants."
+          },
+          {
+            "id": "6",
+            "label": null,
+            "text": "Despite its impressive scale, the natural ice industry carried hidden vulnerabilities. Mild winters could leave lakes too thin to cut, triggering sudden price spikes in major cities. In addition, rapid industrial growth along rivers and lakes gradually polluted many traditional harvesting sites, raising public concern about bacteria trapped inside frozen water. During the late nineteenth century, engineers perfected ammonia-based compressors capable of manufacturing clean ice indoors in any climate. Breweries and meatpacking plants were the first to install artificial ice machines, followed by urban depots. By the 1920s, electric home refrigerators had begun to replace the icebox altogether, bringing the era of the great lake harvests to a quiet close."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "true_false_not_given",
+            "question_range": [
+              1,
+              5
+            ],
+            "instruction": "Do the following statements agree with the information given in the passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "true_false_not_given",
+                "prompt": "Frederic Tudor’s first voyage carrying ice to Martinique made a modest profit.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 2,
+                "question_type": "true_false_not_given",
+                "prompt": "Dry pine sawdust kept stored ice from melting better than hay or straw.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 3,
+                "question_type": "true_false_not_given",
+                "prompt": "Nathaniel Wyeth sold the patent for his horse-drawn ice plough to European exporters.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 4,
+                "question_type": "true_false_not_given",
+                "prompt": "Workers removed snow from frozen lakes because it prevented the ice beneath from growing thicker.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 5,
+                "question_type": "true_false_not_given",
+                "prompt": "Norwegian ice exporters relied on railway networks rather than sea routes to reach London.",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "table_completion",
+            "question_range": [
+              6,
+              9
+            ],
+            "instruction": "Complete the table below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.",
+            "word_limit": 2,
+            "allow_number": true,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": {
+              "format": "table",
+              "title": "Key Milestones in the Natural Ice Trade",
+              "body": null,
+              "table": {
+                "headers": [
+                  "Period",
+                  "Development",
+                  "Main Impact"
+                ],
+                "rows": [
+                  [
+                    "1806",
+                    "Frederic Tudor sent {{6}} tons of ice to Martinique.",
+                    "Revealed the need for insulated storage depots at ports."
+                  ],
+                  [
+                    "1825",
+                    "Nathaniel Wyeth created a horse-drawn {{7}} with iron teeth.",
+                    "Produced uniform blocks that reduced melting on long voyages."
+                  ],
+                  [
+                    "1840s",
+                    "Lakeside operations adopted steam-powered {{8}}.",
+                    "Moved cut ice blocks up into large storage buildings."
+                  ],
+                  [
+                    "1860s",
+                    "Middle-class homes began using wooden cabinets lined with {{9}}.",
+                    "Allowed ordinary families to keep food chilled at home."
+                  ]
+                ]
+              }
+            },
+            "questions": [
+              {
+                "question_number": 6,
+                "question_type": "table_completion",
+                "prompt": "1806 — Frederic Tudor sent {{6}} tons of ice to Martinique.",
+                "options": null,
+                "word_limit": 2
+              },
+              {
+                "question_number": 7,
+                "question_type": "table_completion",
+                "prompt": "1825 — Nathaniel Wyeth created a horse-drawn {{7}} with iron teeth.",
+                "options": null,
+                "word_limit": 2
+              },
+              {
+                "question_number": 8,
+                "question_type": "table_completion",
+                "prompt": "1840s — Lakeside operations adopted steam-powered {{8}}.",
+                "options": null,
+                "word_limit": 2
+              },
+              {
+                "question_number": 9,
+                "question_type": "table_completion",
+                "prompt": "1860s — Middle-class homes began using wooden cabinets lined with {{9}}.",
+                "options": null,
+                "word_limit": 2
+              }
+            ]
+          },
+          {
+            "group_id": "G3",
+            "question_type": "short_answer",
+            "question_range": [
+              10,
+              12
+            ],
+            "instruction": "Answer the questions below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+            "word_limit": 2,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 10,
+                "question_type": "short_answer",
+                "prompt": "What hand tools were used to break free long strips of ice after the plough had scored the surface?",
+                "options": null,
+                "word_limit": 2
+              },
+              {
+                "question_number": 11,
+                "question_type": "short_answer",
+                "prompt": "What health hazard in polluted lake ice caused growing public worry?",
+                "options": null,
+                "word_limit": 2
+              },
+              {
+                "question_number": 12,
+                "question_type": "short_answer",
+                "prompt": "Which two types of commercial facilities were the earliest to adopt artificial ice machines? (Name one: breweries and ...)",
+                "options": null,
+                "word_limit": 2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "FALSE"
+      ],
+      "evidence_span": "Tudor’s initial shipment of 130 tons of ice to the Caribbean island of Martinique ended in heavy financial loss.",
+      "explanation": "The passage states that Tudor's first shipment to Martinique ended in heavy financial loss, contradicting the claim of a modest profit."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "TRUE"
+      ],
+      "evidence_span": "He discovered that packing tightly stacked ice blocks in dry pine sawdust slowed melting far more effectively than hay or straw, because sawdust filled every narrow gap and blocked warm air currents.",
+      "explanation": "Paragraph 2 confirms that dry pine sawdust slowed melting much more effectively than hay or straw."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "NOT GIVEN"
+      ],
+      "evidence_span": null,
+      "explanation": "The passage mentions Wyeth's invention of the ice plough and later mentions Norwegian exporters, but gives no information about selling a patent to Europe."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "TRUE"
+      ],
+      "evidence_span": "First, workers cleared away any loose snow, since a blanket of snow insulated the water below and slowed further freezing.",
+      "explanation": "Paragraph 4 explains that snow insulated the water beneath and slowed further freezing, so crews cleared it away."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "FALSE"
+      ],
+      "evidence_span": "In Europe, meanwhile, Norwegian exporters took advantage of clear fjord lakes and short sea routes to supply London’s fishmongers and restaurants.",
+      "explanation": "Paragraph 5 states that Norwegian exporters used short sea routes to supply London, not railway networks."
+    },
+    {
+      "question_number": 6,
+      "accepted_answers": [
+        "130"
+      ],
+      "evidence_span": "Tudor’s initial shipment of 130 tons of ice to the Caribbean island of Martinique ended in heavy financial loss.",
+      "explanation": "Paragraph 2 specifies that the initial 1806 shipment was 130 tons."
+    },
+    {
+      "question_number": 7,
+      "accepted_answers": [
+        "ice plough",
+        "plough"
+      ],
+      "evidence_span": "In 1825, Tudor’s foreman, Nathaniel Wyeth, invented a horse-drawn ice plough fitted with parallel iron teeth.",
+      "explanation": "Paragraph 3 identifies Wyeth's 1825 invention as a horse-drawn ice plough."
+    },
+    {
+      "question_number": 8,
+      "accepted_answers": [
+        "conveyor belts"
+      ],
+      "evidence_span": "Steam-powered conveyor belts, introduced in the 1840s, then lifted the blocks into vast lakeside icehouses, where they remained stacked in sawdust until railway wagons or sailing ships arrived.",
+      "explanation": "Paragraph 4 states that steam-powered conveyor belts were introduced in the 1840s to lift blocks into lakeside icehouses."
+    },
+    {
+      "question_number": 9,
+      "accepted_answers": [
+        "zinc"
+      ],
+      "evidence_span": "By the 1860s, domestic iceboxes—wooden cabinets lined with zinc and filled weekly by delivery wagons—had become a familiar fixture in middle-class American kitchens.",
+      "explanation": "Paragraph 5 notes that domestic iceboxes were wooden cabinets lined with zinc."
+    },
+    {
+      "question_number": 10,
+      "accepted_answers": [
+        "iron bars"
+      ],
+      "evidence_span": "Next, the horse-drawn plough cut deep lines across the surface, after which men used iron bars to break free long strips and float them along narrow channels to the shore.",
+      "explanation": "Paragraph 4 specifies that workers used iron bars to break free long strips of ice."
+    },
+    {
+      "question_number": 11,
+      "accepted_answers": [
+        "bacteria"
+      ],
+      "evidence_span": "In addition, rapid industrial growth along rivers and lakes gradually polluted many traditional harvesting sites, raising public concern about bacteria trapped inside frozen water.",
+      "explanation": "Paragraph 6 mentions growing public concern about bacteria trapped inside frozen water from polluted sites."
+    },
+    {
+      "question_number": 12,
+      "accepted_answers": [
+        "meatpacking plants"
+      ],
+      "evidence_span": "Breweries and meatpacking plants were the first to install artificial ice machines, followed by urban depots.",
+      "explanation": "Paragraph 6 states that breweries and meatpacking plants were the first to install artificial ice machines."
+    }
+  ]
+}

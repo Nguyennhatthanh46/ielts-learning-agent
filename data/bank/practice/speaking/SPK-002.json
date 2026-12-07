@@ -1,0 +1,43 @@
+{
+  "item_id": "SPK-002",
+  "bank_partition": "practice",
+  "skill": "speaking",
+  "question_type": "full_3part",
+  "topic": "daily_transport",
+  "target_band": 6.0,
+  "difficulty": "mid",
+  "recommended_minutes": 15,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-06",
+  "provenance": null,
+  "content": {
+    "part1_questions": [
+      "What do you remember most clearly about the area where you grew up?",
+      "What would you show someone spending their first afternoon there?",
+      "What is the first part of your morning that you really enjoy?",
+      "How is your morning different on a day off?",
+      "What do you most often take photos of?",
+      "Which photos do you like to keep on display?"
+    ],
+    "part2_cue_card": {
+      "topic": "Describe a time your usual journey was interrupted and you found another way to reach your destination.",
+      "bullets": [
+        "where you needed to go",
+        "what interrupted the journey",
+        "how you chose another way to get there",
+        "explain why you would or would not use that route again"
+      ],
+      "follow_up_question": "Did you tell anyone about the route you took?"
+    },
+    "part3_seed_questions": [
+      "Why do people stick with a familiar route even when there are other options?",
+      "Who is likely to experience the most difficulty when a bus route changes?",
+      "How could transport operators make unexpected changes easier for passengers?",
+      "What makes a longer route attractive to pedestrians?",
+      "When should a city give reliability priority over shorter journey times?"
+    ]
+  },
+  "answer_key": null
+}

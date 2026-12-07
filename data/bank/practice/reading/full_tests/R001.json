@@ -1,0 +1,1122 @@
+{
+  "item_id": "R001",
+  "bank_partition": "practice",
+  "skill": "reading",
+  "question_type": "full_test",
+  "question_types": [
+    "true_false_not_given",
+    "note_completion",
+    "matching_headings",
+    "matching_features",
+    "multiple_choice_multi",
+    "multiple_choice",
+    "summary_completion_box",
+    "yes_no_not_given"
+  ],
+  "topic": "academic_reading_full_test",
+  "target_band": 6.5,
+  "difficulty": "mid",
+  "total_questions": 40,
+  "recommended_minutes": 60,
+  "source": "self_written",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-03",
+  "provenance": null,
+  "content": {
+    "title": "IELTS Academic Reading Full Practice Test 1",
+    "passages": [
+      {
+        "passage_number": 1,
+        "topic": "ancient_roman_concrete",
+        "title": "The Enduring Chemistry of Ancient Roman Concrete",
+        "subtitle": null,
+        "word_count": 863,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "Standing in the heart of Rome, the Pantheon has defied gravity and time since its completion around 125 CE. Most astonishing to structural engineers is its coffered dome: spanning more than forty-three metres in diameter, it remains the largest unreinforced concrete dome ever erected. Whereas contemporary steel-reinforced concrete bridges, seawalls, and flyovers frequently begin to deteriorate within fifty to eighty years—largely because infiltrating water corrodes internal metal bars, causing them to expand and rupture the surrounding matrix—Roman monuments have survived nearly two millennia of seismic tremors, chemical weathering, and relentless coastal surf. For decades, researchers assumed this longevity stemmed chiefly from architectural over-engineering, such as immensely thick walls. Recent advances in high-resolution microscopy and synchrotron X-ray diffraction, however, have revealed that the true secret lies at the molecular scale."
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "Ancient builders referred to their structural binder as opus caementicium. Its foundational recipe was documented in the first century BCE by the Roman architect and military engineer Vitruvius in his ten-volume treatise De Architectura. Vitruvius emphasised the importance of blending lime mortar with pulvis Puteolanus—beds of powdery volcanic ash quarried near the town of Pozzuoli on the Bay of Naples—alongside fist-sized chunks of volcanic tuff or brick rubble. Modern geologists led by Marie Jackson at the University of Utah examined drill cores extracted from submerged Roman harbour piers along the Italian coast and uncovered an unexpected phenomenon. Rather than eroding the marine structures, seawater percolating through the concrete dissolved glassy minerals within the volcanic ash, triggering the growth of rare, interlocking plate-like crystals known as aluminous tobermorite. Acting like microscopic fibres, these crystals arrested fractures and progressively toughened the piers against pounding waves."
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "Yet volcanic ash alone could not explain why inland Roman structures, far removed from seawater, displayed comparable resilience. For generations, materials scientists inspecting cross-sections of Roman walls noticed millimetre-scale white flecks of calcium-rich material—known as lime clasts—peppered ubiquitously throughout the ancient binder, yet conspicuously absent from modern concrete mixes. Throughout the twentieth century, the prevailing scholarly consensus dismissed these chalky inclusions as evidence of sloppy site supervision, incomplete stirring, or substandard raw ingredients. Given how meticulously Roman masons selected stone aggregates and regulated construction phases across vast imperial territories, however, Massachusetts Institute of Technology professor Admir Masic questioned whether such widespread features could plausibly be written off as mere carelessness."
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "To test that scepticism, Masic and an international team analysed two-thousand-year-old mortar samples from the fortified walls of Privernum, an ancient settlement south of Rome. Earlier attempts to recreate opus caementicium had been guided by traditional readings of Vitruvius, who described combining baked limestone with water in pits to produce a smooth, putty-like paste—a process known as slaking—well before volcanic ash and rock aggregate were folded in. Because slaking releases chemical energy beforehand, scholars had long presumed that Roman masons worked exclusively with pre-slaked lime paste, which should theoretically have left behind a uniform, clast-free mortar. Chemical mapping of the Privernum clasts told a strikingly different story: the white fragments exhibited fragile, fractured internal textures characteristic of calcium compounds formed under dehydrated, extreme thermal conditions."
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "Masic’s team concluded that Roman builders employed—either alongside or instead of slaked paste—a technique termed 'hot mixing'. In this process, masons combined dry quicklime (highly reactive calcium oxide produced by roasting limestone) directly with volcanic ash and water on site. The resulting exothermic reaction generated intense heat within the churning mortar. Far from being an unwanted hazard, this thermal surge delivered two decisive engineering advantages. First, elevated temperatures forged high-surface-area chemical phases around the inclusions that could never develop in cool, pre-slaked pastes. Second, the warmth accelerated chemical bonding across the binder, dramatically shortening setting times and allowing imperial work crews to erect vaults and defensive ramparts far more rapidly."
+          },
+          {
+            "id": "6",
+            "label": null,
+            "text": "Crucially, hot mixing trapped porous, brittle lime clasts inside the hardened concrete, turning them into autonomous reservoirs of chemical repair. Laboratory stress tests on Roman-inspired concrete mixes demonstrated how this self-healing loop operates. Because the lime clasts are mechanically weaker than the surrounding volcanic binder, newly formed cracks do not spread randomly; instead, they naturally migrate toward and split open the embedded clasts. Once moisture seeps into these microscopic fissures from the atmosphere or ground, it dissolves the exposed calcium inside the clasts into a saturated liquid. That solution either recrystallises swiftly as calcium carbonate—mineralogically termed calcite—gluing the fracture shut within two weeks, or reacts anew with nearby volcanic ash to reinforce the damaged zone before minor flaws can coalesce into catastrophic failure."
+          },
+          {
+            "id": "7",
+            "label": null,
+            "text": "These archaeological insights carry urgent implications for twenty-first-century climate policy. Ordinary Portland cement—the indispensable glue of modern urbanisation—is manufactured by firing crushed limestone and clay inside giant rotary kilns at roughly 1,450°C. Between fuel combustion and the chemical release of carbon trapped in stone, cement manufacturing accounts for approximately eight per cent of global human-made carbon dioxide emissions. Because Portland cement formulations are engineered for chemical uniformity, unhealed micro-fissures inevitably widen over time, condemning cities to costly cycles of demolition and replacement. By adapting Roman hot-mixing chemistry into commercial building standards, civil engineers hope not merely to tweak furnace efficiency, but to double or triple the functional lifespan of highways, bridges, and coastal defences—slashing global demand for fresh cement in the decades ahead."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "true_false_not_given",
+            "question_range": [
+              1,
+              6
+            ],
+            "instruction": "Do the following statements agree with the information given in the passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "true_false_not_given",
+                "prompt": "The dome of the Pantheon owes its long-term structural survival to internal metal reinforcement.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 2,
+                "question_type": "true_false_not_given",
+                "prompt": "Vitruvius personally supervised the construction of several Roman harbours around the Bay of Naples.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 3,
+                "question_type": "true_false_not_given",
+                "prompt": "Contact with seawater strengthens Roman marine concrete by stimulating the growth of beneficial mineral crystals.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 4,
+                "question_type": "true_false_not_given",
+                "prompt": "Twentieth-century researchers generally regarded the white lime fragments in Roman mortar as an intentional design feature.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 5,
+                "question_type": "true_false_not_given",
+                "prompt": "Conventional interpretations of Vitruvius’s writings led historians to believe that Romans mixed limestone with water prior to making mortar.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 6,
+                "question_type": "true_false_not_given",
+                "prompt": "Mortar samples recovered from Privernum proved more resistant to earthquake damage than samples taken from the Pantheon.",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "note_completion",
+            "question_range": [
+              7,
+              13
+            ],
+            "instruction": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
+            "word_limit": 1,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": {
+              "format": "notes",
+              "title": "Roman ‘Hot Mixing’ and Modern Applications",
+              "body": "The Hot-Mixing Process\n- Rather than relying solely on slaked paste, Roman masons mixed volcanic ash and water directly with dry {{7}} (calcium oxide).\n- The chemical reaction released considerable {{8}} inside the mixture, creating unique compounds and speeding up construction.\n\nHow Self-Healing Works\n- Because embedded lime clasts are comparatively fragile, emerging {{9}} tend to travel straight into them.\n- When {{10}} enters the damaged area, it dissolves calcium from the clasts into a rich solution.\n- This liquid either hardens into {{11}} to seal the gap or triggers secondary reactions with surrounding ash.\n\nEnvironmental Relevance Today\n- Producing modern Portland cement involves baking raw materials in {{12}} at extreme temperatures, generating around 8% of global carbon emissions.\n- Incorporating ancient self-healing principles could cut overall emissions by extending the {{13}} of contemporary infrastructure.",
+              "table": null
+            },
+            "questions": [
+              {
+                "question_number": 7,
+                "question_type": "note_completion",
+                "prompt": "Rather than relying solely on slaked paste, Roman masons mixed volcanic ash and water directly with dry {{7}} (calcium oxide).",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 8,
+                "question_type": "note_completion",
+                "prompt": "The chemical reaction released considerable {{8}} inside the mixture, creating unique compounds and speeding up construction.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 9,
+                "question_type": "note_completion",
+                "prompt": "Because embedded lime clasts are comparatively fragile, emerging {{9}} tend to travel straight into them.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 10,
+                "question_type": "note_completion",
+                "prompt": "When {{10}} enters the damaged area, it dissolves calcium from the clasts into a rich solution.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 11,
+                "question_type": "note_completion",
+                "prompt": "This liquid either hardens into {{11}} to seal the gap or triggers secondary reactions with surrounding ash.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 12,
+                "question_type": "note_completion",
+                "prompt": "Producing modern Portland cement involves baking raw materials in {{12}} at extreme temperatures, generating around 8% of global carbon emissions.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 13,
+                "question_type": "note_completion",
+                "prompt": "Incorporating ancient self-healing principles could cut overall emissions by extending the {{13}} of contemporary infrastructure.",
+                "options": null,
+                "word_limit": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "passage_number": 2,
+        "topic": "soil_ecoacoustics",
+        "title": "Eavesdropping on the Underground: The Rise of Soil Ecoacoustics",
+        "subtitle": null,
+        "word_count": 861,
+        "paragraphs": [
+          {
+            "id": "A",
+            "label": "A",
+            "text": "Recent global biodiversity assessments estimate that roughly fifty-nine per cent of all species on Earth spend part or all of their lives beneath the soil surface, making soil the planet’s single most biodiverse habitat. From microscopic fungi and springtails to burrowing beetles and earthworms, subterranean communities drive nutrient cycling, carbon sequestration, and flood regulation. Yet monitoring the vitality of this hidden realm has remained stubbornly archaic. Standard ecological surveys rely on digging soil cores, setting lethal pitfall traps, or flushing invertebrates to the surface using chemical irritants such as mustard solutions—procedures that are labour-intensive, spatially limited, and inherently destructive to the very microhabitats scientists wish to preserve. Environmental DNA metabarcoding offers high taxonomic precision, but laboratory sequencing remains expensive and struggles to distinguish living, active organisms from lingering genetic traces left by dead ones."
+          },
+          {
+            "id": "B",
+            "label": "B",
+            "text": "In search of a non-invasive diagnostic tool, ecologists are increasingly turning to microphones rather than spades. While passive acoustic monitoring has long been deployed in rainforest canopies to catalogue birdsong and in oceans to track migrating whales, listening underground builds upon decades of specialised agricultural engineering. Beginning in the late twentieth century, entomologist Richard Mankin and colleagues at the United States Department of Agriculture pioneered the use of accelerometers, geophones, and piezoelectric contact sensors attached to metal waveguides pushed into turf and orchard soils. Originally devised to pinpoint infestations of root-chewing beetle grubs and subterranean termites without excavating entire fields, Mankin’s work established a foundational principle: hidden invertebrates generate detectable vibrational pulses as they crawl, scrape mandibles against roots, and shift mineral grains."
+          },
+          {
+            "id": "C",
+            "label": "C",
+            "text": "Over the past decade, this targeted pest-detection technology has widened into holistic ‘soil ecoacoustics’—an evolution propelled by an unusual convergence of sound art and restoration science. Swiss acoustic researcher and composer Marcus Maeder helped spark broader scientific curiosity through his Sounding Soil installations, using ultra-sensitive probes to render the crackles, clicks, and low-frequency rumbles of alpine meadows audible to museum audiences and agronomists alike. Building on these instrumentation breakthroughs, restoration ecologist Jake Robinson at Flinders University conducted systematic field trials across temperate forest plots in the United Kingdom and grassy woodlands in southern Australia. Comparing degraded pastureland against plots undergoing active revegetation and intact remnant bushland, Robinson’s teams demonstrated that older, more biodiverse soils emit markedly louder, more intricate acoustic signatures than cleared or compacted ground."
+          },
+          {
+            "id": "D",
+            "label": "D",
+            "text": "Because isolating the footsteps or feeding clicks of individual millimetre-sized mites amidst thousands of overlapping signals is practically impossible, soil ecoacousticians rarely attempt species-by-species identification. Instead, they borrow mathematical metrics known as acoustic indices to summarise the entire subterranean ‘sonoscape’. Algorithms such as the Acoustic Complexity Index (ACI) quantify rapid fluctuations in amplitude across frequency bands—a reliable proxy for biological bustle—while the Normalised Difference Soundscape Index weighs higher-frequency biological crackles against low-frequency mechanical hums generated by distant highway traffic or farm machinery. Across multiple field chronosequences, surges in these composite scores consistently mirror rises in invertebrate abundance and richness verified through subsequent physical sampling."
+          },
+          {
+            "id": "E",
+            "label": "E",
+            "text": "Few organisms illustrate the dual mechanics of underground sound better than earthworms. Celebrated since Charles Darwin’s time as ‘ecosystem engineers’, earthworms contribute directly to subterranean recordings through bioturbation: the rhythmic rasping, ingestion, and peristaltic squeezing of soil particles as they excavate burrows. Intriguingly, however, earthworms also reshape the acoustic physics of their habitat. By tunnelling through dense clay or loam, casting porous aggregates, and altering moisture retention, they transform how sound waves travel through the earth. A soil profile rich in earthworm galleries acts less like a solid brick wall and more like a chambered sponge—shifting acoustic impedance and modifying how far the faint clicks of smaller arthropods can travel toward a recording probe."
+          },
+          {
+            "id": "F",
+            "label": "F",
+            "text": "The practical appeal of underground listening spans conservation policy and commercial agriculture. Above-ground restoration projects have historically judged success by counting saplings or returning woodland birds, assuming that below-ground food webs automatically rebound in tandem—an assumption ecological audits have repeatedly shown to be premature. Compacted, biologically silent soils can stall tree growth for decades even under lush artificial plantings; autonomous soil sensors allow land managers to verify whether subterranean life is genuinely recovering alongside the canopy. Meanwhile, regenerative farming initiatives are trialling rapid acoustic spot-checks to evaluate whether reduced tillage, cover cropping, and cuts in synthetic pesticide use are reviving topsoil biology over successive growing seasons."
+          },
+          {
+            "id": "G",
+            "label": "G",
+            "text": "Formidable methodological obstacles nonetheless stand between experimental trials and standardised global deployment. Unlike open air or deep water, soil is a dense, triphasic patchwork of mineral grains, air pockets, and capillary water that severely dampens and scatters acoustic energy; high-frequency clicks from small arthropods often fade into background hiss within mere centimetres of a probe. Furthermore, ecological consultant and researcher Carlos Abrahams has cautioned that analytical pipelines borrowed wholesale from avian bioacoustics rely on stationary signal assumptions ill-suited to subterranean physics, urging engineers to design bespoke hardware and classification models tailored to solid substrates. Equally vexing is signal ambiguity: plant roots elongating through dry soil, trapped air bubbles popping after rainfall, and thermal soil settling all generate sharp micro-impulses easily confused with feeding fauna. Disentangling living activity from geophysical background noise will require pairing controlled laboratory mesocosms with machine-learning classifiers before soil ecoacoustics can fulfil its promise as a universal stethoscope for terrestrial health."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "matching_headings",
+            "question_range": [
+              14,
+              20
+            ],
+            "instruction": "Reading Passage 2 has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. Write the correct number, i–ix.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": [
+              {
+                "key": "i",
+                "text": "Mathematical tools for translating underground noise into ecological data"
+              },
+              {
+                "key": "ii",
+                "text": "Why conventional methods of studying soil organisms fall short"
+              },
+              {
+                "key": "iii",
+                "text": "How one group of invertebrates both produces and modifies subterranean sound"
+              },
+              {
+                "key": "iv",
+                "text": "Tracing the agricultural origins of underground listening hardware"
+              },
+              {
+                "key": "v",
+                "text": "Financial subsidies encouraging farmers to install acoustic monitors"
+              },
+              {
+                "key": "vi",
+                "text": "Physical and analytical hurdles that still confront the discipline"
+              },
+              {
+                "key": "vii",
+                "text": "Bridging artistic exploration and empirical restoration science"
+              },
+              {
+                "key": "viii",
+                "text": "Practical uses for evaluating land recovery and farming practices"
+              },
+              {
+                "key": "ix",
+                "text": "Replacing above-ground wildlife surveys with subterranean monitoring"
+              }
+            ],
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 14,
+                "question_type": "matching_headings",
+                "prompt": "Paragraph A",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 15,
+                "question_type": "matching_headings",
+                "prompt": "Paragraph B",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 16,
+                "question_type": "matching_headings",
+                "prompt": "Paragraph C",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 17,
+                "question_type": "matching_headings",
+                "prompt": "Paragraph D",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 18,
+                "question_type": "matching_headings",
+                "prompt": "Paragraph E",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 19,
+                "question_type": "matching_headings",
+                "prompt": "Paragraph F",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 20,
+                "question_type": "matching_headings",
+                "prompt": "Paragraph G",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "matching_features",
+            "question_range": [
+              21,
+              24
+            ],
+            "instruction": "Look at the following statements and the list of researchers below. Match each statement with the correct researcher, A–D.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": [
+              {
+                "key": "A",
+                "text": "Richard Mankin"
+              },
+              {
+                "key": "B",
+                "text": "Marcus Maeder"
+              },
+              {
+                "key": "C",
+                "text": "Jake Robinson"
+              },
+              {
+                "key": "D",
+                "text": "Carlos Abrahams"
+              }
+            ],
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 21,
+                "question_type": "matching_features",
+                "prompt": "Showed across woodland sites at varying stages of recovery that healthier soils produce richer acoustic profiles.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 22,
+                "question_type": "matching_features",
+                "prompt": "Warned that standard audio-analysis frameworks developed for open air are poorly matched to the physical properties of soil.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 23,
+                "question_type": "matching_features",
+                "prompt": "Engineered underground sensor setups initially aimed at locating crop-damaging insect larvae without digging.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 24,
+                "question_type": "matching_features",
+                "prompt": "Used sound installations to bring hidden soil noises to public and scientific notice prior to broader ecological trials.",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G3",
+            "question_type": "multiple_choice_multi",
+            "question_range": [
+              25,
+              26
+            ],
+            "instruction": "Choose TWO letters, A–E.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": 2,
+            "reuse_options": false,
+            "shared_options": [
+              {
+                "key": "A",
+                "text": "Inserting metal acoustic probes routinely disrupts the feeding behaviour of nearby earthworms."
+              },
+              {
+                "key": "B",
+                "text": "Dense, uneven soil structures cause sound waves to weaken rapidly over very short distances."
+              },
+              {
+                "key": "C",
+                "text": "High soil moisture permanently corrodes sensitive piezoelectric contact microphones."
+              },
+              {
+                "key": "D",
+                "text": "Non-animal noises such as growing plant roots or shifting water can be mistaken for invertebrate activity."
+              },
+              {
+                "key": "E",
+                "text": "Current acoustic algorithms cannot process field recordings lasting longer than a few minutes."
+              }
+            ],
+            "shared_stimulus": {
+              "format": "prompt_box",
+              "title": null,
+              "body": "Which TWO challenges associated with conducting soil ecoacoustic research are mentioned by the writer?",
+              "table": null
+            },
+            "questions": [
+              {
+                "question_number": 25,
+                "question_type": "multiple_choice_multi",
+                "prompt": "Which TWO challenges associated with conducting soil ecoacoustic research are mentioned by the writer? (Selection 1 of 2)",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 26,
+                "question_type": "multiple_choice_multi",
+                "prompt": "Which TWO challenges associated with conducting soil ecoacoustic research are mentioned by the writer? (Selection 2 of 2)",
+                "options": null,
+                "word_limit": null
+              }
+            ],
+            "unordered_answers": true
+          }
+        ]
+      },
+      {
+        "passage_number": 3,
+        "topic": "innovation_productivity_paradox",
+        "title": "The Innovation Paradox: Why Technological Triumphs Mask Economic Drag",
+        "subtitle": null,
+        "word_count": 938,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "Few eras have felt as saturated with scientific astonishment as our own. Within little more than a decade, artificial intelligence has mastered protein-folding prediction, mRNA platforms have compressed vaccine development from years into months, and reusable orbital rockets have become commercial routine. Yet when macroeconomists inspect national income accounts across advanced industrialised nations, this dazzling spectacle largely evaporates. Total factor productivity—economists’ yardstick for how efficiently an economy converts combined labour and capital into output, and the ultimate engine of rising living standards—has expanded at less than half the annual pace recorded during the post-war decades between 1947 and 1973. Updating Nobel laureate Robert Solow’s famous 1987 quip that the computer age was visible everywhere except in the productivity statistics, contemporary observers face a sharper conundrum: why does an apparent golden age of invention coincide with stubbornly pedestrian economic growth?"
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "One influential camp diagnoses a supply-side malady at the very heart of discovery. In a landmark 2020 study titled Are Ideas Getting Harder to Find?, economists Nicholas Bloom, Charles Jones, John Van Reenen, and Michael Webb assembled microeconomic data spanning semiconductors, agricultural crop yields, and oncology clinical trials. Their central finding was sobering: constant rates of technological progress are no longer sustained by constant levels of human ingenuity, but only by throwing exponentially larger armies of researchers at each successive problem. Consider Moore’s Law, the celebrated empirical regularity whereby the number of transistors packed onto an integrated circuit doubles roughly every two years. Maintaining that steady cadence today requires more than eighteen times the number of researchers needed in the early 1970s; in other words, individual research productivity in chip design has plunged by over ninety per cent. Comparable diminishing returns appear in corn breeding and life-saving pharmaceutical development, where each additional year of patient survival demands ever more clinical trial expenditure."
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "Why should nature grow stingier with its secrets? Economist Benjamin Jones attributes part of this friction to an inescapable ‘burden of knowledge’. Early pioneers in aviation or electromagnetism stood near a shallow frontier: a gifted generalist could absorb the entirety of a discipline by their early twenties and make transformative leaps using modest workshop tools. As humanity’s stock of accumulated knowledge swells, however, aspiring innovators must spend far more years in doctoral and postdoctoral training merely to reach the cutting edge. By the time scientists begin independent inquiry, they are older, confined to razor-thin sub-specialisations, and reliant on sprawling, bureaucratic consortia to synthesise insights across adjacent fields. Low-hanging fruit having been picked, harvesting discoveries higher in the canopy demands taller ladders and larger crews."
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "A rival school of thought rejects this pessimistic reading, arguing instead that macroeconomic statistics suffer from profound implementation lags whenever society confronts a ‘general-purpose technology’ (GPT)—a foundational breakthrough, like the steam engine, electricity, or machine learning, capable of reshaping virtually every sector. Economic historian Paul David famously documented how American manufacturing productivity languished for nearly forty years after Thomas Edison unveiled practical electric dynamos in the 1880s. Early factory owners simply unbolted central steam engines and slotted large electric motors in their place, retaining legacy shafts, belts, and multi-storey layouts built around steam power. Productivity surged only in the 1920s, after a new generation of industrialists undertook a complete architectural overhaul: flattening factories into sprawling single-storey plants where compact unit motors powered modular assembly lines and empowered workers to reconfigure workflows autonomously."
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "Building on this historical template, Erik Brynjolfsson, Daniel Rock, and Chad Syverson formalised what they call the ‘Productivity J-Curve’. When a potent GPT arrives, macroeconomic statistics frequently register an initial, deceptive slump—or at best a prolonged lull—even as corporate enthusiasm accelerates. That dip occurs because forward-looking firms divert substantial labour and capital away from immediate goods production toward internal organisational restructuring: retraining personnel, redesigning supply chains, cleaning proprietary datasets, and establishing new governance protocols. Because standard national income accounts classify most of this intangible spending as routine intermediate expenses rather than durable capital formation, firms appear on paper to be consuming vast inputs while generating no extra output. Only years later, once complementary human and organisational systems finally lock into place, do enterprises enter the harvesting phase, triggering a sharp upward inflection in output per hour. Paradoxically, during this later phase, official productivity growth is artificially inflated—overestimating the true efficiency gains of that moment because enterprises are silently drawing income from unrecorded intangible capital accumulated during the lean years."
+          },
+          {
+            "id": "6",
+            "label": null,
+            "text": "Compounding this temporal distortion is a chronic measurement blind spot regarding digital welfare. Gross domestic product tracks market transactions priced in currency; when encyclopedia publishers sold leather-bound volumes or travel agents charged booking commissions, their output added neatly to national accounts. Today, zero-price digital utilities—from open-source software libraries and encyclopaedic search engines to real-time satellite navigation—register virtually nil in GDP tables once advertising revenues are netted out, despite generating trillions of dollars in unpriced consumer surplus. An economy shifting steadily from tangible commodities toward weightless, zero-marginal-cost services may therefore be enriching daily life far faster than twentieth-century statistical instruments can detect."
+          },
+          {
+            "id": "7",
+            "label": null,
+            "text": "Ultimately, framing the productivity puzzle as a zero-sum contest between diminishing research returns and the J-Curve mistakes two interlocking mechanisms for incompatible rivals. Both forces can—and almost certainly do—operate simultaneously. Discovering foundational scientific principles may genuinely demand heavier human and computational investment than it did half a century ago, even as the breakthroughs that do emerge stall inside corporate bottlenecks awaiting organisational reinvention. Even if generative artificial intelligence eventually alleviates the burden of knowledge by sifting rapidly through vast molecular or engineering search spaces—thereby reviving upstream research efficiency—the resulting inventions will still have to traverse the slow, friction-laden valley of institutional adaptation before leaving an unmistakable imprint on aggregate economic statistics."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "multiple_choice",
+            "question_range": [
+              27,
+              31
+            ],
+            "instruction": "Choose the correct letter, A, B, C, or D.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 27,
+                "question_type": "multiple_choice",
+                "prompt": "In the first paragraph, why does the writer contrast recent scientific achievements with macroeconomic figures?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "To argue that government statistical agencies systematically miscalculate industrial output"
+                  },
+                  {
+                    "key": "B",
+                    "text": "To highlight a puzzling disconnect between visible technological progress and slow productivity growth"
+                  },
+                  {
+                    "key": "C",
+                    "text": "To suggest that modern medical and aerospace breakthroughs are less significant than post-war inventions"
+                  },
+                  {
+                    "key": "D",
+                    "text": "To demonstrate that advanced economies inevitably decelerate once manufacturing declines"
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 28,
+                "question_type": "multiple_choice",
+                "prompt": "What does the semiconductor example cited by Bloom and his colleagues illustrate?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "Computer chip performance has stalled despite record levels of corporate funding."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Sustaining a steady pace of innovation now requires vastly greater human research effort."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Hardware engineering depends more heavily on academic collaboration than pharmaceutical trials do."
+                  },
+                  {
+                    "key": "D",
+                    "text": "High staff turnover in technology companies has eroded individual researcher skill."
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 29,
+                "question_type": "multiple_choice",
+                "prompt": "According to Benjamin Jones’s ‘burden of knowledge’ hypothesis, contemporary researchers are disadvantaged because",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "universities prioritise theoretical qualifications over practical commercial invention."
+                  },
+                  {
+                    "key": "B",
+                    "text": "funding bodies have become reluctant to support unconventional scientific ideas."
+                  },
+                  {
+                    "key": "C",
+                    "text": "mastering an expanding body of existing knowledge delays and narrows their innovative work."
+                  },
+                  {
+                    "key": "D",
+                    "text": "strict patent laws prevent young scientists from building upon foundational discoveries."
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 30,
+                "question_type": "multiple_choice",
+                "prompt": "Why does the writer refer to the historical shift from steam engines to electric motors in the fourth paragraph?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "To show that transformative technologies boost efficiency only after workplaces are fundamentally reorganised"
+                  },
+                  {
+                    "key": "B",
+                    "text": "To prove that nineteenth-century factory owners were less open to risk than modern executives"
+                  },
+                  {
+                    "key": "C",
+                    "text": "To illustrate how infrastructure upgrade costs can permanently outweigh labour savings"
+                  },
+                  {
+                    "key": "D",
+                    "text": "To question whether machine learning truly qualifies as a general-purpose technology"
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 31,
+                "question_type": "multiple_choice",
+                "prompt": "In the fourth paragraph, the phrase ‘architectural overhaul’ refers to",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "the aesthetic restoration of nineteenth-century industrial buildings."
+                  },
+                  {
+                    "key": "B",
+                    "text": "the replacement of coal-fired power stations with municipal electricity grids."
+                  },
+                  {
+                    "key": "C",
+                    "text": "the comprehensive redesign of plant layouts and production workflows around electric power."
+                  },
+                  {
+                    "key": "D",
+                    "text": "the revision of factory safety codes by twentieth-century regulators."
+                  }
+                ],
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "summary_completion_box",
+            "question_range": [
+              32,
+              36
+            ],
+            "instruction": "Complete the summary using the list of words, A–I, below.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": [
+              {
+                "key": "A",
+                "text": "investment"
+              },
+              {
+                "key": "B",
+                "text": "automation"
+              },
+              {
+                "key": "C",
+                "text": "slowdown"
+              },
+              {
+                "key": "D",
+                "text": "depreciation"
+              },
+              {
+                "key": "E",
+                "text": "overstatement"
+              },
+              {
+                "key": "F",
+                "text": "specialisation"
+              },
+              {
+                "key": "G",
+                "text": "undervaluation"
+              },
+              {
+                "key": "H",
+                "text": "restructuring"
+              },
+              {
+                "key": "I",
+                "text": "surge"
+              }
+            ],
+            "shared_stimulus": {
+              "format": "summary",
+              "title": "The Mechanics of the Productivity J-Curve",
+              "body": "According to Erik Brynjolfsson and his co-authors, the arrival of a general-purpose technology frequently triggers an initial, deceptive {{32}} in recorded productivity. This happens because enterprises redirect labour and funds away from immediate production toward internal {{33}}—including employee retraining, supply-chain redesign, and new governance rules. Because conventional national accounting treats most of this outlay as a routine operating expense rather than durable {{34}}, official figures fail to capture the true value being built. Once complementary systems align, however, a delayed {{35}} eventually appears in macroeconomic output. Paradoxically, during this later stage, official metrics may exhibit a statistical {{36}} of contemporary efficiency, since firms are reaping rewards from unrecorded groundwork laid years earlier.",
+              "table": null
+            },
+            "questions": [
+              {
+                "question_number": 32,
+                "question_type": "summary_completion_box",
+                "prompt": "According to Erik Brynjolfsson and his co-authors, the arrival of a general-purpose technology frequently triggers an initial, deceptive {{32}} in recorded productivity.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 33,
+                "question_type": "summary_completion_box",
+                "prompt": "This happens because enterprises redirect labour and funds away from immediate production toward internal {{33}}—including employee retraining, supply-chain redesign, and new governance rules.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 34,
+                "question_type": "summary_completion_box",
+                "prompt": "Because conventional national accounting treats most of this outlay as a routine operating expense rather than durable {{34}}, official figures fail to capture the true value being built.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 35,
+                "question_type": "summary_completion_box",
+                "prompt": "Once complementary systems align, however, a delayed {{35}} eventually appears in macroeconomic output.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 36,
+                "question_type": "summary_completion_box",
+                "prompt": "Paradoxically, during this later stage, official metrics may exhibit a statistical {{36}} of contemporary efficiency, since firms are reaping rewards from unrecorded groundwork laid years earlier.",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G3",
+            "question_type": "yes_no_not_given",
+            "question_range": [
+              37,
+              40
+            ],
+            "instruction": "Do the following statements agree with the claims of the writer in the passage? Write YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 37,
+                "question_type": "yes_no_not_given",
+                "prompt": "Conventional GDP figures fail to capture the substantial consumer benefits provided by free digital services.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 38,
+                "question_type": "yes_no_not_given",
+                "prompt": "Diminishing research returns and the Productivity J-Curve are mutually exclusive explanations that cannot both be true.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 39,
+                "question_type": "yes_no_not_given",
+                "prompt": "Governments should shift tax incentives away from hardware research and toward corporate worker-retraining programmes.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 40,
+                "question_type": "yes_no_not_given",
+                "prompt": "Even if artificial intelligence successfully speeds up scientific discovery, a corresponding jump in national economic statistics will still be delayed.",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "FALSE"
+      ],
+      "evidence_span": "Most astonishing to structural engineers is its coffered dome: spanning more than forty-three metres in diameter, it remains the largest unreinforced concrete dome ever erected. Whereas contemporary steel-reinforced concrete bridges, seawalls, and flyovers frequently begin to deteriorate within fifty to eighty years—largely because infiltrating water corrodes internal metal bars, causing them to expand and rupture the surrounding matrix—Roman monuments have survived nearly two millennia of seismic tremors, chemical weathering, and relentless coastal surf.",
+      "explanation": "Paragraph 1: \"it remains the largest unreinforced concrete dome ever erected. Whereas contemporary steel-reinforced concrete bridges... frequently begin to deteriorate...\" The Pantheon dome uses unreinforced concrete; internal steel reinforcement belongs to modern concrete."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "NOT GIVEN"
+      ],
+      "evidence_span": null,
+      "explanation": "Paragraph 2 notes that Vitruvius documented the recipe in De Architectura and emphasised ash quarried near Pozzuoli on the Bay of Naples, but gives no information on whether he personally supervised harbour construction there."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "TRUE"
+      ],
+      "evidence_span": "Rather than eroding the marine structures, seawater percolating through the concrete dissolved glassy minerals within the volcanic ash, triggering the growth of rare, interlocking plate-like crystals known as aluminous tobermorite. Acting like microscopic fibres, these crystals arrested fractures and progressively toughened the piers against pounding waves.",
+      "explanation": "Paragraph 2: \"seawater percolating through the concrete dissolved glassy minerals within the volcanic ash, triggering the growth of rare, interlocking plate-like crystals... progressively toughened the piers against pounding waves.\""
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "FALSE"
+      ],
+      "evidence_span": "Throughout the twentieth century, the prevailing scholarly consensus dismissed these chalky inclusions as evidence of sloppy site supervision, incomplete stirring, or substandard raw ingredients.",
+      "explanation": "Paragraph 3: \"Throughout the twentieth century, the prevailing scholarly consensus dismissed these chalky inclusions as evidence of sloppy site supervision, incomplete stirring, or substandard raw ingredients.\" This directly contradicts 'intentional design feature'."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "TRUE"
+      ],
+      "evidence_span": "Earlier attempts to recreate opus caementicium had been guided by traditional readings of Vitruvius, who described combining baked limestone with water in pits to produce a smooth, putty-like paste—a process known as slaking—well before volcanic ash and rock aggregate were folded in.",
+      "explanation": "Paragraph 4: \"Earlier attempts... had been guided by traditional readings of Vitruvius, who described combining baked limestone with water in pits to produce a smooth, putty-like paste... well before volcanic ash and rock aggregate were folded in.\""
+    },
+    {
+      "question_number": 6,
+      "accepted_answers": [
+        "NOT GIVEN"
+      ],
+      "evidence_span": null,
+      "explanation": "Paragraph 4 describes chemical mapping of mortar samples from Privernum, but makes no comparison between Privernum and Pantheon samples regarding earthquake resistance."
+    },
+    {
+      "question_number": 7,
+      "accepted_answers": [
+        "quicklime"
+      ],
+      "evidence_span": "masons combined dry quicklime (highly reactive calcium oxide produced by roasting limestone) directly with volcanic ash and water on site.",
+      "explanation": "Paragraph 5: \"masons combined dry quicklime (highly reactive calcium oxide produced by roasting limestone) directly with volcanic ash and water on site.\""
+    },
+    {
+      "question_number": 8,
+      "accepted_answers": [
+        "heat"
+      ],
+      "evidence_span": "The resulting exothermic reaction generated intense heat within the churning mortar.",
+      "explanation": "Paragraph 5: \"The resulting exothermic reaction generated intense heat within the churning mortar.\""
+    },
+    {
+      "question_number": 9,
+      "accepted_answers": [
+        "cracks"
+      ],
+      "evidence_span": "Because the lime clasts are mechanically weaker than the surrounding volcanic binder, newly formed cracks do not spread randomly; instead, they naturally migrate toward and split open the embedded clasts.",
+      "explanation": "Paragraph 6: \"Because the lime clasts are mechanically weaker than the surrounding volcanic binder, newly formed cracks do not spread randomly; instead, they naturally migrate toward and split open the embedded clasts.\""
+    },
+    {
+      "question_number": 10,
+      "accepted_answers": [
+        "moisture"
+      ],
+      "evidence_span": "Once moisture seeps into these microscopic fissures from the atmosphere or ground, it dissolves the exposed calcium inside the clasts into a saturated liquid.",
+      "explanation": "Paragraph 6: \"Once moisture seeps into these microscopic fissures from the atmosphere or ground, it dissolves the exposed calcium inside the clasts into a saturated liquid.\""
+    },
+    {
+      "question_number": 11,
+      "accepted_answers": [
+        "calcite"
+      ],
+      "evidence_span": "That solution either recrystallises swiftly as calcium carbonate—mineralogically termed calcite—gluing the fracture shut within two weeks, or reacts anew with nearby volcanic ash to reinforce the damaged zone before minor flaws can coalesce into catastrophic failure.",
+      "explanation": "Paragraph 6: \"That solution either recrystallises swiftly as calcium carbonate—mineralogically termed calcite—gluing the fracture shut...\" Word limit check: 'calcium carbonate' is two words, leaving 'calcite'."
+    },
+    {
+      "question_number": 12,
+      "accepted_answers": [
+        "kilns"
+      ],
+      "evidence_span": "Ordinary Portland cement—the indispensable glue of modern urbanisation—is manufactured by firing crushed limestone and clay inside giant rotary kilns at roughly 1,450°C.",
+      "explanation": "Paragraph 7: \"Ordinary Portland cement... is manufactured by firing crushed limestone and clay inside giant rotary kilns at roughly 1,450°C.\""
+    },
+    {
+      "question_number": 13,
+      "accepted_answers": [
+        "lifespan"
+      ],
+      "evidence_span": "By adapting Roman hot-mixing chemistry into commercial building standards, civil engineers hope not merely to tweak furnace efficiency, but to double or triple the functional lifespan of highways, bridges, and coastal defences—slashing global demand for fresh cement in the decades ahead.",
+      "explanation": "Paragraph 7: \"civil engineers hope... to double or triple the functional lifespan of highways, bridges, and coastal defences—slashing global demand for fresh cement...\""
+    },
+    {
+      "question_number": 14,
+      "accepted_answers": [
+        "ii"
+      ],
+      "evidence_span": "Standard ecological surveys rely on digging soil cores, setting lethal pitfall traps, or flushing invertebrates to the surface using chemical irritants such as mustard solutions—procedures that are labour-intensive, spatially limited, and inherently destructive to the very microhabitats scientists wish to preserve. Environmental DNA metabarcoding offers high taxonomic precision, but laboratory sequencing remains expensive and struggles to distinguish living, active organisms from lingering genetic traces left by dead ones.",
+      "explanation": "Paragraph A outlines the limitations of standard soil surveys (digging cores, lethal pitfall traps, chemical irritants that destroy microhabitats) and eDNA sequencing (costly and unable to separate living organisms from dead traces)."
+    },
+    {
+      "question_number": 15,
+      "accepted_answers": [
+        "iv"
+      ],
+      "evidence_span": "While passive acoustic monitoring has long been deployed in rainforest canopies to catalogue birdsong and in oceans to track migrating whales, listening underground builds upon decades of specialised agricultural engineering. Beginning in the late twentieth century, entomologist Richard Mankin and colleagues at the United States Department of Agriculture pioneered the use of accelerometers, geophones, and piezoelectric contact sensors attached to metal waveguides pushed into turf and orchard soils.",
+      "explanation": "Paragraph B traces underground listening back to late-twentieth-century agricultural engineering led by Richard Mankin at the USDA to detect root-chewing pests."
+    },
+    {
+      "question_number": 16,
+      "accepted_answers": [
+        "vii"
+      ],
+      "evidence_span": "Over the past decade, this targeted pest-detection technology has widened into holistic ‘soil ecoacoustics’—an evolution propelled by an unusual convergence of sound art and restoration science.",
+      "explanation": "Paragraph C describes the convergence of sound art (Marcus Maeder's Sounding Soil installations) and empirical restoration science (Jake Robinson's field trials)."
+    },
+    {
+      "question_number": 17,
+      "accepted_answers": [
+        "i"
+      ],
+      "evidence_span": "Instead, they borrow mathematical metrics known as acoustic indices to summarise the entire subterranean ‘sonoscape’. Algorithms such as the Acoustic Complexity Index (ACI) quantify rapid fluctuations in amplitude across frequency bands—a reliable proxy for biological bustle—while the Normalised Difference Soundscape Index weighs higher-frequency biological crackles against low-frequency mechanical hums generated by distant highway traffic or farm machinery.",
+      "explanation": "Paragraph D explains how mathematical acoustic indices (ACI, NDSI) summarise the subterranean sonoscape to track invertebrate abundance and richness."
+    },
+    {
+      "question_number": 18,
+      "accepted_answers": [
+        "iii"
+      ],
+      "evidence_span": "Few organisms illustrate the dual mechanics of underground sound better than earthworms. Celebrated since Charles Darwin’s time as ‘ecosystem engineers’, earthworms contribute directly to subterranean recordings through bioturbation: the rhythmic rasping, ingestion, and peristaltic squeezing of soil particles as they excavate burrows. Intriguingly, however, earthworms also reshape the acoustic physics of their habitat.",
+      "explanation": "Paragraph E analyses earthworms' dual mechanics: directly generating sound via bioturbation while reshaping soil pores to alter how sound waves propagate."
+    },
+    {
+      "question_number": 19,
+      "accepted_answers": [
+        "viii"
+      ],
+      "evidence_span": "autonomous soil sensors allow land managers to verify whether subterranean life is genuinely recovering alongside the canopy. Meanwhile, regenerative farming initiatives are trialling rapid acoustic spot-checks to evaluate whether reduced tillage, cover cropping, and cuts in synthetic pesticide use are reviving topsoil biology over successive growing seasons.",
+      "explanation": "Paragraph F details practical applications in verifying below-ground forest restoration and evaluating regenerative farming practices. Distractor ix misstates parallel verification as 'replacing' above-ground surveys."
+    },
+    {
+      "question_number": 20,
+      "accepted_answers": [
+        "vi"
+      ],
+      "evidence_span": "Formidable methodological obstacles nonetheless stand between experimental trials and standardised global deployment. Unlike open air or deep water, soil is a dense, triphasic patchwork of mineral grains, air pockets, and capillary water that severely dampens and scatters acoustic energy; high-frequency clicks from small arthropods often fade into background hiss within mere centimetres of a probe. Furthermore, ecological consultant and researcher Carlos Abrahams has cautioned that analytical pipelines borrowed wholesale from avian bioacoustics rely on stationary signal assumptions ill-suited to subterranean physics, urging engineers to design bespoke hardware and classification models tailored to solid substrates.",
+      "explanation": "Paragraph G details physical attenuation in triphasic soil, unsuited avian analytical pipelines, and geophysical signal ambiguity."
+    },
+    {
+      "question_number": 21,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "Comparing degraded pastureland against plots undergoing active revegetation and intact remnant bushland, Robinson’s teams demonstrated that older, more biodiverse soils emit markedly louder, more intricate acoustic signatures than cleared or compacted ground.",
+      "explanation": "Paragraph C (Jake Robinson): \"Comparing degraded pastureland against plots undergoing active revegetation and intact remnant bushland, Robinson’s teams demonstrated that older, more biodiverse soils emit markedly louder, more intricate acoustic signatures...\""
+    },
+    {
+      "question_number": 22,
+      "accepted_answers": [
+        "D"
+      ],
+      "evidence_span": "Furthermore, ecological consultant and researcher Carlos Abrahams has cautioned that analytical pipelines borrowed wholesale from avian bioacoustics rely on stationary signal assumptions ill-suited to subterranean physics, urging engineers to design bespoke hardware and classification models tailored to solid substrates.",
+      "explanation": "Paragraph G (Carlos Abrahams): \"cautioned that analytical pipelines borrowed wholesale from avian bioacoustics rely on stationary signal assumptions ill-suited to subterranean physics...\""
+    },
+    {
+      "question_number": 23,
+      "accepted_answers": [
+        "A"
+      ],
+      "evidence_span": "Originally devised to pinpoint infestations of root-chewing beetle grubs and subterranean termites without excavating entire fields, Mankin’s work established a foundational principle: hidden invertebrates generate detectable vibrational pulses as they crawl, scrape mandibles against roots, and shift mineral grains.",
+      "explanation": "Paragraph B (Richard Mankin): \"Originally devised to pinpoint infestations of root-chewing beetle grubs and subterranean termites without excavating entire fields...\""
+    },
+    {
+      "question_number": 24,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "Swiss acoustic researcher and composer Marcus Maeder helped spark broader scientific curiosity through his Sounding Soil installations, using ultra-sensitive probes to render the crackles, clicks, and low-frequency rumbles of alpine meadows audible to museum audiences and agronomists alike.",
+      "explanation": "Paragraph C (Marcus Maeder): \"helped spark broader scientific curiosity through his Sounding Soil installations, using ultra-sensitive probes to render the crackles, clicks, and low-frequency rumbles... audible to museum audiences and agronomists alike.\""
+    },
+    {
+      "question_number": 25,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "Unlike open air or deep water, soil is a dense, triphasic patchwork of mineral grains, air pockets, and capillary water that severely dampens and scatters acoustic energy; high-frequency clicks from small arthropods often fade into background hiss within mere centimetres of a probe.",
+      "explanation": "Either order with Q26. Paragraph G: \"soil is a dense, triphasic patchwork... that severely dampens and scatters acoustic energy; high-frequency clicks from small arthropods often fade into background hiss within mere centimetres of a probe.\"",
+      "unordered_group_id": "P2-G3"
+    },
+    {
+      "question_number": 26,
+      "accepted_answers": [
+        "D"
+      ],
+      "evidence_span": "plant roots elongating through dry soil, trapped air bubbles popping after rainfall, and thermal soil settling all generate sharp micro-impulses easily confused with feeding fauna.",
+      "explanation": "Either order with Q25. Paragraph G: \"plant roots elongating through dry soil, trapped air bubbles popping after rainfall, and thermal soil settling all generate sharp micro-impulses easily confused with feeding fauna.\"",
+      "unordered_group_id": "P2-G3"
+    },
+    {
+      "question_number": 27,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "why does an apparent golden age of invention coincide with stubbornly pedestrian economic growth?",
+      "explanation": "Paragraph 1: \"why does an apparent golden age of invention coincide with stubbornly pedestrian economic growth?\" The contrast highlights a puzzling disconnect between visible technological breakthroughs and slow TFP growth."
+    },
+    {
+      "question_number": 28,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "Maintaining that steady cadence today requires more than eighteen times the number of researchers needed in the early 1970s; in other words, individual research productivity in chip design has plunged by over ninety per cent.",
+      "explanation": "Paragraph 2: \"Maintaining that steady cadence today requires more than eighteen times the number of researchers needed in the early 1970s...\" Distractor A: chip transistor doubling has not stalled, but requires far more researchers."
+    },
+    {
+      "question_number": 29,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "As humanity’s stock of accumulated knowledge swells, however, aspiring innovators must spend far more years in doctoral and postdoctoral training merely to reach the cutting edge. By the time scientists begin independent inquiry, they are older, confined to razor-thin sub-specialisations, and reliant on sprawling, bureaucratic consortia to synthesise insights across adjacent fields.",
+      "explanation": "Paragraph 3: \"aspiring innovators must spend far more years in doctoral and postdoctoral training merely to reach the cutting edge. By the time scientists begin independent inquiry, they are older, confined to razor-thin sub-specialisations...\""
+    },
+    {
+      "question_number": 30,
+      "accepted_answers": [
+        "A"
+      ],
+      "evidence_span": "Productivity surged only in the 1920s, after a new generation of industrialists undertook a complete architectural overhaul: flattening factories into sprawling single-storey plants where compact unit motors powered modular assembly lines and empowered workers to reconfigure workflows autonomously.",
+      "explanation": "Paragraph 4: \"Productivity surged only in the 1920s, after a new generation of industrialists undertook a complete architectural overhaul: flattening factories... empowered workers to reconfigure workflows autonomously.\""
+    },
+    {
+      "question_number": 31,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "Productivity surged only in the 1920s, after a new generation of industrialists undertook a complete architectural overhaul: flattening factories into sprawling single-storey plants where compact unit motors powered modular assembly lines and empowered workers to reconfigure workflows autonomously.",
+      "explanation": "Paragraph 4 defines 'architectural overhaul' directly after the colon as redesigning multi-storey layouts into single-storey plants with modular assembly lines and reconfigured workflows around electric motors."
+    },
+    {
+      "question_number": 32,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "When a potent GPT arrives, macroeconomic statistics frequently register an initial, deceptive slump—or at best a prolonged lull—even as corporate enthusiasm accelerates.",
+      "explanation": "Paragraph 5: \"macroeconomic statistics frequently register an initial, deceptive slump—or at best a prolonged lull...\" ('slowdown')."
+    },
+    {
+      "question_number": 33,
+      "accepted_answers": [
+        "H"
+      ],
+      "evidence_span": "That dip occurs because forward-looking firms divert substantial labour and capital away from immediate goods production toward internal organisational restructuring: retraining personnel, redesigning supply chains, cleaning proprietary datasets, and establishing new governance protocols.",
+      "explanation": "Paragraph 5: \"divert substantial labour and capital away from immediate goods production toward internal organisational restructuring: retraining personnel, redesigning supply chains...\" ('restructuring'). Distractor B ('automation') misses personnel retraining and governance."
+    },
+    {
+      "question_number": 34,
+      "accepted_answers": [
+        "A"
+      ],
+      "evidence_span": "Because standard national income accounts classify most of this intangible spending as routine intermediate expenses rather than durable capital formation, firms appear on paper to be consuming vast inputs while generating no extra output.",
+      "explanation": "Paragraph 5: \"classify most of this intangible spending as routine intermediate expenses rather than durable capital formation...\" ('investment')."
+    },
+    {
+      "question_number": 35,
+      "accepted_answers": [
+        "I"
+      ],
+      "evidence_span": "triggering a sharp upward inflection in output per hour.",
+      "explanation": "Paragraph 5: \"triggering a sharp upward inflection in output per hour.\" ('surge')."
+    },
+    {
+      "question_number": 36,
+      "accepted_answers": [
+        "E"
+      ],
+      "evidence_span": "Paradoxically, during this later phase, official productivity growth is artificially inflated—overestimating the true efficiency gains of that moment because enterprises are silently drawing income from unrecorded intangible capital accumulated during the lean years.",
+      "explanation": "Paragraph 5: \"during this later phase, official productivity growth is artificially inflated—overestimating the true efficiency gains of that moment...\" ('overstatement'). Distractor G ('undervaluation') describes the initial dip, not the later stage."
+    },
+    {
+      "question_number": 37,
+      "accepted_answers": [
+        "YES"
+      ],
+      "evidence_span": "Today, zero-price digital utilities—from open-source software libraries and encyclopaedic search engines to real-time satellite navigation—register virtually nil in GDP tables once advertising revenues are netted out, despite generating trillions of dollars in unpriced consumer surplus.",
+      "explanation": "Paragraph 6: \"zero-price digital utilities... register virtually nil in GDP tables once advertising revenues are netted out, despite generating trillions of dollars in unpriced consumer surplus.\""
+    },
+    {
+      "question_number": 38,
+      "accepted_answers": [
+        "NO"
+      ],
+      "evidence_span": "framing the productivity puzzle as a zero-sum contest between diminishing research returns and the J-Curve mistakes two interlocking mechanisms for incompatible rivals. Both forces can—and almost certainly do—operate simultaneously.",
+      "explanation": "Paragraph 7: \"framing the productivity puzzle as a zero-sum contest between diminishing research returns and the J-Curve mistakes two interlocking mechanisms for incompatible rivals. Both forces can—and almost certainly do—operate simultaneously.\""
+    },
+    {
+      "question_number": 39,
+      "accepted_answers": [
+        "NOT GIVEN"
+      ],
+      "evidence_span": null,
+      "explanation": "Paragraph 7 discusses research costs and institutional adaptation, but expresses no view on shifting government tax incentives from hardware research to worker retraining."
+    },
+    {
+      "question_number": 40,
+      "accepted_answers": [
+        "YES"
+      ],
+      "evidence_span": "Even if generative artificial intelligence eventually alleviates the burden of knowledge by sifting rapidly through vast molecular or engineering search spaces—thereby reviving upstream research efficiency—the resulting inventions will still have to traverse the slow, friction-laden valley of institutional adaptation before leaving an unmistakable imprint on aggregate economic statistics.",
+      "explanation": "Paragraph 7: \"Even if generative artificial intelligence eventually alleviates the burden of knowledge... the resulting inventions will still have to traverse the slow, friction-laden valley of institutional adaptation before leaving an unmistakable imprint on aggregate economic statistics.\""
+    }
+  ]
+}

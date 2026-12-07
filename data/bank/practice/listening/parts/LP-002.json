@@ -1,0 +1,365 @@
+{
+  "item_id": "LP-002",
+  "bank_partition": "practice",
+  "skill": "listening",
+  "question_type": "single_part",
+  "question_types": [
+    "multiple_choice",
+    "matching_features"
+  ],
+  "topic": "botanical_glasshouse_volunteer_briefing",
+  "target_band": 6.0,
+  "difficulty": "mid",
+  "total_questions": 10,
+  "recommended_minutes": 8,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-07",
+  "provenance": null,
+  "content": {
+    "title": "Orientation talk for volunteers at Oakridge Botanical Glasshouse",
+    "parts": [
+      {
+        "part_number": 1,
+        "topic": "botanical_glasshouse_volunteer_briefing",
+        "title": "Orientation talk for volunteers at Oakridge Botanical Glasshouse",
+        "subtitle": null,
+        "audio_path": "practice/listening/parts/audio/LP-002.wav",
+        "speakers": [
+          "Speaker 1"
+        ],
+        "word_count": 596,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "Welcome, everyone, and thank you for giving up your Saturday morning to join our volunteer team here at Oakridge Botanical Glasshouse. My name is Rachel, and I coordinate our visitor and conservation volunteers. Before we walk round the grounds, I want to give you an overview of recent changes at the glasshouse and explain the five zones where you may be asked to help."
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "As some of you may remember from local news, the main Victorian conservatory was closed for fourteen months and only reopened last autumn. People often assume we shut down because the iron roof panels were rusting, yet the framework had actually been reinforced five years earlier. The real reason for the closure was our underground heating pipes, which had corroded so badly that winter temperatures dropped below safe levels for tropical palms. Funding was raised partly through council grants, though the largest single contribution came from a bequest left by a retired local botanist."
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "Since reopening, we've noticed a big shift in who visits us. School bookings remain steady on weekdays, and photography clubs still arrive early on Sundays, but the fastest-growing group this year has been university landscape students coming to sketch our newly planted drought-tolerant borders. Because foot traffic has doubled since spring, we've introduced timed entry tickets at weekends. Keep in mind that annual pass holders do not have to pay anything extra, though they still need to book a free time slot online before arriving."
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "A quick word about volunteer perks and practical arrangements. Every volunteer receives a green linen apron to wear on duty, and we ask you to leave it in the staff locker room at the end of your shift so it can be washed. Rather than giving out free cafeteria vouchers, which proved complicated to track last year, we now offer all active volunteers a twenty per cent discount at the plant nursery after completing three shifts. Parking permits are issued only after your six-week trial period."
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "Before you sign up for shifts, let me describe the five areas where volunteers work so you can choose what suits you best. First, the Fern Gully. It's cool and shaded, and the main task there is guiding visitors along narrow boardwalks. Because the timber gets slippery after automatic misting, volunteers stationed there must remind families to keep pushchairs on the outer gravel path rather than bringing them inside."
+          },
+          {
+            "id": "6",
+            "label": null,
+            "text": "Second, the Arid Pavilion, which houses our cactus and succulent collection from southern Africa and Mexico. It's the quietest space in the complex, and you won't be doing heavy watering. Instead, you'll help our curator inspect plant labels and record any faded signs on a tablet so our workshop can print replacements."
+          },
+          {
+            "id": "7",
+            "label": null,
+            "text": "Third is the Seed Archive Room. This isn't open to the general public, and it's ideal if you enjoy detailed, behind-the-scenes work. Volunteers sort dried wildflower seeds into envelopes and log germination dates. Note that you'll need to attend a two-hour afternoon training session before you're allowed to handle rare seed packets."
+          },
+          {
+            "id": "8",
+            "label": null,
+            "text": "Fourth, the Orchid Gallery. Visitors love taking close-up pictures here, and we welcome handheld cameras, yet tripods are strictly banned because they block the narrow aisles. Your job is mainly to answer general questions and gently enforce that rule when the gallery gets busy."
+          },
+          {
+            "id": "9",
+            "label": null,
+            "text": "Finally, the Propagation Courtyard behind the main hall. This is our busiest outdoor area, where we pot cuttings to sell in the shop. It involves lifting heavy trays of compost and standing for most of a shift, so we recommend this option only if you're comfortable with physical gardening tasks."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "multiple_choice",
+            "question_range": [
+              1,
+              5
+            ],
+            "instruction": "Choose the correct letter, A, B or C.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "multiple_choice",
+                "prompt": "Why was the main Victorian conservatory closed for fourteen months?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "The iron roof panels needed structural reinforcement."
+                  },
+                  {
+                    "key": "B",
+                    "text": "The underground heating system had deteriorated severely."
+                  },
+                  {
+                    "key": "C",
+                    "text": "The local council withdrew funding for tropical plants."
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 2,
+                "question_type": "multiple_choice",
+                "prompt": "Where did the largest single share of restoration funding come from?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "a gift left in a retired botanist’s will"
+                  },
+                  {
+                    "key": "B",
+                    "text": "a special local government grant"
+                  },
+                  {
+                    "key": "C",
+                    "text": "ticket revenue from photography clubs"
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 3,
+                "question_type": "multiple_choice",
+                "prompt": "Which group of visitors has increased most rapidly since the reopening?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "weekday school parties"
+                  },
+                  {
+                    "key": "B",
+                    "text": "Sunday photography clubs"
+                  },
+                  {
+                    "key": "C",
+                    "text": "university landscape students"
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 4,
+                "question_type": "multiple_choice",
+                "prompt": "What must annual pass holders do when visiting at weekends?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "pay a small weekend surcharge at the gate"
+                  },
+                  {
+                    "key": "B",
+                    "text": "reserve a complimentary time slot online"
+                  },
+                  {
+                    "key": "C",
+                    "text": "arrive before the photography clubs finish"
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 5,
+                "question_type": "multiple_choice",
+                "prompt": "What benefit do volunteers currently receive after completing three shifts?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "free meal vouchers for the glasshouse cafeteria"
+                  },
+                  {
+                    "key": "B",
+                    "text": "a permanent staff car parking permit"
+                  },
+                  {
+                    "key": "C",
+                    "text": "a twenty per cent reduction on nursery plants"
+                  }
+                ],
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "matching_features",
+            "question_range": [
+              6,
+              10
+            ],
+            "instruction": "What key requirement or main task applies to each volunteer area? Choose FIVE answers from the box and write the correct letter, A–G, next to Questions 6–10.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": [
+              {
+                "key": "A",
+                "text": "requires completing a short training session beforehand"
+              },
+              {
+                "key": "B",
+                "text": "involves checking and reporting damaged plant signage"
+              },
+              {
+                "key": "C",
+                "text": "involves stopping visitors from bringing in camera tripods"
+              },
+              {
+                "key": "D",
+                "text": "requires asking parents to leave pushchairs on an outside path"
+              },
+              {
+                "key": "E",
+                "text": "involves daily watering of rare desert cacti"
+              },
+              {
+                "key": "F",
+                "text": "involves carrying heavy materials during outdoor gardening work"
+              },
+              {
+                "key": "G",
+                "text": "requires escorting primary school groups around the roof terrace"
+              }
+            ],
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 6,
+                "question_type": "matching_features",
+                "prompt": "Fern Gully",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 7,
+                "question_type": "matching_features",
+                "prompt": "Arid Pavilion",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 8,
+                "question_type": "matching_features",
+                "prompt": "Seed Archive Room",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 9,
+                "question_type": "matching_features",
+                "prompt": "Orchid Gallery",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 10,
+                "question_type": "matching_features",
+                "prompt": "Propagation Courtyard",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "The real reason for the closure was our underground heating pipes, which had corroded so badly that winter temperatures dropped below safe levels for tropical palms.",
+      "explanation": "Roof reinforcement had already happened five years earlier (eliminating A); corroded underground heating pipes caused the closure."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "A"
+      ],
+      "evidence_span": "Funding was raised partly through council grants, though the largest single contribution came from a bequest left by a retired local botanist.",
+      "explanation": "Council grants provided partial funding, while a bequest from a retired local botanist was the largest single contribution."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "School bookings remain steady on weekdays, and photography clubs still arrive early on Sundays, but the fastest-growing group this year has been university landscape students coming to sketch our newly planted drought-tolerant borders.",
+      "explanation": "School parties and photography clubs are steady, whereas university landscape students are the fastest-growing group."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "Keep in mind that annual pass holders do not have to pay anything extra, though they still need to book a free time slot online before arriving.",
+      "explanation": "Pass holders pay no extra fee (eliminating A) but must reserve a free online time slot."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "Rather than giving out free cafeteria vouchers, which proved complicated to track last year, we now offer all active volunteers a twenty per cent discount at the plant nursery after completing three shifts.",
+      "explanation": "Cafeteria vouchers were discontinued (A), and parking permits require a six-week trial (B); three shifts unlock a 20% nursery discount."
+    },
+    {
+      "question_number": 6,
+      "accepted_answers": [
+        "D"
+      ],
+      "evidence_span": "Because the timber gets slippery after automatic misting, volunteers stationed there must remind families to keep pushchairs on the outer gravel path rather than bringing them inside.",
+      "explanation": "In Fern Gully, volunteers remind families to keep pushchairs on the outer gravel path ('D')."
+    },
+    {
+      "question_number": 7,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "Instead, you'll help our curator inspect plant labels and record any faded signs on a tablet so our workshop can print replacements.",
+      "explanation": "In the Arid Pavilion, volunteers inspect plant labels and log faded signs ('B'); heavy watering is explicitly ruled out (eliminating E)."
+    },
+    {
+      "question_number": 8,
+      "accepted_answers": [
+        "A"
+      ],
+      "evidence_span": "Note that you'll need to attend a two-hour afternoon training session before you're allowed to handle rare seed packets.",
+      "explanation": "The Seed Archive Room requires completing a two-hour training session beforehand ('A')."
+    },
+    {
+      "question_number": 9,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "Visitors love taking close-up pictures here, and we welcome handheld cameras, yet tripods are strictly banned because they block the narrow aisles.",
+      "explanation": "In the Orchid Gallery, volunteers enforce the ban on camera tripods ('C')."
+    },
+    {
+      "question_number": 10,
+      "accepted_answers": [
+        "F"
+      ],
+      "evidence_span": "It involves lifting heavy trays of compost and standing for most of a shift, so we recommend this option only if you're comfortable with physical gardening tasks.",
+      "explanation": "The Propagation Courtyard involves lifting heavy trays of compost and physical outdoor gardening ('F')."
+    }
+  ]
+}

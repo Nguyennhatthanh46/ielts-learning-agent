@@ -1,0 +1,172 @@
+{
+  "item_id": "PLC-R-LOW-01",
+  "bank_partition": "placement",
+  "skill": "reading",
+  "question_type": "placement_cluster",
+  "question_types": [
+    "true_false_not_given",
+    "sentence_completion"
+  ],
+  "topic": "toy_library",
+  "target_band": 4.5,
+  "difficulty": "low",
+  "total_questions": 5,
+  "recommended_minutes": null,
+  "source": "self_written",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-05",
+  "provenance": null,
+  "content": {
+    "title": "A Library for Toys",
+    "passages": [
+      {
+        "passage_number": 1,
+        "topic": "toy_library",
+        "title": "A Library for Toys",
+        "subtitle": null,
+        "word_count": 442,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "On Saturday mornings, the small library in the town of Bellford opens a room full of toys. Families can borrow a puzzle, a set of wooden blocks or a board game and take it home. The service began in a single room inside the public library. It was set up by a group of parents who noticed that their children often lost interest in new toys after only a few weeks. The parents wanted families to try different toys without having to buy them. At first, almost everything on the shelves came from local families who had toys they no longer used."
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "Joining the toy library is simple. An adult fills in a short form at the desk and receives a membership card. There is no fee to join. Each family can borrow up to two items at a time and keep them for three weeks. If nobody else has asked for an item, the family can arrange to keep it for one more week. Popular toys, such as the large train set, often have a waiting list. Families can put their names on the list at the desk and receive a message when their turn comes."
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "The room is arranged so that children can explore it easily. Toys for the youngest children are placed on low shelves. Games with small pieces are kept higher up, where adults can reach them. Each box has a picture on the front so that children can see what is inside before they open it. There are also two tables where families can try a game before deciding whether to borrow it. This is especially helpful when the rules look difficult or a child is unsure which game to choose."
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "When a toy comes back, a volunteer uses a checklist to make sure all the pieces are there. The toy is then cleaned before it goes back on the shelf. If a piece is missing, the volunteer puts the box aside. Some pieces, such as a plain wooden cube, can be replaced with something from a small supply of spare parts. When a piece is harder to replace, the volunteer may ask the family to look for it at home."
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "The service now opens on Wednesday afternoons as well as Saturday mornings. The extra session was added after parents said they were often busy at weekends. The library also holds a monthly play session where children can show others how to use a favourite toy. Occasionally, a family comes in just to play a game together at one of the tables. The organisers welcome these visits because they give families a place to spend time together."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "true_false_not_given",
+            "question_range": [
+              1,
+              3
+            ],
+            "instruction": "Do the following statements agree with the information in Reading Passage 1? Write TRUE if the passage confirms the statement, FALSE if it contradicts the statement, or NOT GIVEN if it provides too little information to decide.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "true_false_not_given",
+                "prompt": "At first, local families provided most of the toys.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 2,
+                "question_type": "true_false_not_given",
+                "prompt": "Adults have to pay to become members of the toy library.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 3,
+                "question_type": "true_false_not_given",
+                "prompt": "The tables in the toy room were made by local volunteers.",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "sentence_completion",
+            "question_range": [
+              4,
+              5
+            ],
+            "instruction": "Complete each sentence. Use NO MORE THAN TWO WORDS from the passage for each answer.",
+            "word_limit": 2,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 4,
+                "question_type": "sentence_completion",
+                "prompt": "A volunteer uses a {{4}} to check that a returned toy has all its pieces.",
+                "options": null,
+                "word_limit": 2
+              },
+              {
+                "question_number": 5,
+                "question_type": "sentence_completion",
+                "prompt": "In addition to Saturday mornings, the toy library now opens on {{5}}.",
+                "options": null,
+                "word_limit": 2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "TRUE"
+      ],
+      "evidence_span": "At first, almost everything on the shelves came from local families who had toys they no longer used.",
+      "explanation": "Paragraph 1 states that at first, almost everything on the shelves came from local families who donated unused toys."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "FALSE"
+      ],
+      "evidence_span": "There is no fee to join.",
+      "explanation": "Paragraph 2 explicitly states there is no fee to join, contradicting the statement that adults have to pay."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "NOT GIVEN"
+      ],
+      "evidence_span": null,
+      "explanation": "Paragraph 3 mentions two tables in the room, and Paragraph 4 mentions volunteers, but there is no information about who made the tables."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "checklist"
+      ],
+      "evidence_span": "When a toy comes back, a volunteer uses a checklist to make sure all the pieces are there.",
+      "explanation": "Paragraph 4 states directly that a volunteer uses a checklist to confirm all pieces are present."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "Wednesday afternoons"
+      ],
+      "evidence_span": "The service now opens on Wednesday afternoons as well as Saturday mornings.",
+      "explanation": "Paragraph 5 states that the service now opens on Wednesday afternoons in addition to Saturday mornings."
+    }
+  ]
+}

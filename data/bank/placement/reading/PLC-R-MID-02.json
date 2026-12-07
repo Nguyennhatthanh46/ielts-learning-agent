@@ -1,0 +1,213 @@
+{
+  "item_id": "PLC-R-MID-02",
+  "bank_partition": "placement",
+  "skill": "reading",
+  "question_type": "placement_cluster",
+  "question_types": [
+    "matching_information",
+    "table_completion"
+  ],
+  "topic": "pottery_archaeology",
+  "target_band": 5.5,
+  "difficulty": "mid",
+  "total_questions": 5,
+  "recommended_minutes": null,
+  "source": "self_written",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-05",
+  "provenance": null,
+  "content": {
+    "title": "What Broken Pots Can Tell Us",
+    "passages": [
+      {
+        "passage_number": 1,
+        "topic": "pottery_archaeology",
+        "title": "What Broken Pots Can Tell Us",
+        "subtitle": null,
+        "word_count": 453,
+        "paragraphs": [
+          {
+            "id": "A",
+            "label": "A",
+            "text": "At a pottery workshop, archaeologists may recover hundreds of broken pieces from pits where damaged vessels were discarded. Such finds can reveal more about production than a complete pot kept in a museum. A pot that was sold represents a finished choice of shape and finish. Discarded pieces, by contrast, preserve errors and stages of work that a buyer would never have seen. The difficulty is determining whether a mark was made by the potter, formed during firing or appeared long after the vessel entered the ground."
+          },
+          {
+            "id": "B",
+            "label": "B",
+            "text": "One clue is the position of a flaw. In an experimental workshop, researchers found that some vessels collapsed where walls were thinner than intended. Others cracked where the base joined the wall, even when both parts appeared thick enough. To investigate the second pattern, the team made a series of pots in which the base and wall were allowed to dry for different lengths of time before being joined. Cracks in several of these pots closely resembled those on excavated fragments. This gave the researchers a plausible explanation for how the ancient vessels had been assembled."
+          },
+          {
+            "id": "C",
+            "label": "C",
+            "text": "Marks on the outside of vessels can also indicate how the workshop was organised. Pots sometimes stuck together in the kiln, the chamber in which they were fired. When they were pulled apart, one might retain a small patch from the surface of its neighbour. If a patch occurs at the same height on several pots, the vessels were probably placed in a recurring arrangement. A single mark is harder to interpret. It could result from a pot shifting during firing, even if the person loading the kiln had intended to leave a gap."
+          },
+          {
+            "id": "D",
+            "label": "D",
+            "text": "Pieces found in one pit do not necessarily belong to a single period of production. A later worker may have dug through old waste and moved it while clearing space for a new structure. Archaeologists test for such movement by trying to fit fragments together. When parts of the same vessel are found in separate layers, the layers are unlikely to represent entirely independent periods of activity. The joins can therefore reveal where old material was disturbed, even when a section through the ground looks tidy."
+          },
+          {
+            "id": "E",
+            "label": "E",
+            "text": "In the laboratory, the pieces worth examining depend on the question being asked. For an estimate of vessel size, analysts select rims, since the curve at a pot’s opening can be used to calculate its diameter. To study the materials used in production, they may instead select fragments whose broken edges expose the clay mixture. In both cases, recording why a piece was chosen is important. A collection assembled solely for studying vessel size, for instance, could give a misleading impression of how many fragments at the site have rims."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "matching_information",
+            "question_range": [
+              1,
+              3
+            ],
+            "instruction": "Which paragraph contains the following information? Write the correct letter, A–E, for each answer.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": [
+              {
+                "key": "A",
+                "text": "Paragraph A"
+              },
+              {
+                "key": "B",
+                "text": "Paragraph B"
+              },
+              {
+                "key": "C",
+                "text": "Paragraph C"
+              },
+              {
+                "key": "D",
+                "text": "Paragraph D"
+              },
+              {
+                "key": "E",
+                "text": "Paragraph E"
+              }
+            ],
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "matching_information",
+                "prompt": "a method of checking whether waste was moved after its original disposal",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 2,
+                "question_type": "matching_information",
+                "prompt": "a repeated mark that suggests a regular way of positioning vessels",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 3,
+                "question_type": "matching_information",
+                "prompt": "an experiment that varied the preparation time of two parts of a pot",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "table_completion",
+            "question_range": [
+              4,
+              5
+            ],
+            "instruction": "Complete the table. Use NO MORE THAN TWO WORDS from the passage for each answer.",
+            "word_limit": 2,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": {
+              "format": "table",
+              "title": null,
+              "body": null,
+              "table": {
+                "headers": [
+                  "Aim of analysis",
+                  "Evidence selected"
+                ],
+                "rows": [
+                  [
+                    "Estimate the original width at the opening",
+                    "Fragments known as {{4}}"
+                  ],
+                  [
+                    "Identify what the vessels were made from",
+                    "Broken edges that reveal the {{5}}"
+                  ]
+                ]
+              }
+            },
+            "questions": [
+              {
+                "question_number": 4,
+                "question_type": "table_completion",
+                "prompt": "Estimate the original width at the opening — Fragments known as {{4}}",
+                "options": null,
+                "word_limit": 2
+              },
+              {
+                "question_number": 5,
+                "question_type": "table_completion",
+                "prompt": "Identify what the vessels were made from — Broken edges that reveal the {{5}}",
+                "options": null,
+                "word_limit": 2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "D"
+      ],
+      "evidence_span": "A later worker may have dug through old waste and moved it while clearing space for a new structure. Archaeologists test for such movement by trying to fit fragments together.",
+      "explanation": "Paragraph D describes fitting fragments together across separate layers to check whether old waste was disturbed and moved."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "If a patch occurs at the same height on several pots, the vessels were probably placed in a recurring arrangement.",
+      "explanation": "Paragraph C notes that a patch occurring repeatedly at the same height indicates a recurring kiln arrangement."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "To investigate the second pattern, the team made a series of pots in which the base and wall were allowed to dry for different lengths of time before being joined.",
+      "explanation": "Paragraph B describes an experimental workshop test varying the drying time of the base and wall before joining."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "rims"
+      ],
+      "evidence_span": "For an estimate of vessel size, analysts select rims, since the curve at a pot’s opening can be used to calculate its diameter.",
+      "explanation": "Paragraph E states analysts select rims to calculate the diameter at a pot's opening."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "clay mixture"
+      ],
+      "evidence_span": "To study the materials used in production, they may instead select fragments whose broken edges expose the clay mixture.",
+      "explanation": "Paragraph E states that broken edges exposing the clay mixture are chosen to study production materials."
+    }
+  ]
+}

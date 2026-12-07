@@ -1,0 +1,22 @@
+{
+  "item_id": "PLC-W-05",
+  "skill": "writing",
+  "task_type": "task2",
+  "question_type": "two_part_question",
+  "topic": "early_foreign_language_learning",
+  "bank_partition": "placement",
+  "target_band": 6.0,
+  "difficulty": "mid",
+  "recommended_minutes": null,
+  "source": "self_written",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-06",
+  "provenance": null,
+  "min_words": 100,
+  "max_words": null,
+  "content": {
+    "prompt": "In many parts of the world, children are starting to learn a foreign language at a younger age than in the past.\n\nWhy is this trend becoming more common? Is this a positive or negative development?"
+  },
+  "answer_key": null
+}

@@ -1,0 +1,43 @@
+{
+  "item_id": "SPK-006",
+  "bank_partition": "practice",
+  "skill": "speaking",
+  "question_type": "full_3part",
+  "topic": "community_traditions",
+  "target_band": 6.0,
+  "difficulty": "mid",
+  "recommended_minutes": 15,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-06",
+  "provenance": null,
+  "content": {
+    "part1_questions": [
+      "What is within easy walking distance of your home?",
+      "What would you like to see open in your neighbourhood?",
+      "Where do you most enjoy sitting down to read?",
+      "What do you read when you have only a few minutes?",
+      "How do you choose clothes for an ordinary day?",
+      "Is there an item of clothing that you wear more often than the others?"
+    ],
+    "part2_cue_card": {
+      "topic": "Describe a gathering where someone did something to make another person feel welcome.",
+      "bullets": [
+        "what the occasion was",
+        "who was there",
+        "what the person did",
+        "explain why you remember that particular gesture"
+      ],
+      "follow_up_question": "Would you use a similar gesture yourself?"
+    },
+    "part3_seed_questions": [
+      "What makes it easy for a newcomer to join in at a celebration?",
+      "Why do some customs survive when the people attending an event change?",
+      "Who should decide whether visitors can take part in a local tradition?",
+      "When might a smaller event be better for a community than a large festival?",
+      "How can organisers tell whether the people who attended felt included?"
+    ]
+  },
+  "answer_key": null
+}

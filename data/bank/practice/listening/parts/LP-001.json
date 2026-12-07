@@ -1,0 +1,353 @@
+{
+  "item_id": "LP-001",
+  "bank_partition": "practice",
+  "skill": "listening",
+  "question_type": "single_part",
+  "question_types": [
+    "note_completion",
+    "short_answer"
+  ],
+  "topic": "community_kayak_club_membership",
+  "target_band": 5.0,
+  "difficulty": "low",
+  "total_questions": 10,
+  "recommended_minutes": 8,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-07",
+  "provenance": null,
+  "content": {
+    "title": "Enquiring about membership at Harbourside Kayak Club",
+    "parts": [
+      {
+        "part_number": 1,
+        "topic": "community_kayak_club_membership",
+        "title": "Enquiring about membership at Harbourside Kayak Club",
+        "subtitle": null,
+        "audio_path": "practice/listening/parts/audio/LP-001.wav",
+        "speakers": [
+          "Speaker 1",
+          "Speaker 2"
+        ],
+        "word_count": 500,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "Speaker 1: Good afternoon, Harbourside Kayak Club. How can I help you today?"
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "Speaker 2: Hello. I moved to the area recently and I'd like to join the club. Could I register over the phone?"
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "Speaker 1: Certainly. I can set up your membership form right now. May I start with your full name?"
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "Speaker 2: Yes, it's Daniel Kendall. That's K-E-N-D-A-L-L."
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "Speaker 1: Thank you, Daniel. And what's your home address for our welcome pack?"
+          },
+          {
+            "id": "6",
+            "label": null,
+            "text": "Speaker 2: It's 42 Cedar Street. Actually, wait—42 was my flat before I moved. My new place is 28 Cedar Street."
+          },
+          {
+            "id": "7",
+            "label": null,
+            "text": "Speaker 1: Got it, 28 Cedar Street. And could I take an emergency contact phone number, please?"
+          },
+          {
+            "id": "8",
+            "label": null,
+            "text": "Speaker 2: Sure, that would be my sister's mobile. It's 07741839205."
+          },
+          {
+            "id": "9",
+            "label": null,
+            "text": "Speaker 1: Let me repeat that—07741839205. Now, have you paddled before? We place new members in either the beginners' group or the intermediate group."
+          },
+          {
+            "id": "10",
+            "label": null,
+            "text": "Speaker 2: I tried kayaking once on holiday two years ago, so I'm definitely still a beginner. I can swim comfortably, though."
+          },
+          {
+            "id": "11",
+            "label": null,
+            "text": "Speaker 1: Being able to swim is essential, so that's great. We run beginner sessions on Wednesday evenings and Sunday mornings. Which day suits you best?"
+          },
+          {
+            "id": "12",
+            "label": null,
+            "text": "Speaker 2: Wednesday evenings are awkward because I have a photography class then. Let's go with Sunday."
+          },
+          {
+            "id": "13",
+            "label": null,
+            "text": "Speaker 1: Lovely. The Sunday session starts at 9.30, though we ask newcomers to arrive fifteen minutes early for a short safety briefing. As for membership types, full annual access is 140 pounds, or we have a summer season pass for 65 pounds."
+          },
+          {
+            "id": "14",
+            "label": null,
+            "text": "Speaker 2: Since I'm not sure how much I'll paddle in winter, I'd rather take the summer pass first."
+          },
+          {
+            "id": "15",
+            "label": null,
+            "text": "Speaker 1: Good choice. That comes to 65 pounds, and it covers all club kayaks, paddles, and life jackets. Do you need to hire a locker for your dry clothes? They're an extra 10 pounds."
+          },
+          {
+            "id": "16",
+            "label": null,
+            "text": "Speaker 2: No, thanks, I'll just leave my bag in the changing room. Do I need to bring any special clothing for the water?"
+          },
+          {
+            "id": "17",
+            "label": null,
+            "text": "Speaker 1: You shouldn't wear jeans because they get heavy when wet. Most members wear quick-drying shorts and a light waterproof top. The one thing we insist on is footwear—you must wear old trainers or water shoes, because the launch ramp has sharp stones."
+          },
+          {
+            "id": "18",
+            "label": null,
+            "text": "Speaker 2: Okay, I have a pair of old trainers I can bring. What about parking at the boathouse? Is it free for members?"
+          },
+          {
+            "id": "19",
+            "label": null,
+            "text": "Speaker 1: The car park right beside the boathouse is reserved for rescue vehicles and staff only. Members can park for free along the north pier, which is about a three-minute walk away."
+          },
+          {
+            "id": "20",
+            "label": null,
+            "text": "Speaker 2: That's easy enough. And when I arrive on Sunday morning, who should I ask for?"
+          },
+          {
+            "id": "21",
+            "label": null,
+            "text": "Speaker 1: Ask for the head coach, Graham Foster. He normally waits near the equipment shed just before sessions begin. If the weather looks windy, we post any cancellation notice on our club website by 7.30 in the morning."
+          },
+          {
+            "id": "22",
+            "label": null,
+            "text": "Speaker 2: Brilliant. I'll check the website before setting off. One last question—where do I pay the membership fee?"
+          },
+          {
+            "id": "23",
+            "label": null,
+            "text": "Speaker 1: You can pay by card at the reception desk on your first morning; we don't accept cash at the boathouse anymore."
+          },
+          {
+            "id": "24",
+            "label": null,
+            "text": "Speaker 2: Understood. Thanks very much for your help, and see you on Sunday!"
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "note_completion",
+            "question_range": [
+              1,
+              7
+            ],
+            "instruction": "Complete the membership form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "word_limit": 1,
+            "allow_number": true,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": {
+              "format": "notes",
+              "title": "HARBOURSIDE KAYAK CLUB — New Member Registration",
+              "body": "First name: Daniel\n- Surname: {{1}}\n- Street address: {{2}} Cedar Street\n- Emergency contact (sister): {{3}}\n- Skill group: {{4}}\n- Chosen session day: {{5}}\n- Session start time: {{6}} a.m.\n- Summer pass fee: £ {{7}}",
+              "table": null
+            },
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "note_completion",
+                "prompt": "Surname: {{1}}",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 2,
+                "question_type": "note_completion",
+                "prompt": "Street address: {{2}} Cedar Street",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 3,
+                "question_type": "note_completion",
+                "prompt": "Emergency contact (sister): {{3}}",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 4,
+                "question_type": "note_completion",
+                "prompt": "Skill group: {{4}}",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 5,
+                "question_type": "note_completion",
+                "prompt": "Chosen session day: {{5}}",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 6,
+                "question_type": "note_completion",
+                "prompt": "Session start time: {{6}} a.m.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 7,
+                "question_type": "note_completion",
+                "prompt": "Summer pass fee: £ {{7}}",
+                "options": null,
+                "word_limit": 1
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "short_answer",
+            "question_range": [
+              8,
+              10
+            ],
+            "instruction": "Answer the questions below. Write NO MORE THAN TWO WORDS for each answer.",
+            "word_limit": 2,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 8,
+                "question_type": "short_answer",
+                "prompt": "Where can club members park their cars for free?",
+                "options": null,
+                "word_limit": 2
+              },
+              {
+                "question_number": 9,
+                "question_type": "short_answer",
+                "prompt": "Where does the head coach usually wait before a session starts?",
+                "options": null,
+                "word_limit": 2
+              },
+              {
+                "question_number": 10,
+                "question_type": "short_answer",
+                "prompt": "Where should Daniel pay his membership fee on Sunday morning?",
+                "options": null,
+                "word_limit": 2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "Kendall"
+      ],
+      "evidence_span": "Speaker 2: Yes, it's Daniel Kendall. That's K-E-N-D-A-L-L.",
+      "explanation": "Speaker 2 explicitly states and spells out his surname as Kendall."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "28"
+      ],
+      "evidence_span": "Speaker 2: It's 42 Cedar Street. Actually, wait—42 was my flat before I moved. My new place is 28 Cedar Street.",
+      "explanation": "42 is a self-corrected distractor from his previous flat; his current house number is 28."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "07741839205"
+      ],
+      "evidence_span": "Speaker 2: Sure, that would be my sister's mobile. It's 07741839205.",
+      "explanation": "Speaker 2 gives his sister's mobile number as 07741839205, which Speaker 1 repeats for confirmation."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "beginner",
+        "beginners"
+      ],
+      "evidence_span": "Speaker 2: I tried kayaking once on holiday two years ago, so I'm definitely still a beginner.",
+      "explanation": "Daniel confirms he belongs in the beginner group rather than the intermediate group."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "Sunday"
+      ],
+      "evidence_span": "Speaker 2: Wednesday evenings are awkward because I have a photography class then. Let's go with Sunday.",
+      "explanation": "Wednesday is rejected due to a photography class; Daniel selects Sunday."
+    },
+    {
+      "question_number": 6,
+      "accepted_answers": [
+        "9.30"
+      ],
+      "evidence_span": "Speaker 1: Lovely. The Sunday session starts at 9.30, though we ask newcomers to arrive fifteen minutes early for a short safety briefing.",
+      "explanation": "The session itself starts at 9.30 a.m. (fifteen minutes early is only for the newcomers' arrival briefing)."
+    },
+    {
+      "question_number": 7,
+      "accepted_answers": [
+        "65"
+      ],
+      "evidence_span": "Speaker 1: Good choice. That comes to 65 pounds, and it covers all club kayaks, paddles, and life jackets.",
+      "explanation": "140 pounds is the annual fee and 10 pounds is an optional locker Daniel declines; the summer pass is £65."
+    },
+    {
+      "question_number": 8,
+      "accepted_answers": [
+        "north pier"
+      ],
+      "evidence_span": "Members can park for free along the north pier, which is about a three-minute walk away.",
+      "explanation": "The boathouse car park is for rescue vehicles and staff only; members park free along the north pier."
+    },
+    {
+      "question_number": 9,
+      "accepted_answers": [
+        "equipment shed"
+      ],
+      "evidence_span": "He normally waits near the equipment shed just before sessions begin.",
+      "explanation": "Speaker 1 states that head coach Graham Foster waits near the equipment shed."
+    },
+    {
+      "question_number": 10,
+      "accepted_answers": [
+        "reception desk"
+      ],
+      "evidence_span": "You can pay by card at the reception desk on your first morning; we don't accept cash at the boathouse anymore.",
+      "explanation": "Members pay by card at the reception desk on arrival."
+    }
+  ]
+}

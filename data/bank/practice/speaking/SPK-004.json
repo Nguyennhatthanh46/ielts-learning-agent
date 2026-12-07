@@ -1,0 +1,43 @@
+{
+  "item_id": "SPK-004",
+  "bank_partition": "practice",
+  "skill": "speaking",
+  "question_type": "full_3part",
+  "topic": "public_spaces",
+  "target_band": 5.5,
+  "difficulty": "low",
+  "recommended_minutes": 15,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-06",
+  "provenance": null,
+  "content": {
+    "part1_questions": [
+      "How would you describe the place where you live?",
+      "What do you like about the view from your home?",
+      "What do the people closest to you usually call you?",
+      "How do you remember the name of someone you have just met?",
+      "Which part of the weekend do you most look forward to?",
+      "Do you prefer to make weekend plans early or decide on the day?"
+    ],
+    "part2_cue_card": {
+      "topic": "Describe a public place where you spent time while waiting for someone or something.",
+      "bullets": [
+        "where the place was",
+        "why you were waiting",
+        "what you saw or did while you waited",
+        "explain what made the place pleasant or unpleasant to wait in"
+      ],
+      "follow_up_question": "Have you been back there since?"
+    },
+    "part3_seed_questions": [
+      "What makes a place comfortable for people who only stay a short while?",
+      "How might a teenager and an older person use the same public square differently?",
+      "When can a busy public space feel more welcoming than a quiet one?",
+      "How should towns decide which public facilities to improve first?",
+      "What can planners learn from the ways people use a place unexpectedly?"
+    ]
+  },
+  "answer_key": null
+}

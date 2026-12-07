@@ -1,0 +1,43 @@
+{
+  "item_id": "SPK-009",
+  "bank_partition": "practice",
+  "skill": "speaking",
+  "question_type": "full_3part",
+  "topic": "household_habits",
+  "target_band": 6.0,
+  "difficulty": "mid",
+  "recommended_minutes": 15,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-06",
+  "provenance": null,
+  "content": {
+    "part1_questions": [
+      "What did you enjoy doing during breaks at school?",
+      "What do you remember about the classroom you spent the most time in?",
+      "How do you usually arrange to meet a friend?",
+      "What makes a place good for catching up with friends?",
+      "What do you look forward to in the evening?",
+      "How does your evening routine change when you have visitors?"
+    ],
+    "part2_cue_card": {
+      "topic": "Describe a time you tried a different way of using something at home to avoid waste.",
+      "bullets": [
+        "what you wanted to use more carefully",
+        "what gave you the idea",
+        "what you did on a typical day",
+        "explain how you judged whether the change was worthwhile"
+      ],
+      "follow_up_question": "Does anyone else you know do something similar?"
+    },
+    "part3_seed_questions": [
+      "Why do small changes at home sometimes last longer than big ones?",
+      "What makes waste easy or difficult for a household to notice?",
+      "How do the choices available to people living alone differ from those available to larger families?",
+      "What could shops do to help customers buy only what they will use?",
+      "When might a scheme to reduce waste cost households more time than they can spare?"
+    ]
+  },
+  "answer_key": null
+}

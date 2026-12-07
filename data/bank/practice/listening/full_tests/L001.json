@@ -1,0 +1,1530 @@
+{
+  "item_id": "L001",
+  "bank_partition": "practice",
+  "skill": "listening",
+  "question_type": "full_test",
+  "question_types": [
+    "note_completion",
+    "multiple_choice",
+    "matching_features",
+    "sentence_completion"
+  ],
+  "topic": "academic_listening_full_test",
+  "target_band": 6.5,
+  "difficulty": "mid",
+  "total_questions": 40,
+  "recommended_minutes": 30,
+  "source": "self_written",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-06",
+  "provenance": null,
+  "content": {
+    "title": "IELTS Academic Listening Full Practice Test 1",
+    "parts": [
+      {
+        "part_number": 1,
+        "topic": "bicycle_maintenance_course",
+        "title": "Booking a bicycle maintenance course",
+        "subtitle": null,
+        "audio_path": "practice/listening/full_tests/audio/L001_P1.wav",
+        "speakers": [
+          "Ben",
+          "Anna"
+        ],
+        "word_count": 795,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "Ben: Good morning, Riverside Cycle Centre. Ben speaking. How can I help?"
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "Anna: Hello. I saw your leaflet in the library. I'm interested in your basic maintenance course. I've started cycling to work, and I'd like to be able to look after the bike myself."
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "Ben: Of course. It's aimed at people with very little experience, so we start with things like checking the tyres and adjusting the brakes. Have you done anything like that before?"
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "Anna: Only putting air in the tyres, really! A friend usually helps with anything else."
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "Ben: Then this should suit you. I'll take a few details first. What's your name?"
+          },
+          {
+            "id": "6",
+            "label": null,
+            "text": "Anna: Anna Whitcombe. That's W-H-I-T-C-O-M-B-E."
+          },
+          {
+            "id": "7",
+            "label": null,
+            "text": "Ben: Thank you, Anna. And your address? We send out a membership card after the course."
+          },
+          {
+            "id": "8",
+            "label": null,
+            "text": "Anna: Number seventeen, Willow Lane. Oh, sorry, seventy - seven zero. Seventeen was my old house number. We moved last month."
+          },
+          {
+            "id": "9",
+            "label": null,
+            "text": "Ben: Seventy, Willow Lane. That's quite close to us. And what do you do for a living? We ask because we're trying to find out who uses our courses."
+          },
+          {
+            "id": "10",
+            "label": null,
+            "text": "Anna: I'm a dentist. My practice is on the other side of town, so cycling's much quicker than driving in the morning."
+          },
+          {
+            "id": "11",
+            "label": null,
+            "text": "Ben: I can imagine. Now, we run the same beginners' course twice a week, on Tuesdays and Saturdays. Which would suit you?"
+          },
+          {
+            "id": "12",
+            "label": null,
+            "text": "Anna: Saturday would normally be easier, but I'm working every Saturday this month. Could you put me down for Tuesday instead?"
+          },
+          {
+            "id": "13",
+            "label": null,
+            "text": "Ben: Certainly. There's a place next week. It starts at six in the evening and finishes at half past eight."
+          },
+          {
+            "id": "14",
+            "label": null,
+            "text": "Anna: That gives me plenty of time to get there after work. The leaflet says the course costs forty-five pounds. Is that still right?"
+          },
+          {
+            "id": "15",
+            "label": null,
+            "text": "Ben: That's the standard price. But we're offering ten pounds off all bookings this month, so you'll pay thirty-five pounds."
+          },
+          {
+            "id": "16",
+            "label": null,
+            "text": "Anna: Lovely. Do I need to bring anything? I've got some old clothes I can wear."
+          },
+          {
+            "id": "17",
+            "label": null,
+            "text": "Ben: That's a good idea. We supply aprons, but please bring gloves. The ones we have here are for staff, and there aren't enough for everyone."
+          },
+          {
+            "id": "18",
+            "label": null,
+            "text": "Anna: No problem. Where should I go when I arrive? Straight to the workshop?"
+          },
+          {
+            "id": "19",
+            "label": null,
+            "text": "Ben: The workshop will still be in use by the previous group. Wait in reception, and the tutor will come and collect you. The cafe closes at five, so you won't be able to wait there."
+          },
+          {
+            "id": "20",
+            "label": null,
+            "text": "Anna: Right. I'll do that."
+          },
+          {
+            "id": "21",
+            "label": null,
+            "text": "Anna: There's one other thing. Should I bring my own bicycle? It's a fairly old model, with just three gears. Would that be suitable?"
+          },
+          {
+            "id": "22",
+            "label": null,
+            "text": "Ben: Yes, absolutely. We get all sorts of bikes here. It can be useful to practise on your own, but we also have training bikes you can use."
+          },
+          {
+            "id": "23",
+            "label": null,
+            "text": "Anna: Mine had a problem with the chain last week, although the bike shop's fixed that now. So there's nothing wrong with it."
+          },
+          {
+            "id": "24",
+            "label": null,
+            "text": "Ben: Well, you're welcome to bring it along."
+          },
+          {
+            "id": "25",
+            "label": null,
+            "text": "Anna: Actually, I'll be coming straight from a meeting out of town that day. I'll have the car, and the bike won't fit in the back unless I take a wheel off. That sounds like too much trouble. I'll use one of yours."
+          },
+          {
+            "id": "26",
+            "label": null,
+            "text": "Ben: Fine. I'll reserve one for you. They're all checked before each session, and you won't need to bring any equipment."
+          },
+          {
+            "id": "27",
+            "label": null,
+            "text": "Anna: Good. I'm hoping I'll remember everything afterwards. Is there something I can use at home to go over what we've learnt?"
+          },
+          {
+            "id": "28",
+            "label": null,
+            "text": "Ben: There is. We used to give everyone a printed handbook, but the photographs weren't particularly helpful. Now we send you a password for a collection of short videos on our website. You can watch the tutor demonstrating each task again, and there's no extra charge."
+          },
+          {
+            "id": "29",
+            "label": null,
+            "text": "Anna: That sounds much more useful. I learn better when I can actually see someone doing it."
+          },
+          {
+            "id": "30",
+            "label": null,
+            "text": "Ben: Exactly. You'll also use our repair tools during the class. If you want a set to take home, we sell those separately in the shop, but there's no need to buy one before the course."
+          },
+          {
+            "id": "31",
+            "label": null,
+            "text": "Anna: I'll see what I need afterwards, then. What happens next? Can I pay when I arrive?"
+          },
+          {
+            "id": "32",
+            "label": null,
+            "text": "Ben: I'm afraid we need payment in advance. I'll email you a link to our payment page. Your place is only confirmed once we've received the full fee; we don't take a deposit."
+          },
+          {
+            "id": "33",
+            "label": null,
+            "text": "Anna: All right. Should I reply to the email as well?"
+          },
+          {
+            "id": "34",
+            "label": null,
+            "text": "Ben: No, you don't need to. The payment system sends us a notification automatically. There's also a short questionnaire about your cycling experience. It helps the tutor prepare, but it's optional and won't affect your booking."
+          },
+          {
+            "id": "35",
+            "label": null,
+            "text": "Anna: I can fill that in this evening. Could you send everything to anna dot whitcombe at example dot com?"
+          },
+          {
+            "id": "36",
+            "label": null,
+            "text": "Ben: Certainly. You should receive it in a few minutes. If it doesn't appear, check your junk folder, and give us another call if necessary."
+          },
+          {
+            "id": "37",
+            "label": null,
+            "text": "Anna: I will. Thanks very much for your help."
+          },
+          {
+            "id": "38",
+            "label": null,
+            "text": "Ben: You're welcome. We look forward to seeing you next week. Goodbye."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "note_completion",
+            "question_range": [
+              1,
+              7
+            ],
+            "instruction": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "word_limit": 1,
+            "allow_number": true,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": {
+              "format": "notes",
+              "title": "RIVERSIDE CYCLE CENTRE — Course booking form",
+              "body": "First name: Anna\n- Surname: {{1}}\n- House number: {{2}}\n- Street: Willow Lane\n- Occupation: {{3}}\n- Course: Basic bicycle maintenance\n- Preferred day: {{4}}\n- Course fee: £ {{5}}\n- Item to bring: {{6}}\n- Meeting place: the {{7}}",
+              "table": null
+            },
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "note_completion",
+                "prompt": "Surname: {{1}}",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 2,
+                "question_type": "note_completion",
+                "prompt": "House number: {{2}}",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 3,
+                "question_type": "note_completion",
+                "prompt": "Occupation: {{3}}",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 4,
+                "question_type": "note_completion",
+                "prompt": "Preferred day: {{4}}",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 5,
+                "question_type": "note_completion",
+                "prompt": "Course fee: £ {{5}}",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 6,
+                "question_type": "note_completion",
+                "prompt": "Item to bring: {{6}}",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 7,
+                "question_type": "note_completion",
+                "prompt": "Meeting place: the {{7}}",
+                "options": null,
+                "word_limit": 1
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "multiple_choice",
+            "question_range": [
+              8,
+              10
+            ],
+            "instruction": "Choose the correct letter, A, B or C.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 8,
+                "question_type": "multiple_choice",
+                "prompt": "Why does Anna decide not to bring her own bicycle?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "It would be difficult to transport."
+                  },
+                  {
+                    "key": "B",
+                    "text": "It is unsuitable for the course."
+                  },
+                  {
+                    "key": "C",
+                    "text": "It needs to be repaired first."
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 9,
+                "question_type": "multiple_choice",
+                "prompt": "What is included in the course fee?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "a printed handbook"
+                  },
+                  {
+                    "key": "B",
+                    "text": "a set of repair tools"
+                  },
+                  {
+                    "key": "C",
+                    "text": "access to online videos"
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 10,
+                "question_type": "multiple_choice",
+                "prompt": "What must Anna do to confirm her booking?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "reply to an email"
+                  },
+                  {
+                    "key": "B",
+                    "text": "pay the full course fee"
+                  },
+                  {
+                    "key": "C",
+                    "text": "complete an online questionnaire"
+                  }
+                ],
+                "word_limit": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "part_number": 2,
+        "topic": "westbridge_waterworks",
+        "title": "A visit to Westbridge Waterworks",
+        "subtitle": null,
+        "audio_path": "practice/listening/full_tests/audio/L001_P2.wav",
+        "speakers": [
+          "Helen"
+        ],
+        "word_count": 976,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "Good morning, everyone, and welcome to Westbridge Waterworks. I'm Helen Carter, the visitor services manager. Before you go off and explore, I'd like to explain a little about the centre and tell you what's happening today. This building once supplied drinking water to the whole town. It stopped operating in the nineteen-seventies, and for a long time local people could only look at it through the gates."
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "As some of you will know, we originally planned to welcome our first visitors in April, rather than June. Finding the money for the restoration was certainly a challenge, but our community appeal reached its target well before the building work began. The repairs were actually finished on schedule. What held things up was getting the final certificate from the fire service. Their inspection team was dealing with an unusually large number of applications, so we had to wait. There was also a late delivery of display screens, but we'd already arranged to borrow some, so that didn't affect the opening date."
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "There's plenty to see, and you don't have to follow a fixed route. If you'd like a suggestion, though, begin with the short film in the room just beyond this entrance hall. It explains how water travelled through the site, which makes the machinery much easier to understand when you see it later. You may have noticed the photographs along the corridor as you came in. They're fascinating, but you'll get more out of them after the film. Our first guided tour doesn't begin until eleven, so there's no need to wait around for that."
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "When you need a break, our cafe is in the former staff dining room. Anyone who came to our preview weekend will notice a difference. The menu was rather limited then, so we've added soups, salads and a range of dishes without meat. The room itself is still quite small. We'd hoped to put more tables on the terrace, but that idea hasn't been approved yet. And although we'd love to serve evening meals eventually, we still close at four, just as we did before."
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "A word about access. The main exhibition is all on one level, but the buildings are some distance apart. If walking between them would be difficult, let the person at the information desk know. We have a small electric vehicle, and a member of staff can drive you from one building to another. There isn't a hire fee. Unfortunately, our order for wheelchairs hasn't arrived, so we can't lend those out yet. There's a lift in the main building, but it only serves the first floor; it doesn't go up to the roof. We'll explain the arrangements for roof visits shortly."
+          },
+          {
+            "id": "6",
+            "label": null,
+            "text": "Now, let me run through the six activities on offer. First, the engine demonstration. One of our engineers will start up the smaller pumping engine and explain what each part does. It can be quite noisy, so we provide ear protection. For safety reasons, everyone attending must be at least twelve. Younger children can still see the engine through the viewing window, but they can't enter the demonstration area. There's no need to reserve a place; just arrive a few minutes before it starts."
+          },
+          {
+            "id": "7",
+            "label": null,
+            "text": "Next, there's the garden walk. You might not expect a garden at an industrial site, but the original workers grew vegetables here, and we've recreated some of their plots. The walk normally goes ahead even in light rain. However, if the wind becomes strong, we call it off because of the old trees along the path. The forecast looks reasonable today, but check the notice at the garden gate before you set out. Individuals are just as welcome as organised groups."
+          },
+          {
+            "id": "8",
+            "label": null,
+            "text": "In the poster workshop, you'll use copies of old printing blocks to design an advertisement encouraging people to save water. The original blocks stay in their display case, of course, but the poster you print is yours to keep. We provide the paper and ink, and there's nothing extra to pay. You don't need any printing experience, and children can join in with an adult."
+          },
+          {
+            "id": "9",
+            "label": null,
+            "text": "The archive session gives you a chance to examine documents that aren't normally on display, including staff records and some wonderful handwritten letters. We can only fit six people around the reading table. That's why you need to put your name down at the information desk before the session starts. Please don't simply turn up at the archive room, even if you're the only person in your party. A school group visited yesterday, but today's sessions are open to individual visitors."
+          },
+          {
+            "id": "10",
+            "label": null,
+            "text": "Our river model shows how changes upstream can affect the water supply further down. It looks like something you can just switch on yourself, but please wait for a member of our team. The controls work in a particular sequence, and a staff member needs to help you set them before you start the simulation. After that, you can experiment with different amounts of rainfall. There's a recorded explanation too; headphones are supplied beside the model, so you don't need your own."
+          },
+          {
+            "id": "11",
+            "label": null,
+            "text": "Finally, the roof visit offers a view across the old reservoirs. The name is slightly misleading: you actually stand inside an enclosed observation room at roof level, so the visit can go ahead in poor weather. Access isn't covered by the general admission ticket, though. You'll need to buy a separate ticket for three pounds at the shop. We use that money to maintain the observation room. You don't need to book a time, but you must be able to manage the final flight of stairs, as I mentioned earlier."
+          },
+          {
+            "id": "12",
+            "label": null,
+            "text": "All the starting times are on the board beside the information desk, and our volunteers will be happy to answer questions. I hope you enjoy finding out how this place helped the town grow. Thank you for listening, and have a lovely visit."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "multiple_choice",
+            "question_range": [
+              11,
+              14
+            ],
+            "instruction": "Choose the correct letter, A, B or C.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 11,
+                "question_type": "multiple_choice",
+                "prompt": "Why was the opening of the centre delayed?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "The restoration work needed more funding."
+                  },
+                  {
+                    "key": "B",
+                    "text": "A safety approval took longer than expected."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Some equipment arrived late."
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 12,
+                "question_type": "multiple_choice",
+                "prompt": "What does the speaker recommend visitors do first?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "Watch a film about the site."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Look at a collection of photographs."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Join a guided tour."
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 13,
+                "question_type": "multiple_choice",
+                "prompt": "What has recently changed in the cafe?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "It can seat more customers."
+                  },
+                  {
+                    "key": "B",
+                    "text": "It stays open for longer."
+                  },
+                  {
+                    "key": "C",
+                    "text": "It offers a wider choice of food."
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 14,
+                "question_type": "multiple_choice",
+                "prompt": "Visitors who have difficulty walking can",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "borrow a wheelchair at the entrance."
+                  },
+                  {
+                    "key": "B",
+                    "text": "use a lift to reach every floor."
+                  },
+                  {
+                    "key": "C",
+                    "text": "arrange transport between the buildings."
+                  }
+                ],
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "matching_features",
+            "question_range": [
+              15,
+              20
+            ],
+            "instruction": "What does the speaker say about each of the following activities? Choose SIX answers from the box and write the correct letter, A-H, next to questions 15-20.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": [
+              {
+                "key": "A",
+                "text": "A place must be booked in advance."
+              },
+              {
+                "key": "B",
+                "text": "Visitors need to bring their own headphones."
+              },
+              {
+                "key": "C",
+                "text": "There is an additional charge."
+              },
+              {
+                "key": "D",
+                "text": "A minimum age applies."
+              },
+              {
+                "key": "E",
+                "text": "Staff help is needed to operate the equipment."
+              },
+              {
+                "key": "F",
+                "text": "Visitors can take home something they make."
+              },
+              {
+                "key": "G",
+                "text": "The activity may be cancelled because of the weather."
+              },
+              {
+                "key": "H",
+                "text": "Only organised groups can take part."
+              }
+            ],
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 15,
+                "question_type": "matching_features",
+                "prompt": "Engine demonstration",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 16,
+                "question_type": "matching_features",
+                "prompt": "Garden walk",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 17,
+                "question_type": "matching_features",
+                "prompt": "Poster workshop",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 18,
+                "question_type": "matching_features",
+                "prompt": "Archive session",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 19,
+                "question_type": "matching_features",
+                "prompt": "River model",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 20,
+                "question_type": "matching_features",
+                "prompt": "Roof visit",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "part_number": 3,
+        "topic": "packaging_and_taste_study",
+        "title": "Planning a study of packaging and taste",
+        "subtitle": null,
+        "audio_path": "practice/listening/full_tests/audio/L001_P3.wav",
+        "speakers": [
+          "Dr Lewis",
+          "Maya",
+          "Oliver"
+        ],
+        "word_count": 1040,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "Dr Lewis: Come in, both of you. I've read your revised proposal about packaging and perceived sweetness. You started out with a rather different question, didn't you?"
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "Maya: Yes. We wanted to find out why people choose one fruit drink over another. We thought we could include price, the wording on the label, the shape of the bottle and colour."
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "Oliver: Then we realised that if someone's preference changed, we wouldn't know which of those things had caused it. We needed a question we could actually answer in one small experiment."
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "Dr Lewis: So it wasn't a problem getting hold of the products?"
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "Maya: No, a local shop offered to supply them. And although another group is looking at food packaging, they're studying whether people notice recycling information. There isn't really an overlap."
+          },
+          {
+            "id": "6",
+            "label": null,
+            "text": "Dr Lewis: Good. You've narrowed it down to the colour of the package, then. What did you make of the article by Reed that I suggested?"
+          },
+          {
+            "id": "7",
+            "label": null,
+            "text": "Oliver: At first I thought the sample looked rather small. There were only sixty people in the first stage. But that was just a preliminary interview; the main questionnaire went to over a thousand."
+          },
+          {
+            "id": "8",
+            "label": null,
+            "text": "Maya: And they weren't all university students, which was useful. There was quite a wide age range. What bothered me was that the researchers asked people how often packaging influenced their purchases. They didn't watch anyone choosing a product."
+          },
+          {
+            "id": "9",
+            "label": null,
+            "text": "Oliver: Exactly. Someone might honestly believe they ignore the packaging, but behave differently when they're actually shopping. The findings tell us about people's accounts of their behaviour, not necessarily the behaviour itself."
+          },
+          {
+            "id": "10",
+            "label": null,
+            "text": "Dr Lewis: That's a fair criticism. Now, you tried out your own task on a few friends. What did you learn?"
+          },
+          {
+            "id": "11",
+            "label": null,
+            "text": "Maya: We expected them to recognise the drink, but we removed the labels and nobody could name it. We also seated them separately so they couldn't compare answers."
+          },
+          {
+            "id": "12",
+            "label": null,
+            "text": "Oliver: The difficulty was the numbers on the response sheet. We'd asked them to rate sweetness from one to seven, without explaining the ends of the scale."
+          },
+          {
+            "id": "13",
+            "label": null,
+            "text": "Maya: One person used seven for extremely sweet, while another used it for the sweetness they liked best. They were answering different questions, really."
+          },
+          {
+            "id": "14",
+            "label": null,
+            "text": "Dr Lewis: Then add clear descriptions at both ends, and explain that you're asking about intensity, not enjoyment. That should solve it. Where will you run the main study?"
+          },
+          {
+            "id": "15",
+            "label": null,
+            "text": "Oliver: We liked the cafe because people would feel relaxed there. It seems closer to a real drinking situation than a laboratory."
+          },
+          {
+            "id": "16",
+            "label": null,
+            "text": "Maya: But the tables near the window get much brighter light than those at the back. If colour is the thing we're changing, that could be a problem."
+          },
+          {
+            "id": "17",
+            "label": null,
+            "text": "Dr Lewis: It could. The laboratory lets you keep the illumination the same for every participant. The setting is less natural, but for this question that control is valuable."
+          },
+          {
+            "id": "18",
+            "label": null,
+            "text": "Oliver: All right, let's use it. I suppose we could fit more people in there, too."
+          },
+          {
+            "id": "19",
+            "label": null,
+            "text": "Dr Lewis: Actually, you'll need to test people individually in either room. So the capacity isn't an advantage. Book the laboratory because it removes that variation in lighting."
+          },
+          {
+            "id": "20",
+            "label": null,
+            "text": "Dr Lewis: Let's go through the procedure. You're using exactly the same drink in both conditions, but showing it beside packages of different colours. How will you label the cups?"
+          },
+          {
+            "id": "21",
+            "label": null,
+            "text": "Maya: We thought of inventing a brand name, so nobody would have any previous experience of it."
+          },
+          {
+            "id": "22",
+            "label": null,
+            "text": "Oliver: Even an invented name could suggest a flavour, though. I'd rather use codes. We could print a different three-digit code on each cup, just to identify it."
+          },
+          {
+            "id": "23",
+            "label": null,
+            "text": "Dr Lewis: Yes, use codes. Make sure the digits don't accidentally tell participants which condition they're in. You can keep a separate record of that yourselves."
+          },
+          {
+            "id": "24",
+            "label": null,
+            "text": "Maya: We were going to show everyone the red package first and the blue one second. That would make the instructions easier to follow."
+          },
+          {
+            "id": "25",
+            "label": null,
+            "text": "Dr Lewis: It would, but suppose the second sample seems less sweet simply because they've already tasted the first. You'd mistake an effect of order for an effect of colour."
+          },
+          {
+            "id": "26",
+            "label": null,
+            "text": "Oliver: So we should vary the order. Half the participants see red first, and the other half see blue first."
+          },
+          {
+            "id": "27",
+            "label": null,
+            "text": "Dr Lewis: Exactly. Keep the size and wording of the packages identical. You're only changing the colour, and balancing which package appears first."
+          },
+          {
+            "id": "28",
+            "label": null,
+            "text": "Maya: What about between samples? We could give people a plain cracker, to clear the taste from their mouths."
+          },
+          {
+            "id": "29",
+            "label": null,
+            "text": "Dr Lewis: That's sometimes done, but it introduces another food into the procedure. For this study, ask them to drink water between samples. Keep the interval the same for everyone, too."
+          },
+          {
+            "id": "30",
+            "label": null,
+            "text": "Oliver: Right. We can put a fresh glass beside each participant. Now, our proposal says we want usable results from forty people. Will that be enough?"
+          },
+          {
+            "id": "31",
+            "label": null,
+            "text": "Dr Lewis: With the laboratory time available, you could aim a little higher. How long did each pilot session take?"
+          },
+          {
+            "id": "32",
+            "label": null,
+            "text": "Maya: About eight minutes, including the instructions. If we organise the materials beforehand, we could manage forty-eight people over the sessions we've booked."
+          },
+          {
+            "id": "33",
+            "label": null,
+            "text": "Oliver: Then forty-eight should be our target. We might invite fifty-four, in case a few don't turn up or leave a response incomplete."
+          },
+          {
+            "id": "34",
+            "label": null,
+            "text": "Dr Lewis: That's sensible. Just distinguish the number you invite from the number of usable responses you're aiming for."
+          },
+          {
+            "id": "35",
+            "label": null,
+            "text": "Maya: For each sample, we'll ask for a sweetness rating. Should we ask how much they like the drink as well?"
+          },
+          {
+            "id": "36",
+            "label": null,
+            "text": "Dr Lewis: You could, but that would introduce a second research question. There's something more useful here. Some participants may feel sure about a rating, while others are almost guessing. Ask them to indicate their confidence in each rating immediately after giving it."
+          },
+          {
+            "id": "37",
+            "label": null,
+            "text": "Oliver: So we can see whether an apparent difference in sweetness comes with uncertainty. We won't assume a precise-looking number means they're certain."
+          },
+          {
+            "id": "38",
+            "label": null,
+            "text": "Dr Lewis: Exactly. Keep that extra question short so it doesn't distract them from tasting."
+          },
+          {
+            "id": "39",
+            "label": null,
+            "text": "Maya: One concern is recruitment. Everyone we can realistically recruit is a student. We'd hoped to include local residents, but we haven't got time to organise that."
+          },
+          {
+            "id": "40",
+            "label": null,
+            "text": "Dr Lewis: That's acceptable for this project. Describe the sample in your methods, of course. But the decision to use only students, and how that restricts the conclusions, belongs in the limitations section. Don't simply mention it in the introduction and forget about it."
+          },
+          {
+            "id": "41",
+            "label": null,
+            "text": "Oliver: We'll make clear that we can't assume other groups would respond in the same way."
+          },
+          {
+            "id": "42",
+            "label": null,
+            "text": "Dr Lewis: Good. Send me the revised procedure before you start recruiting. Once that's approved, you can prepare the participant information sheet and consent form."
+          },
+          {
+            "id": "43",
+            "label": null,
+            "text": "Maya: We will. Thanks, that's helped us see what still needs changing."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "multiple_choice",
+            "question_range": [
+              21,
+              24
+            ],
+            "instruction": "Choose the correct letter, A, B or C.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 21,
+                "question_type": "multiple_choice",
+                "prompt": "Why did the students change their original research question?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "They could not obtain suitable products."
+                  },
+                  {
+                    "key": "B",
+                    "text": "It included too many possible influences."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Another group had already investigated it."
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 22,
+                "question_type": "multiple_choice",
+                "prompt": "What weakness do they identify in the article by Reed?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "The sample was too small to be useful."
+                  },
+                  {
+                    "key": "B",
+                    "text": "The participants were all the same age."
+                  },
+                  {
+                    "key": "C",
+                    "text": "The conclusions relied on what people said they did."
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 23,
+                "question_type": "multiple_choice",
+                "prompt": "What was the main problem with the pilot study?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "Participants interpreted the rating scale differently."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Participants recognised the brand of the drink."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Participants discussed their answers with each other."
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 24,
+                "question_type": "multiple_choice",
+                "prompt": "Why do they decide to use a laboratory?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "It will help participants feel more comfortable."
+                  },
+                  {
+                    "key": "B",
+                    "text": "It will make the viewing conditions consistent."
+                  },
+                  {
+                    "key": "C",
+                    "text": "It will allow them to test larger groups."
+                  }
+                ],
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "sentence_completion",
+            "question_range": [
+              25,
+              30
+            ],
+            "instruction": "Complete the sentences below. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "word_limit": 1,
+            "allow_number": true,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 25,
+                "question_type": "sentence_completion",
+                "prompt": "The cups will be identified by {{25}} rather than brand names.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 26,
+                "question_type": "sentence_completion",
+                "prompt": "The students will vary the {{26}} in which participants see the two packages.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 27,
+                "question_type": "sentence_completion",
+                "prompt": "Participants will drink {{27}} between the two samples.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 28,
+                "question_type": "sentence_completion",
+                "prompt": "The students aim to collect usable results from {{28}} participants.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 29,
+                "question_type": "sentence_completion",
+                "prompt": "After each sweetness rating, participants will indicate their {{29}} in that rating.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 30,
+                "question_type": "sentence_completion",
+                "prompt": "The decision to recruit only students will be discussed in the {{30}} section of the report.",
+                "options": null,
+                "word_limit": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "part_number": 4,
+        "topic": "urban_soundscapes",
+        "title": "Evaluating and improving urban soundscapes",
+        "subtitle": null,
+        "audio_path": "practice/listening/full_tests/audio/L001_P4.wav",
+        "speakers": [
+          "Dr Shaw"
+        ],
+        "word_count": 1061,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "Today I'd like to consider how we might evaluate the sounds of a neighbourhood before deciding what, if anything, to change. Our starting point is a distinction between describing a physical environment and understanding someone's experience of it. Those are connected tasks, but they are not interchangeable. A technically accurate measurement can answer one question while leaving another unanswered. Throughout this lecture, I'll use an imagined planning project to show how different kinds of evidence might fit together."
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "Let's begin with measurement. Sound pressure levels are expressed in decibels. A sound's frequency is a different property, measured in hertz, so these units should not be confused. But a level measurement alone doesn't describe an entire sound event. We also need its duration: how long it remains audible. A brief event and a continuous one may require different responses, even if they reach similar levels."
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "Numerical summaries are useful, but it is worth keeping the original recordings. If an analyst later questions whether a sound came from a vehicle or a machine, those recordings can be checked again. Weather needs attention too. Strong wind can obscure other sounds, so a missing sound in a recording does not necessarily mean its source was inactive. These are reasons to combine measurements with contextual information rather than treating each number as self-explanatory."
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "Now imagine that a council asks us to investigate a square containing flats, small shops and a community hall. It wants to know why some residents complain while others describe the same place as lively and welcoming. We could collect a large amount of data without resolving that question if our sampling missed the activities that matter. Suppose, for instance, we sent researchers there only on Saturday and Sunday because that was convenient for the team."
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "The weekend observations would capture leisure activity, but they would miss the delivery vehicles serving the shops during the working week. Our schedule must therefore include weekdays. This isn't an argument for abandoning weekend visits; both types of day have a role. The point is that convenience should not determine the whole sampling strategy. A carefully chosen set of visits is more useful than repeated visits at a time when the relevant activity never occurs."
+          },
+          {
+            "id": "6",
+            "label": null,
+            "text": "Interviews would give us a starting point, but expecting people to remember every significant sound would be unrealistic. Instead, we could ask a small group of residents to keep diaries. They would make a short entry when a sound affected what they were doing, including the time, the activity interrupted and their response. These diaries would capture experiences between our scheduled interviews. A questionnaire completed once at the end would be easier to distribute, but it would provide less detail about when and how particular events mattered."
+          },
+          {
+            "id": "7",
+            "label": null,
+            "text": "How should we interpret the accounts we receive? We must resist the temptation to assume that a negative response is simply a less accurate version of a positive one. People may be describing different situations, or using different criteria. Consider an outdoor concert organised by residents. Some people might object to the music, while others who hear it equally clearly might defend the event. It would be tempting to explain the difference entirely through age or musical taste, but our interviews should test other possibilities."
+          },
+          {
+            "id": "8",
+            "label": null,
+            "text": "For example, people who helped organise the concert might describe a sense of ownership. They had a voice in choosing the programme, deciding when it would finish and setting rules for the performers. In this example, ownership would be a possible explanation for their tolerance of the disturbance. I don't mean legal possession of the square, and I wouldn't treat familiarity with the music as equivalent. The relevant issue is that they regard the event as something they have helped shape. That is a hypothesis to investigate, not a conclusion we should assume in advance."
+          },
+          {
+            "id": "9",
+            "label": null,
+            "text": "A second issue is the setting in which a sound is heard. Imagine an identical recording of a bell played at the same level in two otherwise different listening environments. In one, it blends into an already busy background; in the other, it interrupts a very quiet scene. If responses differ, we should examine the contrast between the bell and its background. The identity of the bell has not changed, and neither has the level at which we played it. Contrast is the feature our comparison has deliberately varied. This thought experiment illustrates why studying a sound in isolation may miss something important about its effect in a place."
+          },
+          {
+            "id": "10",
+            "label": null,
+            "text": "Let's turn to practical decisions. Suppose the council suggests a water feature, hoping its sound will make the square more pleasant. We should avoid presenting that as a guaranteed solution. The proposal needs to be tried in the actual setting and assessed against the problems residents have described. It might be appreciated in one part of the square while doing little for people living on another side. Simply adding a new sound would not establish that the original problem had been resolved."
+          },
+          {
+            "id": "11",
+            "label": null,
+            "text": "There is also a financial question. An installation budget is usually easy to identify, because someone has to approve the purchase. Maintenance is more easily overlooked. If the feature requires regular cleaning or a replacement pump, those commitments remain after the opening ceremony is over. Our recommendation should therefore make explicit provision for maintenance over the life of the feature. Advertising the improvement may be useful, but publicity cannot substitute for keeping it working. Otherwise a project that performs well during a demonstration might offer very little lasting benefit."
+          },
+          {
+            "id": "12",
+            "label": null,
+            "text": "Finally, evaluation should not end when the equipment has been installed. We would need further measurements, but we would also need continuing consultation with residents. The people who attended an initial public meeting may not represent everyone affected, and patterns of use can change. Consultation after implementation gives us a way to discover consequences that the original proposal failed to anticipate. It also creates an opportunity to revise an intervention rather than defend it simply because money has already been spent."
+          },
+          {
+            "id": "13",
+            "label": null,
+            "text": "The broader lesson is that physical measurements, accounts of experience and practical constraints answer different questions. A convincing recommendation connects those questions. It explains what changed, whose experience improved, and whether the improvement can be sustained. That is a more demanding task than producing a single score for a place, but it gives planners a much clearer basis for deciding what to do next."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "note_completion",
+            "question_range": [
+              31,
+              40
+            ],
+            "instruction": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+            "word_limit": 1,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": {
+              "format": "notes",
+              "title": "Evaluating urban soundscapes",
+              "body": "Physical measurements\n• Sound pressure levels are expressed in {{31}} .\n• The {{32}} of individual sound events should also be recorded.\n• Keeping the original {{33}} allows analysts to revisit uncertain classifications.\n• Strong {{34}} may make other sounds difficult to detect.\n\nA hypothetical neighbourhood study\n• Sampling must include {{35}} to capture noise associated with deliveries.\n• Residents would keep {{36}} to record sound experiences outside scheduled interviews.\n\nInterpreting residents' responses\n• A sense of {{37}} may explain why a neighbourhood event is tolerated despite its noise.\n• The {{38}} between a sound and its background may help explain different reactions to it.\n\nChoosing an intervention\n• Budgets should provide for long-term {{39}} of installed features.\n• {{40}} with residents should continue after an intervention has been introduced.",
+              "table": null
+            },
+            "questions": [
+              {
+                "question_number": 31,
+                "question_type": "note_completion",
+                "prompt": "Sound pressure levels are expressed in {{31}} .",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 32,
+                "question_type": "note_completion",
+                "prompt": "The {{32}} of individual sound events should also be recorded.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 33,
+                "question_type": "note_completion",
+                "prompt": "Keeping the original {{33}} allows analysts to revisit uncertain classifications.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 34,
+                "question_type": "note_completion",
+                "prompt": "Strong {{34}} may make other sounds difficult to detect.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 35,
+                "question_type": "note_completion",
+                "prompt": "Sampling must include {{35}} to capture noise associated with deliveries.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 36,
+                "question_type": "note_completion",
+                "prompt": "Residents would keep {{36}} to record sound experiences outside scheduled interviews.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 37,
+                "question_type": "note_completion",
+                "prompt": "A sense of {{37}} may explain why a neighbourhood event is tolerated despite its noise.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 38,
+                "question_type": "note_completion",
+                "prompt": "The {{38}} between a sound and its background may help explain different reactions to it.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 39,
+                "question_type": "note_completion",
+                "prompt": "Budgets should provide for long-term {{39}} of installed features.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 40,
+                "question_type": "note_completion",
+                "prompt": "{{40}} with residents should continue after an intervention has been introduced.",
+                "options": null,
+                "word_limit": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "Whitcombe"
+      ],
+      "evidence_span": "Anna: Anna Whitcombe. That's W-H-I-T-C-O-M-B-E.",
+      "explanation": "Tên được đánh vần rõ; chú ý chữ e ở cuối. Đây là câu kiểm tra chính tả, không có thông tin đính chính."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "70",
+        "seventy"
+      ],
+      "evidence_span": "Anna: Number seventeen, Willow Lane. Oh, sorry, seventy - seven zero. Seventeen was my old house number. We moved last month.",
+      "explanation": "17 là số nhà cũ. Người nói tự sửa thành 70; phải lấy thông tin cuối cùng (chấp nhận cả dạng chữ seventy)."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "dentist"
+      ],
+      "evidence_span": "Anna: I'm a dentist.",
+      "explanation": "Điền nghề nghiệp, không điền nơi làm việc (practice). Chỉ cần một từ; không thêm mạo từ a."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "Tuesday"
+      ],
+      "evidence_span": "Anna: Saturday would normally be easier, but I'm working every Saturday this month. Could you put me down for Tuesday instead?",
+      "explanation": "Saturday là lựa chọn thuận tiện thông thường nhưng bị loại vì Anna phải làm việc. Ngày thực sự đặt là Tuesday."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "35",
+        "thirty-five"
+      ],
+      "evidence_span": "Ben: That's the standard price. But we're offering ten pounds off all bookings this month, so you'll pay thirty-five pounds.",
+      "explanation": "£45 là giá thông thường; £10 là số tiền giảm. Phí thực trả là £35. Ký hiệu £ đã có trên đề, chỉ điền 35 (hoặc thirty-five)."
+    },
+    {
+      "question_number": 6,
+      "accepted_answers": [
+        "gloves"
+      ],
+      "evidence_span": "Ben: That's a good idea. We supply aprons, but please bring gloves.",
+      "explanation": "Aprons được trung tâm cung cấp; gloves là vật học viên phải mang. Giữ dạng số nhiều như trong script."
+    },
+    {
+      "question_number": 7,
+      "accepted_answers": [
+        "reception"
+      ],
+      "evidence_span": "Wait in reception, and the tutor will come and collect you.",
+      "explanation": "Workshop đang có lớp khác; cafe đóng cửa. Nơi tập trung là reception. Từ the đã có sẵn trên đề."
+    },
+    {
+      "question_number": 8,
+      "accepted_answers": [
+        "A"
+      ],
+      "evidence_span": "Anna: Actually, I'll be coming straight from a meeting out of town that day. I'll have the car, and the bike won't fit in the back unless I take a wheel off. That sounds like too much trouble.",
+      "explanation": "Diễn đạt tương đương difficult to transport. B sai vì Ben xác nhận xe phù hợp. C sai vì lỗi xích đã được sửa xong."
+    },
+    {
+      "question_number": 9,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "Now we send you a password for a collection of short videos on our website. You can watch the tutor demonstrating each task again, and there's no extra charge.",
+      "explanation": "Video trực tuyến đã nằm trong học phí. A là tài liệu từng phát trước đây (used to). B là dụng cụ mua mang về, bán riêng; dụng cụ dùng tại lớp không phải bộ được tặng."
+    },
+    {
+      "question_number": 10,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "Your place is only confirmed once we've received the full fee; we don't take a deposit.",
+      "explanation": "Điều kiện xác nhận là thanh toán toàn bộ phí. Không cần trả lời email; bảng hỏi chỉ là tùy chọn. Không nhầm việc Anna dự định điền bảng hỏi với yêu cầu bắt buộc."
+    },
+    {
+      "question_number": 11,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "What held things up was getting the final certificate from the fire service.",
+      "explanation": "Giấy chứng nhận an toàn từ cơ quan phòng cháy bị chậm. A là khó khăn gây quỹ đã giải quyết trước khi thi công. C là thiết bị giao muộn nhưng trung tâm đã mượn thiết bị thay thế nên không ảnh hưởng ngày mở cửa."
+    },
+    {
+      "question_number": 12,
+      "accepted_answers": [
+        "A"
+      ],
+      "evidence_span": "If you'd like a suggestion, though, begin with the short film in the room just beyond this entrance hall. It explains how water travelled through the site, which makes the machinery much easier to understand when you see it later.",
+      "explanation": "Người nói khuyên xem phim trước để hiểu hệ thống. Ảnh được nhắc đến nhưng nên xem sau phim; tour có giờ khởi hành muộn hơn, không phải hoạt động nên làm đầu tiên."
+    },
+    {
+      "question_number": 13,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "The menu was rather limited then, so we've added soups, salads and a range of dishes without meat.",
+      "explanation": "Thực đơn đã đa dạng hơn. Thêm bàn ngoài sân mới là dự định chưa được duyệt; giờ đóng cửa vẫn là 4 giờ. Phân biệt thay đổi đã xảy ra với mong muốn trong tương lai."
+    },
+    {
+      "question_number": 14,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "We have a small electric vehicle, and a member of staff can drive you from one building to another.",
+      "explanation": "Xe điện hỗ trợ di chuyển giữa các tòa nhà. Xe lăn chưa được giao nên chưa thể mượn; thang máy không lên đến mái, do đó B sai vì nói every floor."
+    },
+    {
+      "question_number": 15,
+      "accepted_answers": [
+        "D"
+      ],
+      "evidence_span": "For safety reasons, everyone attending must be at least twelve.",
+      "explanation": "Engine demonstration có độ tuổi tối thiểu 12. Không cần đặt trước; thiết bị bảo vệ tai được cung cấp."
+    },
+    {
+      "question_number": 16,
+      "accepted_answers": [
+        "G"
+      ],
+      "evidence_span": "However, if the wind becomes strong, we call it off because of the old trees along the path.",
+      "explanation": "Garden walk có thể bị hủy khi gió mạnh; call it off = cancel. Mưa nhẹ không làm hủy hoạt động. Khách lẻ cũng được tham gia nên H sai."
+    },
+    {
+      "question_number": 17,
+      "accepted_answers": [
+        "F"
+      ],
+      "evidence_span": "The original blocks stay in their display case, of course, but the poster you print is yours to keep.",
+      "explanation": "Poster workshop cho phép mang sản phẩm tự làm về. Không phải mang các bản khắc gốc về. Không thu thêm tiền."
+    },
+    {
+      "question_number": 18,
+      "accepted_answers": [
+        "A"
+      ],
+      "evidence_span": "That's why you need to put your name down at the information desk before the session starts.",
+      "explanation": "Archive session cần đăng ký trước vì chỉ có sáu chỗ. put your name down diễn đạt việc đặt chỗ. Nhóm học sinh hôm qua không có nghĩa hoạt động chỉ dành cho đoàn."
+    },
+    {
+      "question_number": 19,
+      "accepted_answers": [
+        "E"
+      ],
+      "evidence_span": "The controls work in a particular sequence, and a staff member needs to help you set them before you start the simulation.",
+      "explanation": "River model cần nhân viên hỗ trợ cài đặt điều khiển ban đầu; sau đó khách mới tự thử nghiệm. Tai nghe được cấp sẵn, nên B sai."
+    },
+    {
+      "question_number": 20,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "Access isn't covered by the general admission ticket, though. You'll need to buy a separate ticket for three pounds at the shop.",
+      "explanation": "Roof visit thu thêm £3 ngoài vé vào cửa. Phòng quan sát kín nên thời tiết xấu không khiến hoạt động bị hủy; không cần đặt giờ trước."
+    },
+    {
+      "question_number": 21,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "Oliver: Then we realised that if someone's preference changed, we wouldn't know which of those things had caused it.",
+      "explanation": "Câu hỏi ban đầu gộp giá, chữ trên nhãn, hình dáng và màu sắc nên không xác định được yếu tố gây thay đổi. A bị bác bỏ vì cửa hàng đã đồng ý cung cấp sản phẩm. Nhóm khác nghiên cứu thông tin tái chế, nên C không phải lý do."
+    },
+    {
+      "question_number": 22,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "The findings tell us about people's accounts of their behaviour, not necessarily the behaviour itself.",
+      "explanation": "Nghiên cứu dựa trên lời người tham gia kể về hành vi, không quan sát lựa chọn thực tế. 60 người chỉ thuộc giai đoạn sơ bộ; khảo sát chính có hơn 1.000 người. Độ tuổi cũng đa dạng, nên A và B đều sai."
+    },
+    {
+      "question_number": 23,
+      "accepted_answers": [
+        "A"
+      ],
+      "evidence_span": "Maya: One person used seven for extremely sweet, while another used it for the sweetness they liked best.",
+      "explanation": "Cùng thang điểm nhưng người tham gia hiểu khác nhau: cường độ ngọt và mức độ yêu thích. Không ai nhận ra nhãn hiệu; họ ngồi riêng nên không trao đổi đáp án."
+    },
+    {
+      "question_number": 24,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "Dr Lewis: It could. The laboratory lets you keep the illumination the same for every participant.",
+      "explanation": "Illumination là ánh sáng; điều kiện quan sát phải đồng nhất khi nghiên cứu màu sắc. Cảm giác thoải mái là ưu điểm của quán cafe. Khả năng chứa nhiều người bị loại vì phải thử từng người riêng lẻ."
+    },
+    {
+      "question_number": 25,
+      "accepted_answers": [
+        "codes"
+      ],
+      "evidence_span": "Dr Lewis: Yes, use codes.",
+      "explanation": "Tên thương hiệu tự nghĩ ra bị loại vì vẫn có thể gợi một hương vị. Dùng codes (mã), giữ dạng số nhiều để hoàn thành câu."
+    },
+    {
+      "question_number": 26,
+      "accepted_answers": [
+        "order"
+      ],
+      "evidence_span": "Oliver: So we should vary the order.",
+      "explanation": "Thứ tự xem hai bao bì được thay đổi giữa các nhóm: một nửa xem đỏ trước, nửa còn lại xem xanh trước. Không nhầm với size hoặc wording, là các yếu tố phải giữ nguyên."
+    },
+    {
+      "question_number": 27,
+      "accepted_answers": [
+        "water"
+      ],
+      "evidence_span": "For this study, ask them to drink water between samples.",
+      "explanation": "Cracker là đề xuất ban đầu bị bác bỏ. Water là lựa chọn được giảng viên chốt, đồng thời phù hợp động từ drink trên đề."
+    },
+    {
+      "question_number": 28,
+      "accepted_answers": [
+        "48",
+        "forty-eight"
+      ],
+      "evidence_span": "Oliver: Then forty-eight should be our target.",
+      "explanation": "40 là mục tiêu trong bản đề xuất cũ; 48 là số kết quả dùng được cần thu; 54 là số người có thể mời để dự phòng. Chấp nhận 48 hoặc forty-eight (từ có gạch nối tính là một từ)."
+    },
+    {
+      "question_number": 29,
+      "accepted_answers": [
+        "confidence"
+      ],
+      "evidence_span": "Ask them to indicate their confidence in each rating immediately after giving it.",
+      "explanation": "Đo mức chắc chắn về mỗi đánh giá, không hỏi mức thích đồ uống. Câu của Oliver diễn đạt lại ý: một con số cụ thể không đồng nghĩa với sự chắc chắn."
+    },
+    {
+      "question_number": 30,
+      "accepted_answers": [
+        "limitations"
+      ],
+      "evidence_span": "But the decision to use only students, and how that restricts the conclusions, belongs in the limitations section.",
+      "explanation": "Methods mô tả mẫu; limitations bàn về hạn chế của việc chỉ tuyển sinh viên. Introduction được nhắc như vị trí không đủ để xử lý vấn đề. Giữ dạng số nhiều limitations."
+    },
+    {
+      "question_number": 31,
+      "accepted_answers": [
+        "decibels"
+      ],
+      "evidence_span": "Sound pressure levels are expressed in decibels.",
+      "explanation": "Decibels là đơn vị của mức áp suất âm; hertz là đơn vị tần số và được nhắc ngay sau để gây nhiễu. Điền đúng danh từ số nhiều."
+    },
+    {
+      "question_number": 32,
+      "accepted_answers": [
+        "duration"
+      ],
+      "evidence_span": "We also need its duration: how long it remains audible.",
+      "explanation": "How long diễn đạt lại duration (thời lượng). Không nhầm với level hoặc frequency: câu hỏi yêu cầu yếu tố bổ sung cần ghi nhận cho từng sự kiện âm thanh."
+    },
+    {
+      "question_number": 33,
+      "accepted_answers": [
+        "recordings"
+      ],
+      "evidence_span": "Numerical summaries are useful, but it is worth keeping the original recordings. If an analyst later questions whether a sound came from a vehicle or a machine, those recordings can be checked again.",
+      "explanation": "Cần giữ bản ghi gốc để kiểm tra lại việc phân loại nguồn âm. Numerical summaries chỉ là số liệu tóm tắt, không thay thế được bản ghi. Giữ recordings ở số nhiều."
+    },
+    {
+      "question_number": 34,
+      "accepted_answers": [
+        "wind"
+      ],
+      "evidence_span": "Strong wind can obscure other sounds, so a missing sound in a recording does not necessarily mean its source was inactive.",
+      "explanation": "Obscure diễn đạt lại make ... difficult to detect. Weather là phạm trù chung; wind là yếu tố cụ thể đi với Strong và được hỏi trong ghi chú."
+    },
+    {
+      "question_number": 35,
+      "accepted_answers": [
+        "weekdays"
+      ],
+      "evidence_span": "Our schedule must therefore include weekdays.",
+      "explanation": "Quan sát cuối tuần bỏ sót xe giao hàng trong tuần làm việc. Weekend visits vẫn cần thiết nhưng không phải phần lịch lấy mẫu đang thiếu. Điền weekdays, không thêm working để tránh vượt một từ."
+    },
+    {
+      "question_number": 36,
+      "accepted_answers": [
+        "diaries"
+      ],
+      "evidence_span": "Instead, we could ask a small group of residents to keep diaries.",
+      "explanation": "Nhật ký ghi trải nghiệm xảy ra giữa các buổi phỏng vấn. Questionnaire cuối kỳ là phương án dễ phát nhưng ít chi tiết hơn; không phải phương pháp được đề xuất."
+    },
+    {
+      "question_number": 37,
+      "accepted_answers": [
+        "ownership"
+      ],
+      "evidence_span": "For example, people who helped organise the concert might describe a sense of ownership. They had a voice in choosing the programme, deciding when it would finish and setting rules for the performers. In this example, ownership would be a possible explanation for their tolerance of the disturbance.",
+      "explanation": "Sense of ownership ở đây là cảm giác được góp phần quyết định sự kiện, không phải sở hữu pháp lý. Age, musical taste và familiarity là các cách giải thích khác được phân biệt. Đây là giả thuyết, không phải kết quả nghiên cứu đã xác nhận."
+    },
+    {
+      "question_number": 38,
+      "accepted_answers": [
+        "contrast"
+      ],
+      "evidence_span": "If responses differ, we should examine the contrast between the bell and its background.",
+      "explanation": "Âm chuông và mức phát giữ nguyên; nền âm thanh thay đổi. Tương phản với nền là biến được kiểm tra, không phải identity hay level của chuông."
+    },
+    {
+      "question_number": 39,
+      "accepted_answers": [
+        "maintenance"
+      ],
+      "evidence_span": "Our recommendation should therefore make explicit provision for maintenance over the life of the feature.",
+      "explanation": "Ngân sách phải tính cả bảo trì lâu dài, không chỉ mua và lắp đặt ban đầu. Cleaning và replacement pump là ví dụ của maintenance; publicity không thay thế việc duy trì hoạt động."
+    },
+    {
+      "question_number": 40,
+      "accepted_answers": [
+        "consultation"
+      ],
+      "evidence_span": "We would need further measurements, but we would also need continuing consultation with residents.",
+      "explanation": "Tham vấn phải tiếp tục sau khi triển khai, không dừng ở cuộc họp ban đầu. Measurements cũng cần nhưng không phù hợp cụm with residents và ý hỏi về quá trình trao đổi với cư dân."
+    }
+  ]
+}

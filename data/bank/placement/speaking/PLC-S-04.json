@@ -1,0 +1,45 @@
+{
+  "item_id": "PLC-S-04",
+  "skill": "speaking",
+  "question_type": "part1_interview",
+  "topic": "technology_and_communication",
+  "bank_partition": "placement",
+  "target_band": 6.0,
+  "difficulty": "mid",
+  "recommended_minutes": null,
+  "source": "self_written",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-06",
+  "provenance": null,
+  "total_questions": 6,
+  "content": {
+    "part1_questions": [
+      {
+        "question_number": 1,
+        "prompt": "How do you usually keep in touch with your family and close friends?"
+      },
+      {
+        "question_number": 2,
+        "prompt": "Do you prefer sending text messages or making phone calls, and why?"
+      },
+      {
+        "question_number": 3,
+        "prompt": "When do you think it is better to talk to someone face to face instead of online?"
+      },
+      {
+        "question_number": 4,
+        "prompt": "Which piece of technology do you use most often in your daily life?"
+      },
+      {
+        "question_number": 5,
+        "prompt": "How does technology help you with your studies or work?"
+      },
+      {
+        "question_number": 6,
+        "prompt": "How easy or difficult would it be for you to spend a whole weekend without your phone or the internet?"
+      }
+    ]
+  },
+  "answer_key": null
+}

@@ -1,0 +1,31 @@
+{
+  "item_id": "WT1-007",
+  "bank_partition": "practice",
+  "skill": "writing",
+  "task_type": "task1",
+  "question_type": "table",
+  "topic": "urban_housing_characteristics",
+  "target_band": 6.0,
+  "difficulty": "mid",
+  "min_words": 150,
+  "recommended_minutes": 20,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-11-01",
+  "provenance": null,
+  "content": {
+    "title": "Housing statistics for four fictional cities, 2025",
+    "prompt": "The table compares population, average monthly rent for a one-bedroom apartment, home ownership and average household size in four cities in 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "assets": {
+      "data_tables": [
+        {
+          "label": "Urban housing statistics across four cities",
+          "path": "table.csv"
+        }
+      ],
+      "chart_image": null
+    }
+  },
+  "answer_key": null
+}

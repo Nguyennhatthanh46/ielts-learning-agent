@@ -1,0 +1,412 @@
+{
+  "item_id": "RP-005",
+  "bank_partition": "practice",
+  "skill": "reading",
+  "question_type": "single_passage",
+  "question_types": [
+    "yes_no_not_given",
+    "matching_sentence_endings",
+    "multiple_choice"
+  ],
+  "topic": "boredom_and_creative_thought",
+  "target_band": 7.0,
+  "difficulty": "high",
+  "total_questions": 13,
+  "recommended_minutes": 20,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-07",
+  "provenance": null,
+  "content": {
+    "title": "The Overlooked Value of Boredom",
+    "passages": [
+      {
+        "passage_number": 1,
+        "topic": "boredom_and_creative_thought",
+        "title": "The Overlooked Value of Boredom",
+        "subtitle": null,
+        "word_count": 642,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "Modern life treats boredom almost like a minor technical fault to be patched the moment it appears. Waiting for a bus, standing in a supermarket queue, or sitting through a slow afternoon now prompts an automatic reach for a smartphone. Behind this habit lies an unspoken assumption that an unoccupied mind is a wasted mind. Yet a growing body of cognitive psychology challenges that view. Rather than representing mental laziness or apathy, boredom appears to function as an internal warning signal—akin to hunger or physical discomfort—alerting the brain that its current activity is no longer delivering meaningful engagement and nudging it to seek fresh mental territory."
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "Early experimental studies struggled to measure boredom reliably because volunteers often confused it with fatigue or mild sadness. Contemporary researchers, however, distinguish state boredom sharply from both: a tired person wishes to rest, whereas a bored person possesses surplus cognitive energy that lacks a satisfying outlet. In a widely discussed series of laboratory trials, psychologists asked one group of participants to spend fifteen minutes copying numbers from a directory—a deliberately monotonous chore—before generating as many unconventional uses as possible for ordinary household objects. Compared with control groups who went straight to the brainstorming task, the bored participants consistently produced a wider variety of original ideas. Crucially, the boost was strongest when the preceding task was dull enough to allow quiet mind-wandering, yet structured enough to prevent frustration."
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "Neuroimaging has offered a plausible mechanism for this effect. When attention is locked onto an urgent deadline or a rapid stream of short digital clips, the brain’s executive control network dominates, filtering out stray associations to stay on track. During undemanding stretches, by contrast, activity shifts toward the default mode network—a constellation of regions involved in autobiographical memory, future simulation, and loose conceptual linking. It is precisely this quieter state that permits distant memories and half-formed observations to collide in unexpected combinations. Constant micro-entertainment interrupts that transition before it can gather momentum, filling every pause with pre-packaged stimulation that leaves little room for self-generated thought."
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "Even so, it would be naive to romanticise boredom as an automatic recipe for genius. Chronic boredom—the persistent inability to find meaning across weeks or months—correlates with impulsive risk-taking, poor academic persistence, and lower wellbeing. The difference lies in agency and context. Brief episodes of mild boredom act productively when individuals have the autonomy and resources to redirect their curiosity toward a worthwhile challenge, whether sketching a design, reorganising an argument, or asking a sharper question. When people are trapped in rigid routines with no room to alter their circumstances, the very same restlessness curdles into resentment or passive withdrawal."
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "Educational institutions face a particularly delicate balancing act in this regard. Well-meaning curricula often pack every minute of a student’s day with structured enrichment, interactive apps, and immediate feedback in the hope of eliminating disengagement altogether. While high-energy lessons can sustain surface compliance, some developmental specialists worry that eliminating unstructured intervals deprives young learners of practice in self-regulation. Learning how to tolerate a brief lull, notice one’s own curiosity, and invent a project from scratch is itself a cognitive skill—one that cannot develop if adults or algorithms immediately supply the next activity whenever enthusiasm dips."
+          },
+          {
+            "id": "6",
+            "label": null,
+            "text": "The same tension extends into knowledge work. Organisations that equate visible busyness with productivity—measuring responsiveness to instant messages or filling calendars with back-to-back status meetings—inadvertently squeeze out the unhurried reflection required for strategic insight. Reclaiming the value of boredom does not require retreating to a remote cabin or abandoning digital tools altogether. It calls instead for deliberate boundaries: protecting short, device-free intervals during walks, commutes, or project transitions so that the mind can occasionally drift without an agenda. Treated not as an enemy to be silenced at every turn, temporary boredom may prove to be one of the simplest safeguards of independent thinking in an era of relentless distraction."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "yes_no_not_given",
+            "question_range": [
+              1,
+              5
+            ],
+            "instruction": "Do the following statements agree with the views of the writer in the passage? Write YES if the statement agrees with the views of the writer, NO if the statement contradicts the views of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "yes_no_not_given",
+                "prompt": "Boredom should be viewed primarily as a sign of personal laziness rather than a useful mental signal.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 2,
+                "question_type": "yes_no_not_given",
+                "prompt": "Continuous short-form digital entertainment interferes with the brain state needed for self-generated ideas.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 3,
+                "question_type": "yes_no_not_given",
+                "prompt": "Long-term boredom is just as likely to inspire creative breakthroughs as brief episodes of boredom.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 4,
+                "question_type": "yes_no_not_given",
+                "prompt": "Schools should ban interactive learning apps entirely for students under the age of twelve.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 5,
+                "question_type": "yes_no_not_given",
+                "prompt": "Benefiting from occasional boredom requires giving up modern digital technology completely.",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "matching_sentence_endings",
+            "question_range": [
+              6,
+              9
+            ],
+            "instruction": "Complete each sentence with the correct ending, A–G, below. Write the correct letter, A–G, for each answer.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": [
+              {
+                "key": "A",
+                "text": "tends to turn restlessness into resentment or passive withdrawal."
+              },
+              {
+                "key": "B",
+                "text": "prevents the executive control network from handling urgent tasks."
+              },
+              {
+                "key": "C",
+                "text": "still has unused mental energy seeking a more engaging focus."
+              },
+              {
+                "key": "D",
+                "text": "makes it harder for workers to engage in unhurried strategic reflection."
+              },
+              {
+                "key": "E",
+                "text": "causes participants to abandon brainstorming exercises prematurely."
+              },
+              {
+                "key": "F",
+                "text": "enables distant memories and partial observations to combine in novel ways."
+              },
+              {
+                "key": "G",
+                "text": "guarantees higher academic grades across all school subjects."
+              }
+            ],
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 6,
+                "question_type": "matching_sentence_endings",
+                "prompt": "Unlike someone who is simply tired, a person experiencing state boredom",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 7,
+                "question_type": "matching_sentence_endings",
+                "prompt": "Shifting brain activity toward the default mode network during quiet intervals",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 8,
+                "question_type": "matching_sentence_endings",
+                "prompt": "Being confined to inflexible routines with no freedom to change one’s situation",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 9,
+                "question_type": "matching_sentence_endings",
+                "prompt": "Treating constant message replies and crowded meeting schedules as proof of productivity",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G3",
+            "question_type": "multiple_choice",
+            "question_range": [
+              10,
+              13
+            ],
+            "instruction": "Choose the correct letter, A, B, C or D.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 10,
+                "question_type": "multiple_choice",
+                "prompt": "In the laboratory trials described in Paragraph 2, when did bored participants show the greatest creative improvement?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "When they were allowed to sleep for fifteen minutes before brainstorming."
+                  },
+                  {
+                    "key": "B",
+                    "text": "When the dull task permitted quiet mind-wandering without causing frustration."
+                  },
+                  {
+                    "key": "C",
+                    "text": "When they worked in teams rather than generating ideas individually."
+                  },
+                  {
+                    "key": "D",
+                    "text": "When they were promised financial rewards for unusual answers."
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 11,
+                "question_type": "multiple_choice",
+                "prompt": "According to Paragraph 3, what is the primary role of the executive control network during urgent tasks?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "To retrieve long-forgotten autobiographical memories."
+                  },
+                  {
+                    "key": "B",
+                    "text": "To trigger physical sensations such as hunger or fatigue."
+                  },
+                  {
+                    "key": "C",
+                    "text": "To screen out unrelated associations so attention stays focused."
+                  },
+                  {
+                    "key": "D",
+                    "text": "To slow down the processing of short digital video clips."
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 12,
+                "question_type": "multiple_choice",
+                "prompt": "What concern do some developmental specialists raise about tightly scheduled school curricula in Paragraph 5?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "Students may miss opportunities to develop self-regulation and independent initiative."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Teachers spend too much time grading unstructured student projects."
+                  },
+                  {
+                    "key": "C",
+                    "text": "High-energy lessons fail to achieve even basic classroom compliance."
+                  },
+                  {
+                    "key": "D",
+                    "text": "Algorithms are less accurate than teachers at measuring test scores."
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 13,
+                "question_type": "multiple_choice",
+                "prompt": "What practical approach does the writer recommend in the final paragraph?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "Eliminating all status meetings across knowledge-based companies."
+                  },
+                  {
+                    "key": "B",
+                    "text": "Taking extended retreats away from urban environments each year."
+                  },
+                  {
+                    "key": "C",
+                    "text": "Setting aside brief, device-free moments in daily routines for unfocused thought."
+                  },
+                  {
+                    "key": "D",
+                    "text": "Assigning employees repetitive clerical chores before every strategy session."
+                  }
+                ],
+                "word_limit": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "NO"
+      ],
+      "evidence_span": "Rather than representing mental laziness or apathy, boredom appears to function as an internal warning signal—akin to hunger or physical discomfort—alerting the brain that its current activity is no longer delivering meaningful engagement and nudging it to seek fresh mental territory.",
+      "explanation": "Paragraph 1 explicitly rejects the view that boredom is mental laziness and presents it as a useful internal warning signal."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "YES"
+      ],
+      "evidence_span": "Constant micro-entertainment interrupts that transition before it can gather momentum, filling every pause with pre-packaged stimulation that leaves little room for self-generated thought.",
+      "explanation": "Paragraph 3 states that constant micro-entertainment interrupts the shift to the default mode network, leaving little room for self-generated thought."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "NO"
+      ],
+      "evidence_span": "Chronic boredom—the persistent inability to find meaning across weeks or months—correlates with impulsive risk-taking, poor academic persistence, and lower wellbeing.",
+      "explanation": "Paragraph 4 contrasts productive brief boredom with chronic boredom, linking the latter to negative outcomes rather than creative breakthroughs."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "NOT GIVEN"
+      ],
+      "evidence_span": null,
+      "explanation": "Paragraph 5 questions over-scheduling every minute with interactive apps, but never suggests banning apps entirely for children under twelve."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "NO"
+      ],
+      "evidence_span": "Reclaiming the value of boredom does not require retreating to a remote cabin or abandoning digital tools altogether.",
+      "explanation": "Paragraph 6 explicitly states that reclaiming boredom does not require abandoning digital tools altogether."
+    },
+    {
+      "question_number": 6,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "Contemporary researchers, however, distinguish state boredom sharply from both: a tired person wishes to rest, whereas a bored person possesses surplus cognitive energy that lacks a satisfying outlet.",
+      "explanation": "Paragraph 2 contrasts tiredness with state boredom, noting that a bored person has surplus cognitive energy lacking a satisfying outlet ('C')."
+    },
+    {
+      "question_number": 7,
+      "accepted_answers": [
+        "F"
+      ],
+      "evidence_span": "It is precisely this quieter state that permits distant memories and half-formed observations to collide in unexpected combinations.",
+      "explanation": "Paragraph 3 explains that the default mode network allows distant memories and half-formed observations to combine in unexpected ways ('F')."
+    },
+    {
+      "question_number": 8,
+      "accepted_answers": [
+        "A"
+      ],
+      "evidence_span": "When people are trapped in rigid routines with no room to alter their circumstances, the very same restlessness curdles into resentment or passive withdrawal.",
+      "explanation": "Paragraph 4 states that rigid routines with no room to change circumstances turn restlessness into resentment or passive withdrawal ('A')."
+    },
+    {
+      "question_number": 9,
+      "accepted_answers": [
+        "D"
+      ],
+      "evidence_span": "Organisations that equate visible busyness with productivity—measuring responsiveness to instant messages or filling calendars with back-to-back status meetings—inadvertently squeeze out the unhurried reflection required for strategic insight.",
+      "explanation": "Paragraph 6 explains that equating busyness with productivity squeezes out unhurried reflection needed for strategic insight ('D')."
+    },
+    {
+      "question_number": 10,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "Crucially, the boost was strongest when the preceding task was dull enough to allow quiet mind-wandering, yet structured enough to prevent frustration.",
+      "explanation": "Paragraph 2 identifies the optimal condition as a task dull enough for quiet mind-wandering yet structured enough to avoid frustration."
+    },
+    {
+      "question_number": 11,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "When attention is locked onto an urgent deadline or a rapid stream of short digital clips, the brain’s executive control network dominates, filtering out stray associations to stay on track.",
+      "explanation": "Paragraph 3 explains that the executive control network filters out stray associations to keep attention on track."
+    },
+    {
+      "question_number": 12,
+      "accepted_answers": [
+        "A"
+      ],
+      "evidence_span": "While high-energy lessons can sustain surface compliance, some developmental specialists worry that eliminating unstructured intervals deprives young learners of practice in self-regulation.",
+      "explanation": "Paragraph 5 notes specialists' concern that removing unstructured intervals deprives learners of practice in self-regulation and initiating projects."
+    },
+    {
+      "question_number": 13,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "It calls instead for deliberate boundaries: protecting short, device-free intervals during walks, commutes, or project transitions so that the mind can occasionally drift without an agenda.",
+      "explanation": "Paragraph 6 recommends protecting short, device-free intervals during everyday routines so the mind can drift without an agenda."
+    }
+  ]
+}

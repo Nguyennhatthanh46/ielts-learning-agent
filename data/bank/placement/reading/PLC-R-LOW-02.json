@@ -1,0 +1,208 @@
+{
+  "item_id": "PLC-R-LOW-02",
+  "bank_partition": "placement",
+  "skill": "reading",
+  "question_type": "placement_cluster",
+  "question_types": [
+    "multiple_choice",
+    "short_answer"
+  ],
+  "topic": "school_orchard",
+  "target_band": 4.5,
+  "difficulty": "low",
+  "total_questions": 5,
+  "recommended_minutes": null,
+  "source": "self_written",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-05",
+  "provenance": null,
+  "content": {
+    "title": "An Orchard Behind the School",
+    "passages": [
+      {
+        "passage_number": 1,
+        "topic": "school_orchard",
+        "title": "An Orchard Behind the School",
+        "subtitle": null,
+        "word_count": 439,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "In the village of Hartley, an old field behind the primary school has become a fruit orchard. For years, the field was used only for storing garden equipment, and few children went there. The change began when a teacher wanted her class to see how food grows through the year. There was already a small vegetable patch beside the school, but it could only hold a few groups at a time. The field was large enough for a whole class to work in together, so the school asked the village council for permission to use it."
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "Before planting began, volunteers cleared broken branches and marked out paths. A local farmer advised the school to choose several kinds of apple tree. He explained that some trees would produce ripe fruit near the start of the autumn term, while others would be ready several weeks later. The first trees were planted in winter, while they had no leaves. Pupils helped to fill in the holes, and each class chose a tree to look after. A wooden label next to each tree showed the name of the variety."
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "To help pupils notice slow changes, teachers ask them to visit the same tree once a month. The children use a notebook to record what they see. In spring they look for flowers, and in summer they watch the fruit grow. They also draw the shape of the leaves. In lessons back at school, they compare their drawings and learn that trees which look similar from a distance can have quite different leaves. On rainy days, they sometimes study fallen leaves indoors."
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "The orchard is also open to villagers on Sunday afternoons. Visitors enter through a side gate, which stays closed during school hours. They can walk along the paths and sit on benches, but they are asked to leave fruit on the trees until the harvest. The school introduced this rule after some visitors picked apples too early in the orchard’s first year. A map by the entrance shows where the different varieties are growing and which path to follow if the ground is wet."
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "At harvest time, pupils collect the apples in baskets and take them to the school hall. They weigh the fruit, sort it and decide how to use it. Some apples are eaten fresh at school, while smaller ones are made into juice. The rest are offered to visitors at the village market. The money collected there pays for tools and repairs. In this way, the orchard provides material for lessons throughout the year and brings people into the school at a time when there is something to share."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "multiple_choice",
+            "question_range": [
+              1,
+              2
+            ],
+            "instruction": "Choose the correct letter, A, B, C or D.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "multiple_choice",
+                "prompt": "Why did the school choose the old field instead of the vegetable patch?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "The soil was better."
+                  },
+                  {
+                    "key": "B",
+                    "text": "It had room for a whole class."
+                  },
+                  {
+                    "key": "C",
+                    "text": "It was closer to the classrooms."
+                  },
+                  {
+                    "key": "D",
+                    "text": "It already contained apple trees."
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 2,
+                "question_type": "multiple_choice",
+                "prompt": "Why did the farmer suggest planting several kinds of apple tree?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "To give every pupil a tree to care for."
+                  },
+                  {
+                    "key": "B",
+                    "text": "To make the leaves easier to draw."
+                  },
+                  {
+                    "key": "C",
+                    "text": "To protect the trees in winter."
+                  },
+                  {
+                    "key": "D",
+                    "text": "To have apples ready at different times."
+                  }
+                ],
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "short_answer",
+            "question_range": [
+              3,
+              5
+            ],
+            "instruction": "Use NO MORE THAN THREE WORDS from the passage for each answer.",
+            "word_limit": 3,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 3,
+                "question_type": "short_answer",
+                "prompt": "What do pupils use to record changes in their tree?",
+                "options": null,
+                "word_limit": 3
+              },
+              {
+                "question_number": 4,
+                "question_type": "short_answer",
+                "prompt": "How do Sunday visitors enter the orchard?",
+                "options": null,
+                "word_limit": 3
+              },
+              {
+                "question_number": 5,
+                "question_type": "short_answer",
+                "prompt": "What does the money from the market pay for?",
+                "options": null,
+                "word_limit": 3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "There was already a small vegetable patch beside the school, but it could only hold a few groups at a time. The field was large enough for a whole class to work in together, so the school asked the village council for permission to use it.",
+      "explanation": "Paragraph 1 explains that the vegetable patch only held a few groups, whereas the field was large enough for a whole class."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "D"
+      ],
+      "evidence_span": "He explained that some trees would produce ripe fruit near the start of the autumn term, while others would be ready several weeks later.",
+      "explanation": "Paragraph 2 shows the farmer recommended different varieties so fruit would ripen at different times."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "notebook",
+        "a notebook"
+      ],
+      "evidence_span": "The children use a notebook to record what they see.",
+      "explanation": "Paragraph 3 states that children use a notebook to record observations (Page 4 note: answer with article 'a' also accepted)."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "side gate",
+        "a side gate"
+      ],
+      "evidence_span": "Visitors enter through a side gate, which stays closed during school hours.",
+      "explanation": "Paragraph 4 states Sunday visitors enter through a side gate (Page 4 note: answer with article 'a' also accepted)."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "tools and repairs"
+      ],
+      "evidence_span": "The money collected there pays for tools and repairs.",
+      "explanation": "Paragraph 5 states that money collected at the village market pays for tools and repairs."
+    }
+  ]
+}

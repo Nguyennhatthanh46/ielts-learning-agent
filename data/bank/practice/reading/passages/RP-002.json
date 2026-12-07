@@ -1,0 +1,305 @@
+{
+  "item_id": "RP-002",
+  "bank_partition": "practice",
+  "skill": "reading",
+  "question_type": "single_passage",
+  "question_types": [
+    "true_false_not_given",
+    "note_completion",
+    "sentence_completion"
+  ],
+  "topic": "fog_harvesting_nets",
+  "target_band": 5.5,
+  "difficulty": "low",
+  "total_questions": 12,
+  "recommended_minutes": 20,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-07",
+  "provenance": null,
+  "content": {
+    "title": "Collecting Water from Coastal Fog",
+    "passages": [
+      {
+        "passage_number": 1,
+        "topic": "fog_harvesting_nets",
+        "title": "Collecting Water from Coastal Fog",
+        "subtitle": null,
+        "word_count": 614,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "Along the arid Pacific coast of northern Chile and southern Peru, annual rainfall is often measured in single millimetres. Yet even where rain clouds rarely form, dense banks of marine fog—known locally as camanchaca—roll inland from the cold ocean almost every morning. For centuries, coastal trees and cacti have survived by combing microscopic water droplets from this passing mist with their needles and leaves. Inspired by that natural process, hydrologists and local communities have developed simple mesh collectors capable of turning airborne moisture into a dependable supply of fresh water without electricity or pumping stations."
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "A standard fog collector resembles a giant volleyball net stretched vertically between two wooden or steel poles. The mesh is usually woven from polypropylene ribbons, a durable plastic fabric originally manufactured for agricultural shade cloth. When wind pushes fog through the fine openings, tiny droplets strike the flat fibres and cling to their surface. As more moisture accumulates, individual drops merge until they become heavy enough to slide downward into a narrow plastic gutter suspended along the bottom edge of the frame. From the gutter, gravity carries the water through buried pipes into covered storage tanks situated closer to the village."
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "Location determines whether a fog-harvesting project succeeds or fails. Collectors must stand on high coastal ridges, typically between 400 and 1,200 metres above sea level, where incoming fog layers are thickest and wind speeds remain steady. Placing nets too close to the shoreline yields little water because the mist has not yet condensed into dense clouds, whereas installing them behind tall hills deprives them of wind. Furthermore, every panel must be angled perpendicular to the prevailing breeze. Even a modest shift in wind direction can cut daily collection rates sharply, which is why engineers spend several months recording local weather patterns with small test gauges before erecting full-sized arrays."
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "One of the earliest large-scale demonstrations took place in the late 1980s at Chungungo, a remote Chilean fishing village that previously relied on water delivered by tanker trucks twice a week. Following a joint project between Canadian and Chilean researchers, seventy-five mesh panels were installed on a nearby ridge. At peak output, the system delivered roughly 10,000 litres of potable water per day, enabling residents to plant small vegetable gardens and install household taps. However, the Chungungo installation also exposed an organisational lesson: when external funding ended and storm winds tore several nets, the community lacked both spare materials and a formal maintenance budget, and the array gradually fell into disrepair."
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "Modern projects have applied those lessons in regions as varied as Morocco’s Anti-Atlas Mountains, Eritrea, and coastal California. Rather than donating equipment from abroad and departing, organisers now train local technicians to mend torn seams, flush silt from gutters, and monitor tank hygiene. Meanwhile, materials scientists have redesigned the mesh itself. Traditional flat shade cloth often clogs with water film during heavy fog, causing wind to blow around the net instead of through it. Newer three-dimensional meshes—sometimes called fog harps—use vertical stainless-steel wires arranged like the strings of a musical instrument. Because droplets slide down vertical wires with minimal resistance, fog harps can triple water yield under identical weather conditions."
+          },
+          {
+            "id": "6",
+            "label": null,
+            "text": "Water quality requires careful attention as well. Fog droplets form around airborne particles, which near the ocean consist mainly of harmless sea salt, though dust or industrial smoke can also settle on exposed screens. Simple mesh filters at tank inlets remove insects and grit, and periodic chlorination keeps stored water safe for drinking. Although fog harvesting cannot replace municipal reservoirs for sprawling coastal metropolises, it offers a low-cost, zero-emission lifeline for rural settlements, reforestation nurseries, and mountain weather stations where conventional pipelines would be prohibitively expensive to build."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "true_false_not_given",
+            "question_range": [
+              1,
+              4
+            ],
+            "instruction": "Do the following statements agree with the information given in the passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "true_false_not_given",
+                "prompt": "Fog collectors require small solar-powered pumps to move water from the gutter to village storage tanks.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 2,
+                "question_type": "true_false_not_given",
+                "prompt": "Engineers monitor local wind and fog conditions with small test devices before building full-sized nets.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 3,
+                "question_type": "true_false_not_given",
+                "prompt": "Residents of Chungungo paid higher water bills after the mesh panels were installed than when they used tanker trucks.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 4,
+                "question_type": "true_false_not_given",
+                "prompt": "Fog harvesting is suitable as the primary water source for large coastal cities.",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "note_completion",
+            "question_range": [
+              5,
+              9
+            ],
+            "instruction": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
+            "word_limit": 1,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": {
+              "format": "notes",
+              "title": "How a Standard Fog Collector Works",
+              "body": "Structure and Materials\n- A vertical mesh net is mounted between wooden or steel {{5}}.\n- The mesh is made of {{6}} ribbons originally produced for agricultural shading.\n\nCollection Process\n- Wind drives airborne droplets onto the fibres, where they combine and run down into a plastic {{7}}.\n- Water flows by {{8}} through underground pipes to covered village tanks.\n\nUpkeep in Modern Projects\n- Local technicians are trained to repair damaged seams and clear {{9}} out of the collection channels.",
+              "table": null
+            },
+            "questions": [
+              {
+                "question_number": 5,
+                "question_type": "note_completion",
+                "prompt": "A vertical mesh net is mounted between wooden or steel {{5}}.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 6,
+                "question_type": "note_completion",
+                "prompt": "The mesh is made of {{6}} ribbons originally produced for agricultural shading.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 7,
+                "question_type": "note_completion",
+                "prompt": "Wind drives airborne droplets onto the fibres, where they combine and run down into a plastic {{7}}.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 8,
+                "question_type": "note_completion",
+                "prompt": "Water flows by {{8}} through underground pipes to covered village tanks.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 9,
+                "question_type": "note_completion",
+                "prompt": "Local technicians are trained to repair damaged seams and clear {{9}} out of the collection channels.",
+                "options": null,
+                "word_limit": 1
+              }
+            ]
+          },
+          {
+            "group_id": "G3",
+            "question_type": "sentence_completion",
+            "question_range": [
+              10,
+              12
+            ],
+            "instruction": "Complete the sentences below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+            "word_limit": 2,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 10,
+                "question_type": "sentence_completion",
+                "prompt": "The Chungungo array declined after storm damage because the village had no spare materials or formal {{10}}.",
+                "options": null,
+                "word_limit": 2
+              },
+              {
+                "question_number": 11,
+                "question_type": "sentence_completion",
+                "prompt": "Instead of woven plastic cloth, fog harps collect water using vertical {{11}}.",
+                "options": null,
+                "word_limit": 2
+              },
+              {
+                "question_number": 12,
+                "question_type": "sentence_completion",
+                "prompt": "To ensure collected fog water remains safe to drink, operators rely on inlet filters and regular {{12}}.",
+                "options": null,
+                "word_limit": 2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "FALSE"
+      ],
+      "evidence_span": "From the gutter, gravity carries the water through buried pipes into covered storage tanks situated closer to the village.",
+      "explanation": "Paragraphs 1 and 2 state that collectors work without electricity or pumping stations and that gravity moves the water to storage tanks."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "TRUE"
+      ],
+      "evidence_span": "Even a modest shift in wind direction can cut daily collection rates sharply, which is why engineers spend several months recording local weather patterns with small test gauges before erecting full-sized arrays.",
+      "explanation": "Paragraph 3 confirms that engineers monitor local weather patterns for months using small test gauges before installing full-sized arrays."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "NOT GIVEN"
+      ],
+      "evidence_span": null,
+      "explanation": "The passage mentions tanker deliveries and the later lack of a maintenance budget, but never compares what residents paid in water bills."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "FALSE"
+      ],
+      "evidence_span": "Although fog harvesting cannot replace municipal reservoirs for sprawling coastal metropolises, it offers a low-cost, zero-emission lifeline for rural settlements, reforestation nurseries, and mountain weather stations where conventional pipelines would be prohibitively expensive to build.",
+      "explanation": "Paragraph 6 explicitly states that fog harvesting cannot replace municipal reservoirs for sprawling coastal metropolises."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "poles"
+      ],
+      "evidence_span": "A standard fog collector resembles a giant volleyball net stretched vertically between two wooden or steel poles.",
+      "explanation": "Paragraph 2 states the net is stretched vertically between two wooden or steel poles."
+    },
+    {
+      "question_number": 6,
+      "accepted_answers": [
+        "polypropylene"
+      ],
+      "evidence_span": "The mesh is usually woven from polypropylene ribbons, a durable plastic fabric originally manufactured for agricultural shade cloth.",
+      "explanation": "Paragraph 2 identifies the mesh material as polypropylene ribbons."
+    },
+    {
+      "question_number": 7,
+      "accepted_answers": [
+        "gutter"
+      ],
+      "evidence_span": "As more moisture accumulates, individual drops merge until they become heavy enough to slide downward into a narrow plastic gutter suspended along the bottom edge of the frame.",
+      "explanation": "Paragraph 2 notes that water slides down into a narrow plastic gutter."
+    },
+    {
+      "question_number": 8,
+      "accepted_answers": [
+        "gravity"
+      ],
+      "evidence_span": "From the gutter, gravity carries the water through buried pipes into covered storage tanks situated closer to the village.",
+      "explanation": "Paragraph 2 explains that gravity carries the water through buried pipes."
+    },
+    {
+      "question_number": 9,
+      "accepted_answers": [
+        "silt"
+      ],
+      "evidence_span": "Rather than donating equipment from abroad and departing, organisers now train local technicians to mend torn seams, flush silt from gutters, and monitor tank hygiene.",
+      "explanation": "Paragraph 5 states that local technicians are trained to flush silt from gutters."
+    },
+    {
+      "question_number": 10,
+      "accepted_answers": [
+        "maintenance budget"
+      ],
+      "evidence_span": "However, the Chungungo installation also exposed an organisational lesson: when external funding ended and storm winds tore several nets, the community lacked both spare materials and a formal maintenance budget, and the array gradually fell into disrepair.",
+      "explanation": "Paragraph 4 states the community lacked spare materials and a formal maintenance budget."
+    },
+    {
+      "question_number": 11,
+      "accepted_answers": [
+        "stainless-steel wires"
+      ],
+      "evidence_span": "Newer three-dimensional meshes—sometimes called fog harps—use vertical stainless-steel wires arranged like the strings of a musical instrument.",
+      "explanation": "Paragraph 5 explains that fog harps use vertical stainless-steel wires (hyphenated 'stainless-steel' counts as 1 word, so 2 words total)."
+    },
+    {
+      "question_number": 12,
+      "accepted_answers": [
+        "chlorination"
+      ],
+      "evidence_span": "Simple mesh filters at tank inlets remove insects and grit, and periodic chlorination keeps stored water safe for drinking.",
+      "explanation": "Paragraph 6 notes that periodic chlorination keeps stored water safe for drinking."
+    }
+  ]
+}

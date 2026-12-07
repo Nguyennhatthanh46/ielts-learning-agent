@@ -1,0 +1,413 @@
+{
+  "item_id": "RP-006",
+  "bank_partition": "practice",
+  "skill": "reading",
+  "question_type": "single_passage",
+  "question_types": [
+    "matching_headings",
+    "yes_no_not_given",
+    "matching_features",
+    "summary_completion_box"
+  ],
+  "topic": "standardising_scientific_measurement",
+  "target_band": 7.5,
+  "difficulty": "high",
+  "total_questions": 13,
+  "recommended_minutes": 20,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-07",
+  "provenance": null,
+  "content": {
+    "title": "How Standard Units Changed Scientific Debate",
+    "passages": [
+      {
+        "passage_number": 1,
+        "topic": "standardising_scientific_measurement",
+        "title": "How Standard Units Changed Scientific Debate",
+        "subtitle": null,
+        "word_count": 662,
+        "paragraphs": [
+          {
+            "id": "A",
+            "label": "A",
+            "text": "When modern laboratories publish an experimental finding, readers seldom pause to ask what a gram or a metre means. Yet until the late eighteenth century, the absence of shared units was one of the steepest barriers to scientific collaboration across Europe. A foot in Paris did not equal a foot in London or Milan, and even within a single kingdom, grain bushels and apothecary weights shifted from one market town to the next. Natural philosophers who exchanged letters about pendulums, barometers, or chemical reactions spent enormous energy converting one another’s numbers—often suspecting that a rival’s anomalous result stemmed not from a new law of nature, but from a warped brass rod or an imprecise local scale."
+          },
+          {
+            "id": "B",
+            "label": "B",
+            "text": "Historians of science note that standardisation was never a purely technical affair; it was deeply entangled with trust and political authority. In her studies of early modern trade, historian Dr Claire Beaumont argues that local merchants often resisted uniform weights precisely because custom measures encoded social bargaining power: a slightly heaped bushel could compensate a tenant for rough transport or uneven grain quality. Replacing hundreds of familiar local standards with a single rational system required more than elegant mathematics. It demanded institutions capable of manufacturing reliable reference artefacts and persuading distant communities that an unfamiliar scale was impartial rather than an instrument of taxation."
+          },
+          {
+            "id": "C",
+            "label": "C",
+            "text": "The decisive break came in revolutionary France during the 1790s, when the Academy of Sciences proposed anchoring units not to a monarch’s anatomy or a city’s guildhall, but to nature itself. Surveyors Pierre Mechain and Jean-Baptiste Delambre spent seven arduous years measuring the meridian arc between Dunkirk and Barcelona so that the metre could be defined as one ten-millionth of the distance from the North Pole to the equator. Even though tiny surveying errors crept into their calculations—errors that Mechain agonised over in private—the philosophical shift proved irreversible. Once measurement was framed as universal and decimal, scientific results could travel across borders without carrying the baggage of local custom."
+          },
+          {
+            "id": "D",
+            "label": "D",
+            "text": "Equally transformative was what standardisation did to scientific disagreement itself. Philosopher of science Professor David Karanja observes that before shared calibration standards existed, two chemists who obtained different reaction yields could easily dismiss each other’s instruments without revisiting their underlying theories. Once laboratories calibrated their thermometers and balances against common international prototypes—such as the platinum-iridium kilogram cylinder stored near Paris under the 1875 Metre Convention—excuses based on idiosyncratic equipment narrowed dramatically. Disagreement did not vanish; rather, it became sharper and more productive, forcing researchers to inspect experimental assumptions, hidden impurities, or theoretical blind spots whenever measurements diverged."
+          },
+          {
+            "id": "E",
+            "label": "E",
+            "text": "Yet physical prototypes carried an ironic flaw: matter itself changes over time. Over a century of careful handling, the official kilogram cylinder slowly drifted in mass by roughly fifty micrograms relative to its sister copies—a minuscule shift in everyday commerce, but a serious headache for quantum physics and pharmaceutical dosing. Metrologist Dr Linnea Bergstrom emphasises that this gradual drift exposed the limits of tying universal science to a single locked object in a vault. In 2019, the international metrology community completed a historic redefinition of the metric system, untethering the kilogram, ampere, kelvin, and mole from physical artefacts altogether and fixing them to unchanging fundamental constants of physics, such as the Planck constant and the speed of light."
+          },
+          {
+            "id": "F",
+            "label": "F",
+            "text": "Today, a similar debate is unfolding far beyond physics, in fields such as psychology, climate modelling, and artificial intelligence evaluation. Sociologist Professor Amir Haddad cautions that while shared benchmarks can accelerate progress by letting rival teams compare performance on common footing, premature standardisation carries subtle risks. When a complex phenomenon—such as human reasoning or ecosystem resilience—is compressed into a single official metric, researchers may optimise narrowly for the benchmark while neglecting dimensions that resist neat quantification. The history of metrology therefore leaves a dual lesson: common units are indispensable for turning isolated observations into collective knowledge, yet every measurement system remains a human agreement that must be scrutinised whenever it begins to shape what scientists choose to see."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "matching_headings",
+            "question_range": [
+              1,
+              4
+            ],
+            "instruction": "Choose the correct heading for paragraphs A, C, E and F from the list of headings below. Write the correct Roman numeral, i–vii, for each answer.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": [
+              {
+                "key": "i",
+                "text": "Moving from physical artefacts to unchanging natural constants"
+              },
+              {
+                "key": "ii",
+                "text": "How inconsistent local measures hindered early scientific exchange"
+              },
+              {
+                "key": "iii",
+                "text": "Why modern laboratories have abandoned decimal units"
+              },
+              {
+                "key": "iv",
+                "text": "Grounding a universal decimal system in the dimensions of the Earth"
+              },
+              {
+                "key": "v",
+                "text": "The tension between shared benchmarks and narrow optimisation today"
+              },
+              {
+                "key": "vi",
+                "text": "How maritime navigation led to the invention of the barometer"
+              },
+              {
+                "key": "vii",
+                "text": "The commercial collapse of French surveying guilds"
+              }
+            ],
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "matching_headings",
+                "prompt": "Paragraph A",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 2,
+                "question_type": "matching_headings",
+                "prompt": "Paragraph C",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 3,
+                "question_type": "matching_headings",
+                "prompt": "Paragraph E",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 4,
+                "question_type": "matching_headings",
+                "prompt": "Paragraph F",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "yes_no_not_given",
+            "question_range": [
+              5,
+              8
+            ],
+            "instruction": "Do the following statements agree with the views of the writer in the passage? Write YES if the statement agrees with the views of the writer, NO if the statement contradicts the views of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 5,
+                "question_type": "yes_no_not_given",
+                "prompt": "Standardising weights and measures was purely a mathematical challenge free of political or social concerns.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 6,
+                "question_type": "yes_no_not_given",
+                "prompt": "Minor surveying mistakes by Mechain and Delambre prevented the decimal metric approach from gaining lasting influence.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 7,
+                "question_type": "yes_no_not_given",
+                "prompt": "The 2019 redefinition of the metric system cost far more to implement than the 1875 Metre Convention.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 8,
+                "question_type": "yes_no_not_given",
+                "prompt": "Scientists should remain critical of measurement standards whenever those standards begin to narrow what research pays attention to.",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G3",
+            "question_type": "matching_features",
+            "question_range": [
+              9,
+              10
+            ],
+            "instruction": "Look at the following statements (Questions 9–10) and the list of scholars below. Match each statement with the correct scholar, A–D. Write the correct letter, A–D, for each answer.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": [
+              {
+                "key": "A",
+                "text": "Dr Claire Beaumont"
+              },
+              {
+                "key": "B",
+                "text": "Professor David Karanja"
+              },
+              {
+                "key": "C",
+                "text": "Dr Linnea Bergstrom"
+              },
+              {
+                "key": "D",
+                "text": "Professor Amir Haddad"
+              }
+            ],
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 9,
+                "question_type": "matching_features",
+                "prompt": "argues that shared calibration standards reduced instrument-based excuses and made scientific disputes more focused",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 10,
+                "question_type": "matching_features",
+                "prompt": "points out that local traders opposed uniform units partly because customary measures embedded informal social bargaining",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G4",
+            "question_type": "summary_completion_box",
+            "question_range": [
+              11,
+              13
+            ],
+            "instruction": "Complete the summary using the list of words, A–G, below. Write the correct letter, A–G, for each answer.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": [
+              {
+                "key": "A",
+                "text": "impurities"
+              },
+              {
+                "key": "B",
+                "text": "taxation"
+              },
+              {
+                "key": "C",
+                "text": "constants"
+              },
+              {
+                "key": "D",
+                "text": "drift"
+              },
+              {
+                "key": "E",
+                "text": "quantification"
+              },
+              {
+                "key": "F",
+                "text": "commerce"
+              },
+              {
+                "key": "G",
+                "text": "prototypes"
+              }
+            ],
+            "shared_stimulus": {
+              "format": "summary",
+              "title": "From Metal Cylinders to Fundamental Physics",
+              "body": "Although calibrating instruments against shared international {{11}} sharpened experimental debate, physical reference objects gradually altered in mass. Over a century, the official kilogram cylinder exhibited a slight {{12}} that proved problematic for precision physics and medicine. In 2019, metrologists resolved this limitation by linking core units directly to invariant physical {{13}}.",
+              "table": null
+            },
+            "questions": [
+              {
+                "question_number": 11,
+                "question_type": "summary_completion_box",
+                "prompt": "Although calibrating instruments against shared international {{11}} sharpened experimental debate...",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 12,
+                "question_type": "summary_completion_box",
+                "prompt": "Over a century, the official kilogram cylinder exhibited a slight {{12}} that proved problematic for precision physics and medicine.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 13,
+                "question_type": "summary_completion_box",
+                "prompt": "In 2019, metrologists resolved this limitation by linking core units directly to invariant physical {{13}}.",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "ii"
+      ],
+      "evidence_span": "Yet until the late eighteenth century, the absence of shared units was one of the steepest barriers to scientific collaboration across Europe.",
+      "explanation": "Paragraph A details how varying regional feet, bushels, and weights complicated scientific correspondence and raised doubts about rivals' data."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "iv"
+      ],
+      "evidence_span": "Surveyors Pierre Mechain and Jean-Baptiste Delambre spent seven arduous years measuring the meridian arc between Dunkirk and Barcelona so that the metre could be defined as one ten-millionth of the distance from the North Pole to the equator.",
+      "explanation": "Paragraph C describes France's 1790s decision to anchor the decimal metric system to the Earth's meridian arc."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "i"
+      ],
+      "evidence_span": "In 2019, the international metrology community completed a historic redefinition of the metric system, untethering the kilogram, ampere, kelvin, and mole from physical artefacts altogether and fixing them to unchanging fundamental constants of physics, such as the Planck constant and the speed of light.",
+      "explanation": "Paragraph E explains why physical prototypes drifted and how the 2019 redefinition tied units to fundamental constants."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "v"
+      ],
+      "evidence_span": "When a complex phenomenon—such as human reasoning or ecosystem resilience—is compressed into a single official metric, researchers may optimise narrowly for the benchmark while neglecting dimensions that resist neat quantification.",
+      "explanation": "Paragraph F examines modern benchmark debates and the risk of narrow optimisation."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "NO"
+      ],
+      "evidence_span": "Historians of science note that standardisation was never a purely technical affair; it was deeply entangled with trust and political authority.",
+      "explanation": "Paragraph B directly contradicts the claim that standardisation was purely technical/mathematical."
+    },
+    {
+      "question_number": 6,
+      "accepted_answers": [
+        "NO"
+      ],
+      "evidence_span": "Even though tiny surveying errors crept into their calculations—errors that Mechain agonised over in private—the philosophical shift proved irreversible.",
+      "explanation": "Paragraph C states that despite tiny surveying errors, the philosophical shift toward universal decimal units proved irreversible."
+    },
+    {
+      "question_number": 7,
+      "accepted_answers": [
+        "NOT GIVEN"
+      ],
+      "evidence_span": null,
+      "explanation": "The passage discusses both the 1875 Metre Convention and the 2019 redefinition, but never compares their financial implementation costs."
+    },
+    {
+      "question_number": 8,
+      "accepted_answers": [
+        "YES"
+      ],
+      "evidence_span": "The history of metrology therefore leaves a dual lesson: common units are indispensable for turning isolated observations into collective knowledge, yet every measurement system remains a human agreement that must be scrutinised whenever it begins to shape what scientists choose to see.",
+      "explanation": "Paragraph F concludes that measurement systems must be scrutinised whenever they begin to shape what scientists choose to see."
+    },
+    {
+      "question_number": 9,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "Philosopher of science Professor David Karanja observes that before shared calibration standards existed, two chemists who obtained different reaction yields could easily dismiss each other’s instruments without revisiting their underlying theories.",
+      "explanation": "Paragraph D credits Professor David Karanja with explaining how shared calibration narrowed equipment-based excuses and sharpened scientific disagreement."
+    },
+    {
+      "question_number": 10,
+      "accepted_answers": [
+        "A"
+      ],
+      "evidence_span": "In her studies of early modern trade, historian Dr Claire Beaumont argues that local merchants often resisted uniform weights precisely because custom measures encoded social bargaining power: a slightly heaped bushel could compensate a tenant for rough transport or uneven grain quality.",
+      "explanation": "Paragraph B attributes this argument about local merchants and social bargaining power to Dr Claire Beaumont."
+    },
+    {
+      "question_number": 11,
+      "accepted_answers": [
+        "G"
+      ],
+      "evidence_span": "Once laboratories calibrated their thermometers and balances against common international prototypes—such as the platinum-iridium kilogram cylinder stored near Paris under the 1875 Metre Convention—excuses based on idiosyncratic equipment narrowed dramatically.",
+      "explanation": "Paragraph D states laboratories calibrated instruments against common international prototypes ('G')."
+    },
+    {
+      "question_number": 12,
+      "accepted_answers": [
+        "D"
+      ],
+      "evidence_span": "Metrologist Dr Linnea Bergstrom emphasises that this gradual drift exposed the limits of tying universal science to a single locked object in a vault.",
+      "explanation": "Paragraph E refers to the mass change in the kilogram cylinder as a gradual drift ('D')."
+    },
+    {
+      "question_number": 13,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "In 2019, the international metrology community completed a historic redefinition of the metric system, untethering the kilogram, ampere, kelvin, and mole from physical artefacts altogether and fixing them to unchanging fundamental constants of physics, such as the Planck constant and the speed of light.",
+      "explanation": "Paragraph E explains that the 2019 redefinition fixed units to fundamental constants ('C') of physics."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "item_id": "PLC-S-05",
+  "skill": "speaking",
+  "question_type": "part1_interview",
+  "topic": "food_and_everyday_transport",
+  "bank_partition": "placement",
+  "target_band": 6.0,
+  "difficulty": "mid",
+  "recommended_minutes": null,
+  "source": "self_written",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-06",
+  "provenance": null,
+  "total_questions": 6,
+  "content": {
+    "part1_questions": [
+      {
+        "question_number": 1,
+        "prompt": "What kind of food do you usually eat on a normal weekday?"
+      },
+      {
+        "question_number": 2,
+        "prompt": "Do you prefer cooking at home or eating out, and why?"
+      },
+      {
+        "question_number": 3,
+        "prompt": "What dish from another country would you like to try or learn to cook, and why?"
+      },
+      {
+        "question_number": 4,
+        "prompt": "How do you usually travel around your city or town?"
+      },
+      {
+        "question_number": 5,
+        "prompt": "What do you like or dislike about public transport where you live?"
+      },
+      {
+        "question_number": 6,
+        "prompt": "When you travel long distances, do you prefer going by train, bus, or plane, and why?"
+      }
+    ]
+  },
+  "answer_key": null
+}

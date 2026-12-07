@@ -1,0 +1,263 @@
+{
+  "item_id": "LP-004",
+  "bank_partition": "practice",
+  "skill": "listening",
+  "question_type": "single_part",
+  "question_types": [
+    "note_completion",
+    "sentence_completion"
+  ],
+  "topic": "acoustic_archaeology_ancient_theatres",
+  "target_band": 7.5,
+  "difficulty": "high",
+  "total_questions": 10,
+  "recommended_minutes": 8,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-07",
+  "provenance": null,
+  "content": {
+    "title": "The acoustics of ancient Greek stone theatres",
+    "parts": [
+      {
+        "part_number": 1,
+        "topic": "acoustic_archaeology_ancient_theatres",
+        "title": "The acoustics of ancient Greek stone theatres",
+        "subtitle": null,
+        "audio_path": "practice/listening/parts/audio/LP-004.wav",
+        "speakers": [
+          "Speaker 1"
+        ],
+        "word_count": 557,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "Good morning, everyone. Today in our architectural acoustics seminar, we're moving away from modern concert halls to examine a much older puzzle: how open-air theatres built in ancient Greece carried unamplified speech across thousands of spectators. The most famous surviving example is the theatre at Epidaurus, constructed in the fourth century BCE and capable of seating roughly fourteen thousand people. Even today, visitors standing at the very top row claim they can hear the strike of a match or the rustle of paper from the circular performance floor, known as the orchestra, nearly sixty metres away."
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "For more than a century, guides and scholars offered colourful explanations for this clarity. One popular theory suggested that prevailing breezes blowing up the hillside carried an actor's voice straight toward the rear seats. Another pointed to the rigid masks worn by classical performers, proposing that the mouth openings acted like built-in megaphones. However, acoustic measurements taken during calm weather and with speakers facing away from the wind quickly discredited the breeze hypothesis. Laboratory tests on replica terracotta and linen masks likewise showed that while masks altered vocal timbre slightly, they did not significantly increase overall volume."
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "A more convincing explanation emerged in 2007, when Nico Declercq and Cindy Dekeyser analysed the physical geometry of the stepped limestone seating. Using computer modelling and on-site ultrasonic pulses, they found that the corrugated rows of stone benches behaved as an acoustic filter. Specifically, the regular spacing of the steps suppressed low-frequency sounds below five hundred hertz—precisely the frequency range dominated by rustling leaves, distant traffic, and quiet crowd murmur. By stripping away this low-pitched background noise, the stonework allowed the higher-frequency consonants of human speech to stand out cleanly."
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "You might wonder why eliminating low frequencies does not make an actor's voice sound thin or unnatural. Here human perception plays a crucial role. Our auditory cortex reconstructs the missing low fundamental pitch from the surviving upper harmonics, a phenomenon psychoacoustics calls virtual pitch. Thanks to this neural shortcut, a listener in the back row perceives a rich, natural voice even though the limestone seating has physically attenuated its lowest frequencies."
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "More recent fieldwork, however, has added an important note of caution against exaggerating Epidaurus's perfection. In 2017, a Dutch research team led by Constant Hak conducted over ten thousand impulse-response recordings across three ancient theatres using calibrated loudspeakers. Their data confirmed that the steep slope of the seating—angled at nearly thirty degrees—ensures unobstructed sightlines and a direct path for sound waves to travel without grazing the heads of spectators in front. At the same time, Hak's team demonstrated that the famous match-striking demonstration works reliably only when the theatre is completely empty and silent; once an audience fills the benches, human clothing absorbs sound reflections and ambient chatter raises the noise floor considerably."
+          },
+          {
+            "id": "6",
+            "label": null,
+            "text": "What remains remarkable is how builders achieved such reliable speech intelligibility without mathematical wave equations. Rather than designing from abstract physics, Greek masons likely worked through iterative trial and error, copying seating proportions from earlier sanctuaries that sounded clear and avoiding wide, flat terraces that caused muddy echoes. Modern stadium architects now study these ancient sites for a practical reason: by shaping concrete tiers to scatter unwanted rumble while preserving direct sightlines, contemporary open-air venues can cut their dependence on heavy electronic amplification and reduce sound spill into surrounding neighbourhoods."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "note_completion",
+            "question_range": [
+              1,
+              6
+            ],
+            "instruction": "Complete the lecture notes below. Write ONE WORD ONLY for each answer.",
+            "word_limit": 1,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": {
+              "format": "notes",
+              "title": "Acoustics of Ancient Greek Theatres (Epidaurus)",
+              "body": "Setting and Early Theories\n- Performers stood on a circular central space called the {{1}}.\n- Earlier hypotheses credited hillside winds or performers' {{2}}, which some claimed worked like megaphones.\n- Tests showed replica models altered vocal {{3}} slightly without raising loudness.\n\nThe 2007 Stone-Filter Findings\n- Stepped {{4}} benches acted as an acoustic filter.\n- The regular steps reduced low-frequency sounds such as leaves and crowd {{5}}.\n- Removing this rumble made speech {{6}} much easier to distinguish at a distance.",
+              "table": null
+            },
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "note_completion",
+                "prompt": "Performers stood on a circular central space called the {{1}}.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 2,
+                "question_type": "note_completion",
+                "prompt": "Earlier hypotheses credited hillside winds or performers' {{2}}, which some claimed worked like megaphones.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 3,
+                "question_type": "note_completion",
+                "prompt": "Tests showed replica models altered vocal {{3}} slightly without raising loudness.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 4,
+                "question_type": "note_completion",
+                "prompt": "Stepped {{4}} benches acted as an acoustic filter.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 5,
+                "question_type": "note_completion",
+                "prompt": "The regular steps reduced low-frequency sounds such as leaves and crowd {{5}}.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 6,
+                "question_type": "note_completion",
+                "prompt": "Removing this rumble made speech {{6}} much easier to distinguish at a distance.",
+                "options": null,
+                "word_limit": 1
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "sentence_completion",
+            "question_range": [
+              7,
+              10
+            ],
+            "instruction": "Complete the sentences below. Write NO MORE THAN TWO WORDS for each answer.",
+            "word_limit": 2,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 7,
+                "question_type": "sentence_completion",
+                "prompt": "Listeners still hear a full, natural voice because the brain fills in missing low tones through a mechanism called {{7}}.",
+                "options": null,
+                "word_limit": 2
+              },
+              {
+                "question_number": 8,
+                "question_type": "sentence_completion",
+                "prompt": "When spectators fill the seating, acoustic clarity drops partly because {{8}} absorbs reflected sound.",
+                "options": null,
+                "word_limit": 2
+              },
+              {
+                "question_number": 9,
+                "question_type": "sentence_completion",
+                "prompt": "Rather than relying on physics equations, ancient masons refined seating proportions by copying successful sites and avoiding flat terraces that produced {{9}}.",
+                "options": null,
+                "word_limit": 2
+              },
+              {
+                "question_number": 10,
+                "question_type": "sentence_completion",
+                "prompt": "Applying ancient tier shapes in modern open-air stadiums helps limit {{10}} reaching nearby residential areas.",
+                "options": null,
+                "word_limit": 2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "orchestra"
+      ],
+      "evidence_span": "Even today, visitors standing at the very top row claim they can hear the strike of a match or the rustle of paper from the circular performance floor, known as the orchestra, nearly sixty metres away.",
+      "explanation": "Paragraph 1 identifies the circular performance floor as the orchestra."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "masks"
+      ],
+      "evidence_span": "Another pointed to the rigid masks worn by classical performers, proposing that the mouth openings acted like built-in megaphones.",
+      "explanation": "Paragraph 2 mentions the theory that performers' masks acted like built-in megaphones."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "timbre"
+      ],
+      "evidence_span": "Laboratory tests on replica terracotta and linen masks likewise showed that while masks altered vocal timbre slightly, they did not significantly increase overall volume.",
+      "explanation": "Paragraph 2 states that replica masks altered vocal timbre slightly without significantly raising volume."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "limestone"
+      ],
+      "evidence_span": "A more convincing explanation emerged in 2007, when Nico Declercq and Cindy Dekeyser analysed the physical geometry of the stepped limestone seating.",
+      "explanation": "Paragraph 3 identifies the stepped seating material as limestone."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "murmur"
+      ],
+      "evidence_span": "Specifically, the regular spacing of the steps suppressed low-frequency sounds below five hundred hertz—precisely the frequency range dominated by rustling leaves, distant traffic, and quiet crowd murmur.",
+      "explanation": "Paragraph 3 lists rustling leaves, distant traffic, and quiet crowd murmur among the suppressed low-frequency sounds."
+    },
+    {
+      "question_number": 6,
+      "accepted_answers": [
+        "consonants"
+      ],
+      "evidence_span": "By stripping away this low-pitched background noise, the stonework allowed the higher-frequency consonants of human speech to stand out cleanly.",
+      "explanation": "Paragraph 3 explains that removing low-pitched noise allowed higher-frequency consonants of speech to stand out."
+    },
+    {
+      "question_number": 7,
+      "accepted_answers": [
+        "virtual pitch"
+      ],
+      "evidence_span": "Our auditory cortex reconstructs the missing low fundamental pitch from the surviving upper harmonics, a phenomenon psychoacoustics calls virtual pitch.",
+      "explanation": "Paragraph 4 names this perceptual reconstruction mechanism virtual pitch."
+    },
+    {
+      "question_number": 8,
+      "accepted_answers": [
+        "human clothing",
+        "clothing"
+      ],
+      "evidence_span": "At the same time, Hak's team demonstrated that the famous match-striking demonstration works reliably only when the theatre is completely empty and silent; once an audience fills the benches, human clothing absorbs sound reflections and ambient chatter raises the noise floor considerably.",
+      "explanation": "Paragraph 5 notes that human clothing absorbs sound reflections once spectators fill the benches."
+    },
+    {
+      "question_number": 9,
+      "accepted_answers": [
+        "muddy echoes",
+        "echoes"
+      ],
+      "evidence_span": "Rather than designing from abstract physics, Greek masons likely worked through iterative trial and error, copying seating proportions from earlier sanctuaries that sounded clear and avoiding wide, flat terraces that caused muddy echoes.",
+      "explanation": "Paragraph 6 explains that masons avoided wide, flat terraces that caused muddy echoes."
+    },
+    {
+      "question_number": 10,
+      "accepted_answers": [
+        "sound spill"
+      ],
+      "evidence_span": "Modern stadium architects now study these ancient sites for a practical reason: by shaping concrete tiers to scatter unwanted rumble while preserving direct sightlines, contemporary open-air venues can cut their dependence on heavy electronic amplification and reduce sound spill into surrounding neighbourhoods.",
+      "explanation": "Paragraph 6 states that ancient-inspired tier shaping helps reduce sound spill into surrounding neighbourhoods."
+    }
+  ]
+}

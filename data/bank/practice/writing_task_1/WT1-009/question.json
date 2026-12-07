@@ -1,0 +1,35 @@
+{
+  "item_id": "WT1-009",
+  "bank_partition": "practice",
+  "skill": "writing",
+  "task_type": "task1",
+  "question_type": "bar_chart_and_table",
+  "topic": "broadband_access_and_speed",
+  "target_band": 6.0,
+  "difficulty": "mid",
+  "min_words": 150,
+  "recommended_minutes": 20,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-11-01",
+  "provenance": null,
+  "content": {
+    "title": "Broadband access and speed in a fictional province",
+    "prompt": "The bar chart shows the percentage of households with broadband in a province between 2012 and 2024. The table gives average download speeds in urban and rural areas of the same province in those years.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "assets": {
+      "data_tables": [
+        {
+          "label": "Households with broadband (%)",
+          "path": "data.csv"
+        },
+        {
+          "label": "Average download speeds (Mbps)",
+          "path": "table.csv"
+        }
+      ],
+      "chart_image": "chart.png"
+    }
+  },
+  "answer_key": null
+}

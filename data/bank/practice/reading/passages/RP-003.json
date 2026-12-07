@@ -1,0 +1,363 @@
+{
+  "item_id": "RP-003",
+  "bank_partition": "practice",
+  "skill": "reading",
+  "question_type": "single_passage",
+  "question_types": [
+    "matching_information",
+    "matching_features",
+    "summary_completion"
+  ],
+  "topic": "bioluminescent_marine_life",
+  "target_band": 6.0,
+  "difficulty": "mid",
+  "total_questions": 13,
+  "recommended_minutes": 20,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-07",
+  "provenance": null,
+  "content": {
+    "title": "Why Deep-Sea Creatures Make Their Own Light",
+    "passages": [
+      {
+        "passage_number": 1,
+        "topic": "bioluminescent_marine_life",
+        "title": "Why Deep-Sea Creatures Make Their Own Light",
+        "subtitle": null,
+        "word_count": 694,
+        "paragraphs": [
+          {
+            "id": "A",
+            "label": "A",
+            "text": "Below a depth of roughly 200 metres, sunlight fades into a dim blue twilight before disappearing altogether around 1,000 metres. Yet this vast open-ocean realm—known as the mesopelagic and bathypelagic zones—is far from dark. Surveys conducted with low-light underwater cameras indicate that more than three-quarters of the animals drifting or swimming through these waters can generate their own light through bioluminescence. Unlike incandescent bulbs, which waste most of their energy as heat, biological light is produced by a highly efficient chemical reaction in which a light-emitting molecule called luciferin combines with oxygen in the presence of an enzyme known as luciferase. Because almost all the released energy emerges as visible photons, marine biologists often refer to the phenomenon as cold light."
+          },
+          {
+            "id": "B",
+            "label": "B",
+            "text": "For many species, glowing in a pitch-black ocean might appear dangerously conspicuous, yet bioluminescence serves primarily as a tool for survival rather than display. One of the most widespread defensive strategies is counter-illumination. Animals swimming in the twilight zone cast a dark silhouette against the faint sunlight filtering from above, making them easy targets for upward-looking predators. Hatchetfish, lanternfish, and several squid species overcome this vulnerability by lining their bellies with rows of light-producing organs called photophores. By adjusting the brightness and colour of these downward-facing lights to match the dim glow overhead, the animal effectively erases its own shadow."
+          },
+          {
+            "id": "C",
+            "label": "C",
+            "text": "When camouflage fails, deep-sea organisms turn to sharper optical tricks. Certain shrimp and comb jellies expel glowing clouds of mucus into the water, blinding or distracting an attacker while the prey darts into the darkness. Marine ecologist Dr Hannah Lindholm has documented an even more indirect defence known as the burglar-alarm effect. When a small crustacean is seized by a medium-sized fish, it emits a sudden burst of bright blue flashes that travel tens of metres through clear water. Lindholm’s field recordings suggest that these flashes are not meant to frighten the immediate attacker; instead, they attract larger predators capable of hunting the fish, giving the trapped prey a brief chance to escape during the commotion."
+          },
+          {
+            "id": "D",
+            "label": "D",
+            "text": "Bioluminescence is equally versatile in the pursuit of food. The deep-sea anglerfish dangles a glowing fleshy lure ahead of its jaws, mimicking the movement of small drifting plankton to draw curious prey within striking range. Rather than manufacturing light inside its own cells, the anglerfish hosts dense colonies of symbiotic bacteria inside the bulb of its lure, supplying them with nutrients in exchange for steady illumination. A rarer predatory innovation appears in the stoplight loosejaw, a dragonfish studied closely by visual physiologist Professor Kenji Watanabe. Most deep-sea fish see only blue-green wavelengths because longer red wavelengths are absorbed near the ocean surface. Watanabe showed that the loosejaw emits a narrow beam of far-red light from organs beneath its eyes and possesses specialised retinal pigments able to detect that same colour, giving it a private searchlight invisible to both prey and rivals."
+          },
+          {
+            "id": "E",
+            "label": "E",
+            "text": "Studying living bioluminescent animals has historically been difficult because trawling nets crush fragile gelatinous bodies and rapid changes in pressure kill specimens before they reach the surface. Over the past two decades, however, remotely operated vehicles fitted with gentle suction samplers and ultrasensitive digital sensors have transformed deep-sea observation. Evolutionary biologist Dr Sofia Morales analysed genetic sequences across hundreds of marine lineages and concluded that bioluminescence did not arise once in a single ancient ancestor; instead, it evolved independently at least forty times across fish, squid, worms, and jellyfish. Morales argues that this repeated evolution reflects the sheer size of the open ocean, where visual signalling remains valuable even where solar light cannot reach."
+          },
+          {
+            "id": "F",
+            "label": "F",
+            "text": "Beyond ecology, deep-sea light chemistry has found unexpected applications on land. Biochemical engineer Dr Marcus Osei has adapted modified luciferase enzymes for medical diagnostics and environmental monitoring, using faint flashes of light to track tumour growth in laboratory mice or detect toxic heavy metals in drinking water. Yet researchers caution that human activity is now reaching the twilight zone faster than science can catalogue its inhabitants. Proposals for commercial mesopelagic fishing and deep-seafloor mining could stir up sediment plumes that cloud the water column, interfering with the delicate visual signals on which countless deep-ocean species depend for hunting, hiding, and finding mates."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "matching_information",
+            "question_range": [
+              1,
+              5
+            ],
+            "instruction": "The passage has six paragraphs, A–F. Which paragraph contains the following information? Write the correct letter, A–F, for each answer. NB You may use any letter more than once.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": true,
+            "shared_options": [
+              {
+                "key": "A",
+                "text": "Paragraph A"
+              },
+              {
+                "key": "B",
+                "text": "Paragraph B"
+              },
+              {
+                "key": "C",
+                "text": "Paragraph C"
+              },
+              {
+                "key": "D",
+                "text": "Paragraph D"
+              },
+              {
+                "key": "E",
+                "text": "Paragraph E"
+              },
+              {
+                "key": "F",
+                "text": "Paragraph F"
+              }
+            ],
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "matching_information",
+                "prompt": "an explanation of why deep-sea light produces very little heat compared with artificial bulbs",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 2,
+                "question_type": "matching_information",
+                "prompt": "a partnership in which a fish feeds microorganisms in return for light",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 3,
+                "question_type": "matching_information",
+                "prompt": "concerns that industrial seabed operations could disrupt underwater visual communication",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 4,
+                "question_type": "matching_information",
+                "prompt": "reasons why older collection methods often damaged delicate deep-sea specimens",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 5,
+                "question_type": "matching_information",
+                "prompt": "a camouflage technique that hides an animal’s outline from predators swimming underneath",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "matching_features",
+            "question_range": [
+              6,
+              9
+            ],
+            "instruction": "Look at the following statements (Questions 6–9) and the list of researchers below. Match each statement with the correct researcher, A–D. Write the correct letter, A–D, for each answer.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": [
+              {
+                "key": "A",
+                "text": "Dr Hannah Lindholm"
+              },
+              {
+                "key": "B",
+                "text": "Professor Kenji Watanabe"
+              },
+              {
+                "key": "C",
+                "text": "Dr Sofia Morales"
+              },
+              {
+                "key": "D",
+                "text": "Dr Marcus Osei"
+              }
+            ],
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 6,
+                "question_type": "matching_features",
+                "prompt": "demonstrated that a predatory fish can both produce and see a colour undetectable to most other deep-sea species",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 7,
+                "question_type": "matching_features",
+                "prompt": "applied modified biological light enzymes to detect pollutants in water and monitor disease in lab animals",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 8,
+                "question_type": "matching_features",
+                "prompt": "proposed that sudden defensive flashes summon bigger hunters rather than scaring off the immediate attacker",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 9,
+                "question_type": "matching_features",
+                "prompt": "used genetic evidence to show that light production emerged separately dozens of times across marine groups",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G3",
+            "question_type": "summary_completion",
+            "question_range": [
+              10,
+              13
+            ],
+            "instruction": "Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.",
+            "word_limit": 1,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": {
+              "format": "summary",
+              "title": "How Marine Animals Produce and Use Light",
+              "body": "Bioluminescence occurs when a compound known as {{10}} reacts with oxygen, assisted by the enzyme luciferase. Because nearly all the energy becomes visible light, scientists call this process cold light. In the dim twilight zone, fish such as hatchetfish avoid casting a dark {{11}} by illuminating their undersides with light organs called {{12}}. When caught in the open, some shrimp instead release luminous clouds of {{13}} to confuse pursuing predators.",
+              "table": null
+            },
+            "questions": [
+              {
+                "question_number": 10,
+                "question_type": "summary_completion",
+                "prompt": "Bioluminescence occurs when a compound known as {{10}} reacts with oxygen, assisted by the enzyme luciferase.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 11,
+                "question_type": "summary_completion",
+                "prompt": "In the dim twilight zone, fish such as hatchetfish avoid casting a dark {{11}} by illuminating their undersides...",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 12,
+                "question_type": "summary_completion",
+                "prompt": "...by illuminating their undersides with light organs called {{12}}.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 13,
+                "question_type": "summary_completion",
+                "prompt": "When caught in the open, some shrimp instead release luminous clouds of {{13}} to confuse pursuing predators.",
+                "options": null,
+                "word_limit": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "A"
+      ],
+      "evidence_span": "Unlike incandescent bulbs, which waste most of their energy as heat, biological light is produced by a highly efficient chemical reaction in which a light-emitting molecule called luciferin combines with oxygen in the presence of an enzyme known as luciferase.",
+      "explanation": "Paragraph A contrasts incandescent bulbs with bioluminescence and explains why almost all released energy emerges as visible photons rather than heat."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "D"
+      ],
+      "evidence_span": "Rather than manufacturing light inside its own cells, the anglerfish hosts dense colonies of symbiotic bacteria inside the bulb of its lure, supplying them with nutrients in exchange for steady illumination.",
+      "explanation": "Paragraph D describes the anglerfish supplying nutrients to symbiotic bacteria in return for illumination."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "F"
+      ],
+      "evidence_span": "Proposals for commercial mesopelagic fishing and deep-seafloor mining could stir up sediment plumes that cloud the water column, interfering with the delicate visual signals on which countless deep-ocean species depend for hunting, hiding, and finding mates.",
+      "explanation": "Paragraph F warns that deep-seafloor mining and mesopelagic fishing could create sediment plumes that disrupt visual signalling."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "E"
+      ],
+      "evidence_span": "Studying living bioluminescent animals has historically been difficult because trawling nets crush fragile gelatinous bodies and rapid changes in pressure kill specimens before they reach the surface.",
+      "explanation": "Paragraph E explains how trawling nets and pressure changes damaged or killed delicate specimens."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "By adjusting the brightness and colour of these downward-facing lights to match the dim glow overhead, the animal effectively erases its own shadow.",
+      "explanation": "Paragraph B explains counter-illumination, which conceals a creature's silhouette from predators looking upward."
+    },
+    {
+      "question_number": 6,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "Watanabe showed that the loosejaw emits a narrow beam of far-red light from organs beneath its eyes and possesses specialised retinal pigments able to detect that same colour, giving it a private searchlight invisible to both prey and rivals.",
+      "explanation": "Paragraph D attributes the far-red light study on the stoplight loosejaw to Professor Kenji Watanabe."
+    },
+    {
+      "question_number": 7,
+      "accepted_answers": [
+        "D"
+      ],
+      "evidence_span": "Biochemical engineer Dr Marcus Osei has adapted modified luciferase enzymes for medical diagnostics and environmental monitoring, using faint flashes of light to track tumour growth in laboratory mice or detect toxic heavy metals in drinking water.",
+      "explanation": "Paragraph F describes Dr Marcus Osei adapting luciferase enzymes for medical diagnostics and heavy-metal water monitoring."
+    },
+    {
+      "question_number": 8,
+      "accepted_answers": [
+        "A"
+      ],
+      "evidence_span": "Lindholm’s field recordings suggest that these flashes are not meant to frighten the immediate attacker; instead, they attract larger predators capable of hunting the fish, giving the trapped prey a brief chance to escape during the commotion.",
+      "explanation": "Paragraph C credits Dr Hannah Lindholm with documenting the burglar-alarm effect."
+    },
+    {
+      "question_number": 9,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "Evolutionary biologist Dr Sofia Morales analysed genetic sequences across hundreds of marine lineages and concluded that bioluminescence did not arise once in a single ancient ancestor; instead, it evolved independently at least forty times across fish, squid, worms, and jellyfish.",
+      "explanation": "Paragraph E attributes the genetic analysis of independent evolution to Dr Sofia Morales."
+    },
+    {
+      "question_number": 10,
+      "accepted_answers": [
+        "luciferin"
+      ],
+      "evidence_span": "Unlike incandescent bulbs, which waste most of their energy as heat, biological light is produced by a highly efficient chemical reaction in which a light-emitting molecule called luciferin combines with oxygen in the presence of an enzyme known as luciferase.",
+      "explanation": "Paragraph A names luciferin as the light-emitting molecule that combines with oxygen."
+    },
+    {
+      "question_number": 11,
+      "accepted_answers": [
+        "silhouette",
+        "shadow"
+      ],
+      "evidence_span": "Animals swimming in the twilight zone cast a dark silhouette against the faint sunlight filtering from above, making them easy targets for upward-looking predators.",
+      "explanation": "Paragraph B states that animals cast a dark silhouette (and later notes they erase their shadow); both appear verbatim in Paragraph B."
+    },
+    {
+      "question_number": 12,
+      "accepted_answers": [
+        "photophores"
+      ],
+      "evidence_span": "Hatchetfish, lanternfish, and several squid species overcome this vulnerability by lining their bellies with rows of light-producing organs called photophores.",
+      "explanation": "Paragraph B identifies the downward-facing light-producing organs as photophores."
+    },
+    {
+      "question_number": 13,
+      "accepted_answers": [
+        "mucus"
+      ],
+      "evidence_span": "Certain shrimp and comb jellies expel glowing clouds of mucus into the water, blinding or distracting an attacker while the prey darts into the darkness.",
+      "explanation": "Paragraph C states that certain shrimp expel glowing clouds of mucus to distract attackers."
+    }
+  ]
+}

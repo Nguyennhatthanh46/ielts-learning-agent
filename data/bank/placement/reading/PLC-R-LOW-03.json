@@ -1,0 +1,211 @@
+{
+  "item_id": "PLC-R-LOW-03",
+  "bank_partition": "placement",
+  "skill": "reading",
+  "question_type": "placement_cluster",
+  "question_types": [
+    "note_completion",
+    "multiple_choice"
+  ],
+  "topic": "student_radio_programme",
+  "target_band": 4.5,
+  "difficulty": "low",
+  "total_questions": 5,
+  "recommended_minutes": null,
+  "source": "self_written",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-05",
+  "provenance": null,
+  "content": {
+    "title": "A Friday Slot on Local Radio",
+    "passages": [
+      {
+        "passage_number": 1,
+        "topic": "student_radio_programme",
+        "title": "A Friday Slot on Local Radio",
+        "subtitle": null,
+        "word_count": 432,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "Every Friday afternoon, a small radio station in the town of Linden broadcasts a programme made by local students. The programme began when the station invited a class to visit its studio. The students watched a presenter read the weather and asked if they could try making a short recording of their own. The station manager offered them a few minutes on air the following week. The first recording was a simple report about a school play. Listeners sent in friendly messages, and the station soon made space for a regular programme."
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "Each group starts work on Monday by choosing a story. The students look for something they can report on during the week, such as a new exhibition or a football match. A teacher helps them decide who would be useful to interview. The students then write down several questions and practise reading them aloud. They are encouraged to ask short questions because these are usually easier for guests to answer. They also prepare one extra question in case an answer is shorter than expected."
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "When the students go out to record an interview, they take a small recorder from the school office. One student asks the questions while another checks the sound. They try to find a quiet place to talk, away from traffic or groups of people. If an interview takes place outdoors, the students also record a little of the sound around them. A short clip of cheering at a match, for example, can help listeners imagine the scene when the programme is broadcast."
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "Back at the studio, an assistant shows the students how to cut out long pauses. They listen to the interview and select the clearest answers. Next, they record an introduction that tells listeners who is speaking and why the story matters. After putting the introduction and the selected clips together, the students play the finished programme from start to finish. They write the running time on a schedule so that the presenter knows exactly how much space to leave for it."
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "Not all students want to speak on the radio. Some prefer to find people to interview, while others like working with the recording equipment. The station gives each group a chance to try several of these jobs. At the end of the school term, it holds an open afternoon where families can listen to a selection of programmes and meet the students who made them. Older recordings are also available on the station’s website, which means that relatives who live outside the town can hear them even if they missed the original broadcast."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "note_completion",
+            "question_range": [
+              1,
+              3
+            ],
+            "instruction": "Complete the flow chart. Use ONE WORD ONLY from the passage for each answer.",
+            "word_limit": 1,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": {
+              "format": "notes",
+              "title": null,
+              "body": "Remove long {{1}} from the interview and choose the clearest answers.\n↓\nRecord an {{2}} and put it together with the selected clips.\n↓\nPlay the whole programme and enter its length on a {{3}}.",
+              "table": null
+            },
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "note_completion",
+                "prompt": "Remove long {{1}} from the interview and choose the clearest answers.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 2,
+                "question_type": "note_completion",
+                "prompt": "Record an {{2}} and put it together with the selected clips.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 3,
+                "question_type": "note_completion",
+                "prompt": "Play the whole programme and enter its length on a {{3}}.",
+                "options": null,
+                "word_limit": 1
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "multiple_choice",
+            "question_range": [
+              4,
+              5
+            ],
+            "instruction": "Choose the correct letter, A, B, C or D.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 4,
+                "question_type": "multiple_choice",
+                "prompt": "What led to the students making their first recording?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "They won a competition."
+                  },
+                  {
+                    "key": "B",
+                    "text": "The presenter needed help reading the weather."
+                  },
+                  {
+                    "key": "C",
+                    "text": "They asked to try it during a studio visit."
+                  },
+                  {
+                    "key": "D",
+                    "text": "Their families asked for a report on a play."
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 5,
+                "question_type": "multiple_choice",
+                "prompt": "How can relatives hear a programme after the original broadcast?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "By listening on the station’s website."
+                  },
+                  {
+                    "key": "B",
+                    "text": "By requesting a copy from the school office."
+                  },
+                  {
+                    "key": "C",
+                    "text": "By calling the presenter."
+                  },
+                  {
+                    "key": "D",
+                    "text": "By tuning in to a regular Sunday repeat."
+                  }
+                ],
+                "word_limit": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "pauses"
+      ],
+      "evidence_span": "Back at the studio, an assistant shows the students how to cut out long pauses.",
+      "explanation": "Paragraph 4 states that an assistant shows the students how to cut out long pauses."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "introduction"
+      ],
+      "evidence_span": "Next, they record an introduction that tells listeners who is speaking and why the story matters.",
+      "explanation": "Paragraph 4 states that next, the students record an introduction before combining it with the clips."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "schedule"
+      ],
+      "evidence_span": "They write the running time on a schedule so that the presenter knows exactly how much space to leave for it.",
+      "explanation": "Paragraph 4 states that students write the running time on a schedule after playing the finished programme."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "The programme began when the station invited a class to visit its studio. The students watched a presenter read the weather and asked if they could try making a short recording of their own.",
+      "explanation": "Paragraph 1 explains that the students asked to try making a recording during a studio visit."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "A"
+      ],
+      "evidence_span": "Older recordings are also available on the station’s website, which means that relatives who live outside the town can hear them even if they missed the original broadcast.",
+      "explanation": "Paragraph 5 states that older recordings are available on the station's website for relatives who missed the broadcast."
+    }
+  ]
+}

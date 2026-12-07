@@ -1,0 +1,228 @@
+{
+  "item_id": "PLC-L-MID-01",
+  "bank_partition": "placement",
+  "skill": "listening",
+  "question_type": "placement_cluster",
+  "question_types": [
+    "multiple_choice",
+    "matching_features"
+  ],
+  "topic": "botanical_garden_volunteer_orientation",
+  "target_band": 5.5,
+  "difficulty": "mid",
+  "total_questions": 5,
+  "recommended_minutes": null,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-07",
+  "provenance": null,
+  "content": {
+    "title": "Volunteer orientation at Fernhill Botanical Gardens",
+    "parts": [
+      {
+        "part_number": 1,
+        "topic": "botanical_garden_volunteer_orientation",
+        "title": "Volunteer orientation at Fernhill Botanical Gardens",
+        "subtitle": null,
+        "audio_path": "placement/listening/audio/PLC-L-MID-01.wav",
+        "speakers": [
+          "Rachel"
+        ],
+        "word_count": 348,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "Good morning, everyone, and thank you for joining the autumn volunteer team here at Fernhill Botanical Gardens. I'm Rachel, the volunteer coordinator. Before we hand out your badges, I'd like to give you a quick overview of what's changed since last year and where you'll be helping."
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "You may have read in our newsletter that visitor numbers rose sharply over the summer. While that's great news for ticket income, it also meant our paths needed urgent resurfacing, and our main priority this autumn is actually restoring the soil in the wildflower beds, which suffered badly from foot traffic. We had hoped to build a new picnic shelter as well, but the council postponed that until spring."
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "Another change concerns our weekly briefing. Previously, volunteers met in the courtyard at nine o'clock, regardless of their shift. Because morning and afternoon teams rarely overlap, we've scrapped the courtyard meeting. Instead, your team leader will send out a short voice note on the volunteer app the evening before your shift, so you can head straight to your assigned zone when you arrive."
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "Now, let me explain the rules for the three main areas where new volunteers start. First, the Glasshouse. The humidity in there is kept very high for our tropical collection, and the watering system runs automatically at noon. Volunteers here spend most of their time pruning dead leaves, so you'll need to sign out a pair of garden shears from the tool shed before entering."
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "Next is the Seed Room, where we catalogue and dry rare native seeds for our exchange programme with universities. Because even a tiny amount of moisture or stray pollen can ruin a batch, no food, drinks, or outdoor jackets are permitted inside—you'll put on a clean lab coat at the door."
+          },
+          {
+            "id": "6",
+            "label": null,
+            "text": "Finally, the Woodland Trail on the far side of the lake. We've recently noticed cyclists ignoring the signs at the east gate, so volunteers stationed along the trail act mainly as friendly guides, pointing visitors towards the viewpoints and logging any damaged benches or fallen branches on a clipboard for our maintenance crew."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "multiple_choice",
+            "question_range": [
+              1,
+              2
+            ],
+            "instruction": "Choose the correct letter, A, B or C.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "multiple_choice",
+                "prompt": "What is the gardens' main priority this autumn?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "building a new picnic shelter"
+                  },
+                  {
+                    "key": "B",
+                    "text": "repairing damaged soil in the wildflower area"
+                  },
+                  {
+                    "key": "C",
+                    "text": "attracting more visitors to increase ticket sales"
+                  }
+                ],
+                "word_limit": null
+              },
+              {
+                "question_number": 2,
+                "question_type": "multiple_choice",
+                "prompt": "How will volunteers receive shift instructions from now on?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "at a daily morning meeting in the courtyard"
+                  },
+                  {
+                    "key": "B",
+                    "text": "through a printed schedule at the tool shed"
+                  },
+                  {
+                    "key": "C",
+                    "text": "via a recorded message sent the night before"
+                  }
+                ],
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "matching_features",
+            "question_range": [
+              3,
+              5
+            ],
+            "instruction": "Which requirement or task applies to each area of the gardens? Choose THREE answers from the box and write the correct letter, A-E, next to questions 3-5.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": [
+              {
+                "key": "A",
+                "text": "recording maintenance problems during patrols"
+              },
+              {
+                "key": "B",
+                "text": "operating the midday watering system manually"
+              },
+              {
+                "key": "C",
+                "text": "borrowing cutting equipment before starting"
+              },
+              {
+                "key": "D",
+                "text": "wearing protective clothing to prevent contamination"
+              },
+              {
+                "key": "E",
+                "text": "checking visitor tickets at the entrance"
+              }
+            ],
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 3,
+                "question_type": "matching_features",
+                "prompt": "The Glasshouse",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 4,
+                "question_type": "matching_features",
+                "prompt": "The Seed Room",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 5,
+                "question_type": "matching_features",
+                "prompt": "The Woodland Trail",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "our main priority this autumn is actually restoring the soil in the wildflower beds, which suffered badly from foot traffic.",
+      "explanation": "Nhà nghỉ dã ngoại (A) bị hoãn sang mùa xuân; lượng khách (C) đã tăng rồi; ưu tiên chính mùa thu là phục hồi đất ở khu hoa dại (B)."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "your team leader will send out a short voice note on the volunteer app the evening before your shift",
+      "explanation": "Cuộc họp 9 giờ ở sân (A) đã bị hủy; thay vào đó trưởng nhóm gửi tin nhắn thoại (voice note) qua ứng dụng vào tối hôm trước (C)."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "you'll need to sign out a pair of garden shears from the tool shed before entering.",
+      "explanation": "Hệ thống tưới chạy tự động (loại B); tình nguyện viên ở Glasshouse cần mượn kéo cắt cành (garden shears) từ kho dụng cụ trước khi vào (C)."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "D"
+      ],
+      "evidence_span": "no food, drinks, or outdoor jackets are permitted inside—you'll put on a clean lab coat at the door.",
+      "explanation": "Để tránh ẩm và phấn hoa lạ làm hỏng hạt giống, tình nguyện viên ở Seed Room phải mặc áo khoác phòng thí nghiệm sạch (D)."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "A"
+      ],
+      "evidence_span": "logging any damaged benches or fallen branches on a clipboard for our maintenance crew.",
+      "explanation": "Tình nguyện viên ở Woodland Trail hướng dẫn khách và ghi chép lại ghế hỏng hoặc cành cây đổ cho đội bảo trì (A)."
+    }
+  ]
+}

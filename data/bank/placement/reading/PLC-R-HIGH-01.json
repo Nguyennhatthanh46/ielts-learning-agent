@@ -1,0 +1,193 @@
+{
+  "item_id": "PLC-R-HIGH-01",
+  "bank_partition": "placement",
+  "skill": "reading",
+  "question_type": "placement_cluster",
+  "question_types": [
+    "matching_headings",
+    "yes_no_not_given"
+  ],
+  "topic": "public_transport_metrics",
+  "target_band": 7.0,
+  "difficulty": "high",
+  "total_questions": 5,
+  "recommended_minutes": null,
+  "source": "self_written",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-05",
+  "provenance": null,
+  "content": {
+    "title": "What Counts as a Better Bus Network?",
+    "passages": [
+      {
+        "passage_number": 1,
+        "topic": "public_transport_metrics",
+        "title": "What Counts as a Better Bus Network?",
+        "subtitle": null,
+        "word_count": 462,
+        "paragraphs": [
+          {
+            "id": "A",
+            "label": "A",
+            "text": "A transport authority may celebrate a rise in average bus speed and still face complaints from passengers whose journeys have become harder. The apparent paradox reflects a difference between the movement of vehicles and the completion of journeys. A bus can traverse its route more quickly after the removal of several stops. For passengers who previously used those stops, however, the minutes gained on board may be outweighed by the additional walk. A measure can accurately register an operational improvement while leaving its consequences for travellers unresolved."
+          },
+          {
+            "id": "B",
+            "label": "B",
+            "text": "One proposed remedy is to measure accessibility, defined here as the number of destinations that a person can reach within a specified time. In principle, this shifts attention towards what a network allows people to do. Yet the threshold used in the calculation introduces a sharp division into a continuous experience. If the limit is 45 minutes, a clinic that becomes reachable in 44 minutes instead of 46 suddenly counts as an improvement. An identical saving on a trip that originally took 38 minutes leaves the result unchanged. These differences arise from the design of the measure, even if each journey time has been calculated precisely."
+          },
+          {
+            "id": "C",
+            "label": "C",
+            "text": "A separate complication concerns how realistically a journey time can be estimated. A timetable may allow six minutes for a transfer, enough for most passengers if both buses arrive as scheduled. On a route with irregular services, a small delay can mean a missed connection and a wait of half an hour. Replacing scheduled times with typical observed times captures some of that variation. It still compresses a range of possible experiences into a single figure. For someone who must arrive by a fixed time, the frequency of unusually long journeys may matter as much as the duration of an ordinary one."
+          },
+          {
+            "id": "D",
+            "label": "D",
+            "text": "The choice of measure also influences which proposals receive attention. Imagine two projects that produce the same increase in the total number of reachable destinations across a city. One spreads modest gains across neighbourhoods that already have frequent services. The other brings a hospital within practical reach of a district with few transport options. The citywide total treats the projects as equivalent because it adds up gains without recording who receives them. If reaching underserved districts is a stated objective, results should therefore also be reported by neighbourhood."
+          },
+          {
+            "id": "E",
+            "label": "E",
+            "text": "None of these limitations makes numerical comparison dispensable. Without it, officials would find it hard to check whether a redesign delivered what they had promised. The stronger approach is to publish several measures and explain how much weight the authority gives each when they point towards different decisions. Such disclosure will leave some disagreements unresolved, since residents may value different outcomes. Its purpose is to make the grounds for a decision visible enough for those disagreements to be examined."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "matching_headings",
+            "question_range": [
+              1,
+              2
+            ],
+            "instruction": "Choose the correct heading for paragraphs B and C. Write the correct Roman numeral, i–v, for each answer.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": [
+              {
+                "key": "i",
+                "text": "How a fixed cut-off makes equal time savings count differently"
+              },
+              {
+                "key": "ii",
+                "text": "Why faster buses can make some journeys harder"
+              },
+              {
+                "key": "iii",
+                "text": "What a typical journey time can conceal"
+              },
+              {
+                "key": "iv",
+                "text": "How citywide totals hide where improvements occur"
+              },
+              {
+                "key": "v",
+                "text": "Why authorities should explain how they weigh competing measures"
+              }
+            ],
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "matching_headings",
+                "prompt": "Paragraph B",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 2,
+                "question_type": "matching_headings",
+                "prompt": "Paragraph C",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "yes_no_not_given",
+            "question_range": [
+              3,
+              5
+            ],
+            "instruction": "Do the following statements agree with the views of the writer? Write YES if the statement agrees with the writer’s view, NO if it contradicts the writer’s view, or NOT GIVEN if the writer’s position cannot be determined.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 3,
+                "question_type": "yes_no_not_given",
+                "prompt": "For passengers with a fixed arrival deadline, how often a journey takes unusually long can be as important as its typical duration.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 4,
+                "question_type": "yes_no_not_given",
+                "prompt": "A citywide total alone is sufficient for judging whether a project improves access in underserved districts.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 5,
+                "question_type": "yes_no_not_given",
+                "prompt": "An independent organisation should calculate the figures that transport authorities publish.",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "i"
+      ],
+      "evidence_span": "Yet the threshold used in the calculation introduces a sharp division into a continuous experience. If the limit is 45 minutes, a clinic that becomes reachable in 44 minutes instead of 46 suddenly counts as an improvement. An identical saving on a trip that originally took 38 minutes leaves the result unchanged.",
+      "explanation": "Paragraph B shows how a 45-minute cut-off counts a 2-minute saving from 46 to 44 minutes while ignoring an identical 2-minute saving from 38 to 36 minutes."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "iii"
+      ],
+      "evidence_span": "Replacing scheduled times with typical observed times captures some of that variation. It still compresses a range of possible experiences into a single figure.",
+      "explanation": "Paragraph C explains how a single typical journey figure hides variation such as missed transfers and unusually long waits."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "YES"
+      ],
+      "evidence_span": "For someone who must arrive by a fixed time, the frequency of unusually long journeys may matter as much as the duration of an ordinary one.",
+      "explanation": "Paragraph C directly states the writer's view matching the statement."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "NO"
+      ],
+      "evidence_span": "The citywide total treats the projects as equivalent because it adds up gains without recording who receives them. If reaching underserved districts is a stated objective, results should therefore also be reported by neighbourhood.",
+      "explanation": "Paragraph D states that citywide totals hide who benefits and results must also be reported by neighbourhood, contradicting 'alone is sufficient'."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "NOT GIVEN"
+      ],
+      "evidence_span": null,
+      "explanation": "Paragraph E recommends publishing several measures and explaining weights, but expresses no view on whether an independent organisation should calculate the figures."
+    }
+  ]
+}

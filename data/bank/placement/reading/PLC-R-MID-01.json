@@ -1,0 +1,194 @@
+{
+  "item_id": "PLC-R-MID-01",
+  "bank_partition": "placement",
+  "skill": "reading",
+  "question_type": "placement_cluster",
+  "question_types": [
+    "matching_features",
+    "summary_completion"
+  ],
+  "topic": "museum_textile_conservation",
+  "target_band": 5.5,
+  "difficulty": "mid",
+  "total_questions": 5,
+  "recommended_minutes": null,
+  "source": "self_written",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-05",
+  "provenance": null,
+  "content": {
+    "title": "Keeping Colour in the Museum",
+    "passages": [
+      {
+        "passage_number": 1,
+        "topic": "museum_textile_conservation",
+        "title": "Keeping Colour in the Museum",
+        "subtitle": null,
+        "word_count": 448,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "A brightly lit gallery can make a historic garment easier to examine, yet every hour under the lights changes the garment a little. Some dyes fade when they absorb light, and the change accumulates over time. Removing ultraviolet radiation helps, but even visible light can do damage. For a museum, the problem is how to let visitors see an object clearly while preserving enough of its colour for future displays."
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "One response is rotation. A museum might exhibit a silk jacket for several months, then replace it with a similar garment from storage. The jacket spends fewer hours under lamps over the course of a year, while visitors can still see an original object in the case whenever they come. This approach works best when the collection contains several objects that can illustrate the same point. A museum with only one surviving example of a particular weaving technique has less freedom to exchange it for another piece."
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "Another approach is to fit a display case with a sensor that switches on the lights when someone comes near. The fabric is then lit for most of the time that it is being viewed and spends quiet periods in darkness. This can be effective in a gallery that receives visitors in small groups at irregular intervals. In a busy entrance hall, however, people may pass close to the case all day. There, the lights might stay on almost as long as they would under a fixed schedule."
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "A third option is to display a reproduction alongside an original. A reproduction can show details that are difficult to see on the original under dim light. At one exhibition, a museum placed a newly woven sample next to an old sleeve. Visitors were allowed to touch the sample and feel the raised pattern that was barely visible on the sleeve. A label explained which features of the sample were based on the surviving material and which had been inferred by the weaver. Without that distinction, a visitor might assume the original had looked exactly like the copy."
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "To decide how long especially fragile objects should be shown, conservators can give each object an exposure budget. They first estimate how sensitive its dyes are, using evidence such as a comparison between the colour on the outside of a garment and the colour inside a seam. The inner fabric has usually had less contact with light. During the display, a meter records the amount of light reaching the textile over time. As the reading approaches the budget set for the object, staff can shorten the remaining display period. The meter therefore helps them act before a change in colour becomes visible to the eye."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "matching_features",
+            "question_range": [
+              1,
+              3
+            ],
+            "instruction": "Match each statement with the correct museum practice. Write the correct letter, A–D, for each answer.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": [
+              {
+                "key": "A",
+                "text": "Rotating original objects"
+              },
+              {
+                "key": "B",
+                "text": "Using sensor-controlled lighting"
+              },
+              {
+                "key": "C",
+                "text": "Showing a reproduction beside an original"
+              },
+              {
+                "key": "D",
+                "text": "Setting an exposure budget"
+              }
+            ],
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "matching_features",
+                "prompt": "This practice may save little lighting time in an area with a steady flow of people.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 2,
+                "question_type": "matching_features",
+                "prompt": "This practice depends on having several items that can demonstrate the same feature or idea.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 3,
+                "question_type": "matching_features",
+                "prompt": "This practice can give visitors a way to explore a pattern by touch.",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "summary_completion",
+            "question_range": [
+              4,
+              5
+            ],
+            "instruction": "Complete the summary. Use ONE WORD ONLY from the passage for each answer.",
+            "word_limit": 1,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": {
+              "format": "summary",
+              "title": "Estimating and monitoring exposure",
+              "body": "Conservators can assess how easily dyes may fade by comparing an outer surface with a more protected area, such as the inside of a {{4}}. Once the object is on display, they use a {{5}} to track how much light it receives.",
+              "table": null
+            },
+            "questions": [
+              {
+                "question_number": 4,
+                "question_type": "summary_completion",
+                "prompt": "Conservators can assess how easily dyes may fade by comparing an outer surface with a more protected area, such as the inside of a {{4}}.",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 5,
+                "question_type": "summary_completion",
+                "prompt": "Once the object is on display, they use a {{5}} to track how much light it receives.",
+                "options": null,
+                "word_limit": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "In a busy entrance hall, however, people may pass close to the case all day. There, the lights might stay on almost as long as they would under a fixed schedule.",
+      "explanation": "Paragraph 3 explains that sensor-controlled lighting (B) saves little time in a busy entrance hall where people pass all day."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "A"
+      ],
+      "evidence_span": "This approach works best when the collection contains several objects that can illustrate the same point.",
+      "explanation": "Paragraph 2 notes that rotation (A) works best when multiple objects can illustrate the same point."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "C"
+      ],
+      "evidence_span": "Visitors were allowed to touch the sample and feel the raised pattern that was barely visible on the sleeve.",
+      "explanation": "Paragraph 4 describes placing a newly woven reproduction beside an old sleeve (C) so visitors could touch the raised pattern."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "seam"
+      ],
+      "evidence_span": "They first estimate how sensitive its dyes are, using evidence such as a comparison between the colour on the outside of a garment and the colour inside a seam.",
+      "explanation": "Paragraph 5 compares the outer colour of a garment with the more protected colour inside a seam."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "meter"
+      ],
+      "evidence_span": "During the display, a meter records the amount of light reaching the textile over time.",
+      "explanation": "Paragraph 5 states that a meter records the amount of light reaching the textile during display."
+    }
+  ]
+}

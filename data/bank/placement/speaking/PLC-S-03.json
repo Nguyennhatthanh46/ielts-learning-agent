@@ -1,0 +1,45 @@
+{
+  "item_id": "PLC-S-03",
+  "skill": "speaking",
+  "question_type": "part1_interview",
+  "topic": "free_time_and_reading",
+  "bank_partition": "placement",
+  "target_band": 6.0,
+  "difficulty": "mid",
+  "recommended_minutes": null,
+  "source": "self_written",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-06",
+  "provenance": null,
+  "total_questions": 6,
+  "content": {
+    "part1_questions": [
+      {
+        "question_number": 1,
+        "prompt": "What do you usually like to do in your free time?"
+      },
+      {
+        "question_number": 2,
+        "prompt": "Do you prefer spending your free time alone or with other people, and why?"
+      },
+      {
+        "question_number": 3,
+        "prompt": "Is there a new hobby or activity that you would like to try in the future?"
+      },
+      {
+        "question_number": 4,
+        "prompt": "What kinds of things do you usually read in your daily life, and why do you choose them?"
+      },
+      {
+        "question_number": 5,
+        "prompt": "Do you prefer reading printed books or reading on a screen, and why?"
+      },
+      {
+        "question_number": 6,
+        "prompt": "How have your reading habits changed since you were younger?"
+      }
+    ]
+  },
+  "answer_key": null
+}

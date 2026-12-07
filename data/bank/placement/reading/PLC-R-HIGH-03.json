@@ -1,0 +1,223 @@
+{
+  "item_id": "PLC-R-HIGH-03",
+  "bank_partition": "placement",
+  "skill": "reading",
+  "question_type": "placement_cluster",
+  "question_types": [
+    "matching_headings",
+    "summary_completion_box"
+  ],
+  "topic": "literary_translation",
+  "target_band": 7.0,
+  "difficulty": "high",
+  "total_questions": 5,
+  "recommended_minutes": null,
+  "source": "self_written",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-05",
+  "provenance": null,
+  "content": {
+    "title": "The Choices Behind a Translated Novel",
+    "passages": [
+      {
+        "passage_number": 1,
+        "topic": "literary_translation",
+        "title": "The Choices Behind a Translated Novel",
+        "subtitle": null,
+        "word_count": 469,
+        "paragraphs": [
+          {
+            "id": "A",
+            "label": "A",
+            "text": "When a novel moves into another language, its translator must make choices that a reader of the original seldom notices. A recurring word, for instance, can seem plain in one chapter and faintly comic in the next. A translator who uses the same equivalent each time preserves the recurrence but may lose the change of tone. Choosing different words can reproduce the local effect while weakening a pattern that becomes apparent only towards the end. Both solutions preserve something the novel does, and the translator must decide which effect has greater consequences for the book as a whole."
+          },
+          {
+            "id": "B",
+            "label": "B",
+            "text": "A similar choice arises over how much to explain. Suppose an invitation to dinner makes a character anxious because, in the original setting, receiving it in writing signals that relations have become unusually formal. An explicit phrase about the custom can prevent a reader from missing the source of the anxiety. It can also make the character seem to be reporting a social rule that everyone in the scene already understands. The effect depends on where the explanation is placed. A clue supplied earlier in a conversation, when one character actually needs the rule explained, may let the later scene retain its original pace."
+          },
+          {
+            "id": "C",
+            "label": "C",
+            "text": "Some of the most consequential decisions involve differences between characters’ ways of speaking. A regional expression can carry information about where someone grew up or how they wish to be seen. Giving the character an equally distinctive variety of the target language may seem to compensate for that loss. It can also bring associations that belong to a different social history. A village accent from the target culture might, for example, suggest a level of education that the original does not imply. Syntax and rhythm can offer ways of marking a voice without giving it so precise a geographical address."
+          },
+          {
+            "id": "D",
+            "label": "D",
+            "text": "There is therefore a limit to what a comparison of isolated sentences can tell us about the quality of a translation. A choice that looks excessively free on its own may restore a contrast the translator could not maintain elsewhere. Conversely, a series of locally accurate choices may gradually flatten differences among the characters. A critic needs to check whether the relevant effect can be traced through the translated work. An appealing explanation for a particular choice has limited value if the effect it promises never appears on the page."
+          },
+          {
+            "id": "E",
+            "label": "E",
+            "text": "The translator’s task also changes with the purpose of an edition. A version intended for students following the original side by side may favour choices that make corresponding phrases easy to locate. An edition for readers encountering the novel on its own may give greater weight to how its scenes unfold in the new language. The aims of either edition should be clear to readers because those aims provide a basis for judging which compromises are justified."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "matching_headings",
+            "question_range": [
+              1,
+              2
+            ],
+            "instruction": "Choose the correct heading for paragraphs B and D. Write the correct Roman numeral, i–v, for each answer.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": [
+              {
+                "key": "i",
+                "text": "Making a custom clear without slowing down a scene"
+              },
+              {
+                "key": "ii",
+                "text": "Setting priorities for different kinds of editions"
+              },
+              {
+                "key": "iii",
+                "text": "The need to judge effects across the whole work"
+              },
+              {
+                "key": "iv",
+                "text": "Weighing repetition against shifts in tone"
+              },
+              {
+                "key": "v",
+                "text": "The risk of giving characters new social associations"
+              }
+            ],
+            "shared_stimulus": null,
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "matching_headings",
+                "prompt": "Paragraph B",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 2,
+                "question_type": "matching_headings",
+                "prompt": "Paragraph D",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          },
+          {
+            "group_id": "G2",
+            "question_type": "summary_completion_box",
+            "question_range": [
+              3,
+              5
+            ],
+            "instruction": "Complete the summary using the list of words below. Write the correct letter, A–F, for each answer.",
+            "word_limit": null,
+            "allow_number": false,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": [
+              {
+                "key": "A",
+                "text": "pace"
+              },
+              {
+                "key": "B",
+                "text": "education"
+              },
+              {
+                "key": "C",
+                "text": "arguments"
+              },
+              {
+                "key": "D",
+                "text": "rhythm"
+              },
+              {
+                "key": "E",
+                "text": "associations"
+              },
+              {
+                "key": "F",
+                "text": "knowledge"
+              }
+            ],
+            "shared_stimulus": {
+              "format": "summary",
+              "title": null,
+              "body": "Giving a character a distinctive variety of the new language may introduce social {{3}} that are absent from the original. A local accent can, for instance, imply something about the speaker’s {{4}}. To distinguish voices without placing them in a specific region, a translator can use features such as word order and {{5}}.",
+              "table": null
+            },
+            "questions": [
+              {
+                "question_number": 3,
+                "question_type": "summary_completion_box",
+                "prompt": "Giving a character a distinctive variety of the new language may introduce social {{3}} that are absent from the original.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 4,
+                "question_type": "summary_completion_box",
+                "prompt": "A local accent can, for instance, imply something about the speaker’s {{4}}.",
+                "options": null,
+                "word_limit": null
+              },
+              {
+                "question_number": 5,
+                "question_type": "summary_completion_box",
+                "prompt": "To distinguish voices without placing them in a specific region, a translator can use features such as word order and {{5}}.",
+                "options": null,
+                "word_limit": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "i"
+      ],
+      "evidence_span": "A clue supplied earlier in a conversation, when one character actually needs the rule explained, may let the later scene retain its original pace.",
+      "explanation": "Paragraph B discusses explaining an unfamiliar social custom early so the later scene keeps its pace."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "iii"
+      ],
+      "evidence_span": "There is therefore a limit to what a comparison of isolated sentences can tell us about the quality of a translation.",
+      "explanation": "Paragraph D argues that translation choices must be evaluated by tracing their effects across the whole work rather than in isolated sentences."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "E"
+      ],
+      "evidence_span": "It can also bring associations that belong to a different social history.",
+      "explanation": "Paragraph C notes that substituting a target-language variety can bring associations from a different social history ('associations')."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "B"
+      ],
+      "evidence_span": "A village accent from the target culture might, for example, suggest a level of education that the original does not imply.",
+      "explanation": "Paragraph C gives the example of a village accent suggesting a level of education ('education')."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "D"
+      ],
+      "evidence_span": "Syntax and rhythm can offer ways of marking a voice without giving it so precise a geographical address.",
+      "explanation": "Paragraph C states that syntax (word order) and rhythm can distinguish voices without geographical placement ('rhythm')."
+    }
+  ]
+}

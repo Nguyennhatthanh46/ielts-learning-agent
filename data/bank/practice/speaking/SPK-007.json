@@ -1,0 +1,43 @@
+{
+  "item_id": "SPK-007",
+  "bank_partition": "practice",
+  "skill": "speaking",
+  "question_type": "full_3part",
+  "topic": "leisure_time",
+  "target_band": 5.5,
+  "difficulty": "low",
+  "recommended_minutes": 15,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-06",
+  "provenance": null,
+  "content": {
+    "part1_questions": [
+      "What do you like showing visitors in your hometown?",
+      "Which part of your hometown has changed most in your lifetime?",
+      "When do you find it useful to write something by hand?",
+      "What do you usually do with the notes you have written?",
+      "Which sport do you most enjoy playing or watching?",
+      "How did you first get interested in it?"
+    ],
+    "part2_cue_card": {
+      "topic": "Describe an activity you returned to after a break.",
+      "bullets": [
+        "what the activity was",
+        "why you stopped for a while",
+        "what it was like to start again",
+        "explain why you chose to give it another place in your life"
+      ],
+      "follow_up_question": "When do you think you will do it next?"
+    },
+    "part3_seed_questions": [
+      "What makes certain hobbies easier to return to than others?",
+      "How can clubs help adults who feel like beginners again?",
+      "Why might a person prefer a regular hobby to trying something different each week?",
+      "What leisure facilities would make the biggest difference in a busy neighbourhood?",
+      "How might people's ideas about free time change as their working lives change?"
+    ]
+  },
+  "answer_key": null
+}

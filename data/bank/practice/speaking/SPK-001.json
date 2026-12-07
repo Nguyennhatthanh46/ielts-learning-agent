@@ -1,0 +1,43 @@
+{
+  "item_id": "SPK-001",
+  "bank_partition": "practice",
+  "skill": "speaking",
+  "question_type": "full_3part",
+  "topic": "learning_skills",
+  "target_band": 5.5,
+  "difficulty": "low",
+  "recommended_minutes": 15,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-06",
+  "provenance": null,
+  "content": {
+    "part1_questions": [
+      "Which part of your home do you spend the most time in?",
+      "Is there anything you would move around to make your home more comfortable?",
+      "When do you usually listen to music?",
+      "How do you come across songs you haven't heard before?",
+      "Which meal do you most enjoy during the day?",
+      "Who do you usually eat with when you have time for a relaxed meal?"
+    ],
+    "part2_cue_card": {
+      "topic": "Describe a practical skill you first tried with someone beside you.",
+      "bullets": [
+        "what you were trying to do",
+        "where you practised",
+        "what the other person did when you got stuck",
+        "explain why their way of helping suited you or did not suit you"
+      ],
+      "follow_up_question": "Have you used that skill recently?"
+    },
+    "part3_seed_questions": [
+      "What kinds of skills are best learnt by trying them out?",
+      "Why do people sometimes find it hard to admit they need help?",
+      "What makes someone good at teaching a skill they find easy?",
+      "When is it worth paying for lessons in something a friend could teach you?",
+      "How could schools give students more opportunities to learn from one another?"
+    ]
+  },
+  "answer_key": null
+}

@@ -1,0 +1,206 @@
+{
+  "item_id": "PLC-L-LOW-01",
+  "bank_partition": "placement",
+  "skill": "listening",
+  "question_type": "placement_cluster",
+  "question_types": [
+    "note_completion"
+  ],
+  "topic": "community_swimming_club",
+  "target_band": 4.5,
+  "difficulty": "low",
+  "total_questions": 5,
+  "recommended_minutes": null,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-07",
+  "provenance": null,
+  "content": {
+    "title": "Joining Northgate Swimming Club",
+    "parts": [
+      {
+        "part_number": 1,
+        "topic": "community_swimming_club",
+        "title": "Joining Northgate Swimming Club",
+        "subtitle": null,
+        "audio_path": "placement/listening/audio/PLC-L-LOW-01.wav",
+        "speakers": [
+          "Claire",
+          "David"
+        ],
+        "word_count": 267,
+        "paragraphs": [
+          {
+            "id": "1",
+            "label": null,
+            "text": "Claire: Good afternoon, Northgate Swimming Club. Claire speaking. How can I help you today?"
+          },
+          {
+            "id": "2",
+            "label": null,
+            "text": "David: Hello. I'd like to sign up for a monthly membership, please. I moved into the neighbourhood recently and want to swim regularly before or after work."
+          },
+          {
+            "id": "3",
+            "label": null,
+            "text": "Claire: Wonderful. I can take your details over the phone and prepare your card for collection. Could I start with your full name?"
+          },
+          {
+            "id": "4",
+            "label": null,
+            "text": "David: Sure, it's David Bradley. That's B-R-A-D-L-E-Y."
+          },
+          {
+            "id": "5",
+            "label": null,
+            "text": "Claire: Thank you, Mr Bradley. And what is your current home address?"
+          },
+          {
+            "id": "6",
+            "label": null,
+            "text": "David: It's twenty-four Cedar Road—oh, sorry, that was my flat last year. I'm at forty-two Cedar Road now. Four two."
+          },
+          {
+            "id": "7",
+            "label": null,
+            "text": "Claire: Got it, forty-two Cedar Road. Now, we offer three membership plans: daytime, evening, and weekend. Which one suits your routine best?"
+          },
+          {
+            "id": "8",
+            "label": null,
+            "text": "David: I thought about the daytime pass, since the pool is quieter then, but I rarely finish at the office before five. So the evening plan makes much more sense for me."
+          },
+          {
+            "id": "9",
+            "label": null,
+            "text": "Claire: That covers every weekday from five-thirty until nine-thirty. Normally it's thirty-five pounds a month, though new residents in Northgate get a seven-pound discount for the first six months, bringing it down to twenty-eight pounds."
+          },
+          {
+            "id": "10",
+            "label": null,
+            "text": "David: Oh, twenty-eight pounds is very reasonable. Is there anything I need to bring with me on my first visit besides swimwear?"
+          },
+          {
+            "id": "11",
+            "label": null,
+            "text": "Claire: We provide towels at reception and lockers are free, so you don't need a coin. However, we do ask all lane swimmers to wear a cap—we don't lend those out, so please bring your own."
+          },
+          {
+            "id": "12",
+            "label": null,
+            "text": "David: No problem at all, I already have one. Thanks very much for your help."
+          },
+          {
+            "id": "13",
+            "label": null,
+            "text": "Claire: You're welcome, David. Your membership card will be ready at the front desk tomorrow."
+          }
+        ],
+        "question_groups": [
+          {
+            "group_id": "G1",
+            "question_type": "note_completion",
+            "question_range": [
+              1,
+              5
+            ],
+            "instruction": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+            "word_limit": 1,
+            "allow_number": true,
+            "max_selections": null,
+            "reuse_options": false,
+            "shared_options": null,
+            "shared_stimulus": {
+              "format": "notes",
+              "title": "NORTHGATE SWIMMING CLUB — Membership Registration",
+              "body": "- First name: David\n- Surname: {{1}}\n- Address: {{2}} Cedar Road\n- Membership plan chosen: {{3}}\n- Discounted monthly fee: £ {{4}}\n- Required item to bring (besides swimwear): a {{5}}",
+              "table": null
+            },
+            "questions": [
+              {
+                "question_number": 1,
+                "question_type": "note_completion",
+                "prompt": "Surname: {{1}}",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 2,
+                "question_type": "note_completion",
+                "prompt": "Address: {{2}} Cedar Road",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 3,
+                "question_type": "note_completion",
+                "prompt": "Membership plan chosen: {{3}}",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 4,
+                "question_type": "note_completion",
+                "prompt": "Discounted monthly fee: £ {{4}}",
+                "options": null,
+                "word_limit": 1
+              },
+              {
+                "question_number": 5,
+                "question_type": "note_completion",
+                "prompt": "Required item to bring (besides swimwear): a {{5}}",
+                "options": null,
+                "word_limit": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answer_key": [
+    {
+      "question_number": 1,
+      "accepted_answers": [
+        "Bradley"
+      ],
+      "evidence_span": "Sure, it's David Bradley. That's B-R-A-D-L-E-Y.",
+      "explanation": "David đánh vần rõ họ của mình là B-R-A-D-L-E-Y."
+    },
+    {
+      "question_number": 2,
+      "accepted_answers": [
+        "42",
+        "forty-two"
+      ],
+      "evidence_span": "I'm at forty-two Cedar Road now. Four two.",
+      "explanation": "Số 24 là địa chỉ cũ (distractor); David tự sửa lại thành 42 (forty-two)."
+    },
+    {
+      "question_number": 3,
+      "accepted_answers": [
+        "evening"
+      ],
+      "evidence_span": "So the evening plan makes much more sense for me.",
+      "explanation": "David cân nhắc gói daytime nhưng không tan làm trước 5 giờ nên chọn gói evening."
+    },
+    {
+      "question_number": 4,
+      "accepted_answers": [
+        "28",
+        "twenty-eight"
+      ],
+      "evidence_span": "bringing it down to twenty-eight pounds.",
+      "explanation": "Giá gốc £35 là distractor; sau khi giảm £7 cho cư dân mới, phí còn £28."
+    },
+    {
+      "question_number": 5,
+      "accepted_answers": [
+        "cap"
+      ],
+      "evidence_span": "However, we do ask all lane swimmers to wear a cap—we don't lend those out, so please bring your own.",
+      "explanation": "Khăn tắm (towels) có sẵn tại quầy lễ tân và tủ đồ miễn phí, chỉ yêu cầu tự mang mũ bơi (cap)."
+    }
+  ]
+}

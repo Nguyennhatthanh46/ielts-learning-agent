@@ -1,0 +1,22 @@
+{
+  "item_id": "WT2-010",
+  "bank_partition": "practice",
+  "skill": "writing",
+  "task_type": "task2",
+  "question_type": "two_part_question",
+  "topic": "sports_highlights_and_viewing_habits",
+  "target_band": 6.5,
+  "difficulty": "mid",
+  "min_words": 250,
+  "max_words": null,
+  "recommended_minutes": 40,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-10-27",
+  "provenance": null,
+  "content": {
+    "prompt": "Some sports fans prefer watching short highlights online to watching full matches.\n\nWhy is this the case? Is this a positive or negative development for professional sport?"
+  },
+  "answer_key": null
+}

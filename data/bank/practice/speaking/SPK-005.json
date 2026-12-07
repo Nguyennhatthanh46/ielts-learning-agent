@@ -1,0 +1,43 @@
+{
+  "item_id": "SPK-005",
+  "bank_partition": "practice",
+  "skill": "speaking",
+  "question_type": "full_3part",
+  "topic": "consumer_choices",
+  "target_band": 6.5,
+  "difficulty": "mid",
+  "recommended_minutes": 15,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-06",
+  "provenance": null,
+  "content": {
+    "part1_questions": [
+      "Which subject did you especially enjoy at school?",
+      "What was a typical lesson in that subject like?",
+      "What kind of weather do you enjoy waking up to?",
+      "When did the weather last change your plans?",
+      "How do you like to spend your birthday?",
+      "What do you remember about birthday celebrations when you were younger?"
+    ],
+    "part2_cue_card": {
+      "topic": "Describe a time you had to decide whether to repair something you owned.",
+      "bullets": [
+        "what the object was",
+        "what had happened to it",
+        "what choices you had",
+        "explain why you made your final decision"
+      ],
+      "follow_up_question": "What happened to the object afterwards?"
+    },
+    "part3_seed_questions": [
+      "Why do people sometimes keep using an object even after part of it breaks?",
+      "How could a customer tell whether something will be easy to repair?",
+      "Why might repair skills be more common in some communities than in others?",
+      "When should a manufacturer be responsible for fixing an older product?",
+      "What might happen to local shops if more people started repairing things at home?"
+    ]
+  },
+  "answer_key": null
+}

@@ -1,30 +1,83 @@
-# Nguồn dữ liệu và cách sử dụng
+# ĐĂNG KÝ NGUỒN GỐC, GIẤY PHÉP & KIỂM DUYỆT DỮ LIỆU (`DATA SOURCES & PROVENANCE`)
+## HỆ THỐNG IELTS LEARNING AGENT (ACADEMIC)
 
-Bảng dưới đây ghi các nguồn đang có trong repository hoặc được tải về lúc cài đặt. Nhu cầu dữ liệu của cả bảy UC nằm trong [yêu cầu hệ thống](requirements.md#dữ-liệu-và-nguồn).
+Tài liệu này kê khai đầy đủ nguồn gốc (`source`), giấy phép (`license`), liên kết gốc (`source_url`) và quy trình biên soạn / kiểm duyệt thủ công của toàn bộ dữ liệu trong kho mã nguồn theo **Mục 2.1 và Phần 7 của [spec.md](file:///d:/ILA/spec.md)** và đồng bộ với [plan.md](file:///d:/ILA/plan.md).
 
-| Dữ liệu | Nguồn | Phiên bản và sử dụng |
-|---|---|---|
-| Writing Band Descriptors | [IELTS Partners](https://ielts.org/cdn/ielts-guides/ielts-writing-band-descriptors.pdf) | Pin May 2023; chỉ lấy phần Academic và quy tắc dùng chung |
-| Writing Key Assessment Criteria | [IELTS Partners](https://ielts.org/cdn/ielts-guides/ielts-writing-key-assessment-criteria.pdf) | Bản PDF local bốn trang; hướng dẫn đánh giá, không gán band |
-| `WT1-001`–`WT1-010` | Bank có sẵn tại `data/bank/writing_task_1/` | Giữ nguyên metadata: `llm_generated_verified`, `CC0-1.0`, author `Project Team`, ngày 01/11/2026 |
-| `WT2-001`–`WT2-010` | Bank có sẵn tại `data/bank/writing_task_2/` | Giữ nguyên metadata: `llm_generated_verified`, `CC0-1.0`, author `Project Team`, ngày 27/10/2026 |
-| `RD-001`–`RD-006` | Bài Reading gốc do Gemini sinh cho dự án tại `data/bank/reading/` | `llm_generated_verified`, `CC0-1.0`, author `Project Team`. Tình huống giả lập, 692–788 từ, 8–10 câu. Model, ngày tạo, band mục tiêu, dạng câu và kết quả kiểm nằm trong từng file. |
-| `LS-001`, `LS-002`, `LS-004`, `LS-005` | Script Listening gốc do Gemini sinh cho dự án tại `data/bank/listening/` | `llm_generated_verified`, `CC0-1.0`, author `Project Team`. Bốn bối cảnh giả lập, 415–549 từ, 9–10 câu. Audio được tạo từ các script này bằng Gemini TTS và lưu trong SQLite cục bộ. |
+---
 
-Các giá trị nguồn/giấy phép của đề ở bảng trên được đọc từ `question.json`,
-không phải giấy phép hoặc chứng nhận kiểm duyệt do lượt triển khai này cấp thêm.
-Ví dụ chạy dùng `WT1-001` và `WT2-001`; loader đọc được cả 20 đề theo cùng định dạng.
-CSV được lấy từ `content.assets.data` và/hoặc `content.assets.table`; các đề kết hợp
-dùng đủ cả hai file. Giữ nguyên nội dung đề, số liệu và metadata nguồn; tiêu đề cột CSV được bổ sung đơn vị theo biểu đồ.
+## 1. Nguyên tắc Quản trị Bản quyền & Dữ liệu Bắt buộc
 
-Band descriptors và key criteria thuộc IELTS Partners: British Council, IDP IELTS
-và Cambridge University Press & Assessment. Đây không phải dữ liệu CC0/CC BY.
-[Thông báo bản quyền của IELTS](https://ielts.org/legal/ielts-copyright-and-trade-mark-statement)
-quy định sử dụng cá nhân, phi thương mại, ghi công; việc tái xuất bản hoặc sử dụng
-khác cần sự cho phép của chủ sở hữu. Không phân phối lại PDF, text đã trích hoặc
-vector trong repository công khai. Script `python -m ielts_agent.ingest download`
-tải bản nguồn chính thức về máy khi cần; các file đã có không bị ghi đè.
+1. **Cấm tuyệt đối học liệu thương mại / rò rỉ:** Không sử dụng bất kỳ đề thi, đoạn đọc, âm thanh, transcript hay bài mẫu nào từ bộ sách *Cambridge IELTS*, tài liệu luyện thi trả phí hoặc đề thi rò rỉ.
+2. **Kiểm tra hợp lệ lúc khởi động (`Startup Gate` trong `backend/knowledge.py`):** Mọi mục đề trong `data/bank/` bắt buộc có `source ∈ {"self_written", "llm_generated_verified", "open_license"}` và `license` khác rỗng.
+3. **Quy tắc `provenance`:**
+   * Đề sinh tự động tại runtime qua `UC-04` (`GEN-*`, `source = "llm_generated_verified"`): bắt buộc đính kèm `provenance` đầy đủ (`model_id`, `prompt_version`, `max_similarity_score`, `validation_report`).
+   * Đề tĩnh trong `data/bank/` có hỗ trợ khởi tạo bởi LLM nhưng đã qua thành viên nhóm biên tập, kiểm tra số liệu và duyệt thủ công: được phép đặt `provenance = null` và kê khai tại **Mục 2**.
+4. **Kiểm chuẩn (`Benchmark Ground-Truth`):** Điểm chuẩn lấy từ nguồn hợp lệ / biên soạn kèm nhận xét và được thành viên nhóm trực tiếp kiểm duyệt (cấm dùng LLM tự gán điểm chuẩn).
+5. **Quyền riêng tư:** Chỉ sử dụng hồ sơ người học giả lập (`data/seed/demo_seed.json`), `0` PII người thật.
 
-Bài viết trong [examples](../examples/) là dữ liệu giả lập để chạy CLI, chưa có điểm chuẩn. Các đề Reading/Listening dùng trang định dạng IELTS để tham khảo cấu trúc, với văn bản, câu hỏi và đáp án được sinh cho dự án. [IELTS Academic Reading](https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading) · [IELTS Academic Listening](https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-listening)
+---
 
-Chủ dự án sẽ cung cấp tập câu Reading/Listening có nhãn người kiểm cho UC-04. Nguồn Speaking, corpus kiểm đạo văn, ghi chú ngôn ngữ và các benchmark còn lại cần được bổ sung cùng thông tin quyền sử dụng trước khi dùng.
+## 2. Danh mục Ngân hàng Đề trong `data/bank/`
+
+### 2.1. Bộ đề Đọc & Nghe Học thuật Đầy đủ (`PracticeBank` — `full_test`, `40` câu/đề)
+| Mã đề (`item_id`) | Đường dẫn tệp | Chủ đề (`topic`) | Nguồn | Giấy phép | Tác giả & Kiểm duyệt thủ công | Trạng thái trên đĩa |
+| :--- | :--- | :--- | :---: | :---: | :--- | :---: |
+| `R001` | `data/bank/practice/reading/full_tests/R001.json` | `academic_reading_full_test` (3 passages, `40` câu, `unordered_group_id` Q25–Q26 `"P2-G3"`) | `self_written` | `CC0-1.0` | Project Team — Kiểm duyệt đủ `40` câu, `word_limit` & `evidence_span` | Đã có (`2026-12-03`) |
+| `L001` | `data/bank/practice/listening/full_tests/L001.json` | `academic_listening_full_test` (4 parts, `40` câu; Part 3 có 3 vai nói `Dr Lewis`/`Maya`/`Oliver`) | `self_written` | `CC0-1.0` | Project Team — Kiểm duyệt đủ `40` câu; `.wav` sinh qua `scripts/prepare_assets.py --audio` | Đã có JSON (`2026-12-06`); `.wav` sinh ở `T08`/`T21` |
+
+### 2.2. Ngân hàng Đề Writing Task 1 (`PracticeBank` — `10` đề kèm CSV & Biểu đồ)
+*Quy trình (`source = "llm_generated_verified"`, `provenance = null`):* Kịch bản số liệu giả lập (thành phố/tỉnh hư cấu), lưu `.csv`, vẽ `chart.png` (trừ dạng `table` thuần `WT1-007`/`WT1-008` có `chart_image = null`), được **Project Team (Writing Reviewer)** đối chiếu thủ công `100%` giữa `chart.png`, `.csv` và `prompt`. Tất cả đã có trên đĩa (`2026-11-01`).
+
+| Mã đề | Dạng (`question_type`) | Chủ đề (`topic`) | Tệp đính kèm | Giấy phép |
+| :--- | :--- | :--- | :--- | :---: |
+| `WT1-001` | `line_graph` | `bike_sharing_use` | `data.csv`, `chart.png` | `CC0-1.0` |
+| `WT1-002` | `line_graph` | `household_water_consumption` | `data.csv`, `chart.png` | `CC0-1.0` |
+| `WT1-003` | `bar_chart` | `evening_course_enrolment` | `data.csv`, `chart.png` | `CC0-1.0` |
+| `WT1-004` | `bar_chart` | `recycling_by_material` | `data.csv`, `chart.png` | `CC0-1.0` |
+| `WT1-005` | `pie_chart` | `household_spending` | `data.csv`, `chart.png` | `CC0-1.0` |
+| `WT1-006` | `pie_chart` | `electricity_generation_mix` | `data.csv`, `chart.png` | `CC0-1.0` |
+| `WT1-007` | `table` | `urban_housing_characteristics` | `table.csv` (`chart_image = null`) | `CC0-1.0` |
+| `WT1-008` | `table` | `museum_attendance` | `table.csv` (`chart_image = null`) | `CC0-1.0` |
+| `WT1-009` | `bar_chart_and_table` | `broadband_access_and_speed` | `data.csv`, `table.csv`, `chart.png` | `CC0-1.0` |
+| `WT1-010` | `bar_chart_and_table` | `fruit_exports` | `data.csv`, `table.csv`, `chart.png` | `CC0-1.0` |
+
+### 2.3. Ngân hàng Đề Writing Task 2 (`PracticeBank` — `10` đề phủ đủ `05` dạng)
+*Quy trình (`source = "llm_generated_verified"`, `provenance = null`, `CC0-1.0`, `2026-10-27`):* Đã có đầy đủ trên đĩa, được **Project Team (Writing Reviewer)** rà soát thủ công.
+* `WT2-001` (`opinion`, `5.5`), `WT2-002` (`opinion`, `6.5`), `WT2-003` (`discussion`, `6.0`), `WT2-004` (`discussion`, `7.0`), `WT2-005` (`problem_solution`, `6.0`), `WT2-006` (`problem_solution`, `6.5`), `WT2-007` (`advantages_disadvantages`, `5.5`), `WT2-008` (`advantages_disadvantages`, `7.0`), `WT2-009` (`two_part_question`, `6.0`), `WT2-010` (`two_part_question`, `6.5`).
+
+### 2.4. Ngân hàng Đề Speaking (`PracticeBank` — `10` bộ `full_3part`)
+* *Quy trình biên soạn & kiểm duyệt (`source = "llm_generated_verified"`, `provenance = null`, `license = "CC0-1.0"`, `author = "Project Team"`, `2026-12-06`):* Nhóm thiết kế bộ chủ đề trung tính kèm hỗ trợ khởi tạo nháp câu hỏi, sau đó **Project Team (Speaking Reviewer)** rà soát và kiểm duyệt thủ công toàn bộ `10` bộ đề (`SPK-001` .. `SPK-010`) về cấu trúc 3 phần, tính tự nhiên của `6` câu Part 1, Cue Card Part 2 (`4` ý + `follow_up_question`), `5` câu hạt giống Part 3 và quy ước phân bậc `difficulty` (`≤ 5.5 → low`, `6.0–6.5 → mid`, `≥ 7.0 → high`; `recommended_minutes = 15`).
+* `data/bank/practice/speaking/SPK-001.json` .. `SPK-010.json` (**đã có đầy đủ trên đĩa**).
+
+### 2.5. Ngân hàng Đề Đầu vào (`PlacementBank` — `UC-01`, tất cả JSON đã có trên đĩa)
+* **Reading (`09` cụm — `3` cụm/bậc `low`/`mid`/`high`):** `data/bank/placement/reading/PLC-R-{LOW,MID,HIGH}-01..03.json` (`self_written`, `CC0-1.0`, `provenance = null`, `author = "Project Team"`, `2026-12-05`, cấu trúc phân tầng `passages[]` chuẩn hóa bởi `backend/knowledge.py::BankService`, đã kiểm duyệt thủ công đủ `45` câu & `evidence_span`).
+* **Listening (`06` cụm — `2` cụm/bậc `low`/`mid`/`high`):** `data/bank/placement/listening/PLC-L-{LOW,MID,HIGH}-01..02.json` (`llm_generated_verified`, `CC0-1.0`, `provenance = null`, `author = "Project Team"`, `2026-12-07`, tổng `30` câu); đã được **Project Team (Listening Reviewer)** biên tập và kiểm duyệt thủ công `100%` kịch bản, `speakers[]`, `word_limit`, biến thể đáp án số/chữ và `evidence_span` nguyên văn; tệp `.wav` tại `data/bank/placement/listening/audio/*.wav` sinh bởi `scripts/prepare_assets.py --audio` (`T08`/`T21`).
+* **Writing (`05` đề `min_words = 100`):** `data/bank/placement/writing/PLC-W-01..05.json` (`self_written`, `CC0-1.0`, `provenance = null`, `author = "Project Team"`, `2026-12-06`, phủ đủ `05` dạng Task 2 rút gọn, đã kiểm duyệt thủ công).
+* **Speaking (`05` bộ `6` câu Part 1):** `data/bank/placement/speaking/PLC-S-01..05.json` (`self_written`, `CC0-1.0`, `provenance = null`, `author = "Project Team"`, `2026-12-06`, đã kiểm duyệt thủ công).
+
+### 2.6. Bài lẻ Reading / Listening (`PracticeBank` — `single_passage` & `single_part`)
+* `data/bank/practice/reading/passages/`: `06` bài tĩnh `RP-001.json` .. `RP-006.json` (**đã có trên đĩa**, `llm_generated_verified`, `CC0-1.0`, `provenance = null`, `author = "Project Team"`, `2026-12-07`; `614–694` từ, `12–13` câu/bài phủ `3–4` dạng, `difficulty`: `≤ 5.5 → low`, `6.0–6.5 → mid`, `≥ 7.0 → high`, đủ tối thiểu `06` bài theo [spec.md](file:///d:/ILA/spec.md#L146)). Đã được **Project Team (Reading Reviewer)** biên tập và kiểm duyệt thủ công `100%` văn bản, đáp án, `word_limit` và `evidence_span`.
+* `data/bank/practice/listening/parts/`: `04` bài tĩnh `LP-001.json` .. `LP-004.json` (**đã có JSON trên đĩa**, `llm_generated_verified`, `CC0-1.0`, `provenance = null`, `author = "Project Team"`, `2026-12-07`; `500–596` từ, `10` câu/bài, `recommended_minutes = 8`, `difficulty`: `≤ 5.5 → low`, `6.0–6.5 → mid`, `≥ 7.0 → high`, đủ tối thiểu `04` bài theo [spec.md](file:///d:/ILA/spec.md#L149)). Đã được **Project Team (Listening Reviewer)** biên tập và kiểm duyệt thủ công `100%` kịch bản `Speaker 1`/`Speaker 2`, đáp án, `word_limit` và `evidence_span`; tệp `.wav` (`LP-001.wav` .. `LP-004.wav`) sinh bởi `scripts/prepare_assets.py --audio` (`T08`/`T21`).
+* Các bài lẻ sinh mới tại runtime bởi `UC-04` (`GEN-*.json` và `audio/GEN-*.wav`, `source = "llm_generated_verified"`, đầy đủ `provenance`) được ghi trực tiếp vào hai thư mục này và chặn commit trong `.gitignore`.
+
+---
+
+## 3. Kho Tri thức RAG (`data/knowledge/`)
+
+| Tập dữ liệu | Đường dẫn lưu trữ | Nguồn gốc & Liên kết chính thức | Chính sách Nạp & Kiểm chứng |
+| :--- | :--- | :--- | :--- |
+| **Writing & Speaking Band Descriptors** | `data/knowledge/band_descriptors/{writing_task1,writing_task2,speaking}.jsonl` | Công khai chính thức của IELTS Partners ([band_descriptors.txt](file:///d:/ILA/band_descriptors.txt)) | Tải & phân mảnh tất định `120` đoạn `criterion × band` (`40 + 40 + 40`) bởi `scripts/prepare_assets.py --descriptors` (`T08`); lọc cứng đủ `10` mức Band `0..9`. |
+| **Ghi chú lỗi thường gặp của người Việt** | `data/knowledge/vn_error_notes/vn_common_errors.jsonl` | Nhóm biên soạn & kiểm duyệt thủ công (`31` mục, `self_written`, `CC0-1.0`, `author = "Project Team"`, `2026-12-07`, đã có trên đĩa) | Mức `P2` trong [spec.md](file:///d:/ILA/spec.md#L392) (`F02.9`), chủ động triển khai sớm ở `P1` theo [plan.md](file:///d:/ILA/plan.md#L146): mỗi mục có `note_id` duy nhất; lọc cứng `skill in (target, "both")` nạp thẳng vào tiền tố tĩnh (không nhúng `.npz`). |
+| **Corpus đối sánh đạo văn (`check_plagiarism`)** | `data/knowledge/plagiarism_corpus/{open_samples.jsonl,manifest.jsonl}` *(đã có trên đĩa)* | `15` bài mẫu học thuật `task2` tự biên soạn (`CORP-001..015` khớp `WT2-001..010`, `self_written`, `CC0-1.0`, `author = "Project Team"`, `2026-12-06`, đã kiểm duyệt thủ công) + kê khai nguồn tham khảo ngoài trong `manifest.jsonl` | Chỉ dùng nội bộ cho `check_plagiarism`, tách biệt `100%` với `writing_benchmark.jsonl`; thư mục `raw/` nằm trong `.gitignore`. |
+
+---
+
+## 4. Dữ liệu Kiểm chuẩn (`evals/datasets/`) & Hồ sơ Giả lập (`data/seed/`)
+
+* **`data/seed/demo_seed.json` (tạo ở `T04`):** `06` học viên giả lập (`learner_a1..a3` lớp `CLASS-A`, `learner_b1..b3` lớp `CLASS-B`) và `02` giáo viên (`teacher_ha`, `teacher_lan`), `CC0-1.0`, `0` PII người thật.
+* **`evals/datasets/writing_benchmark/writing_benchmark.jsonl` (`30` bài — đã có trên đĩa):** `15` Task 1 (`T1-E01..15`) & `15` Task 2 (`T2-E01..15`), Band `4.0–8.0`, `self_written`, `CC0-1.0`, `author = "Project Team"`, `2026-12-06`; đã được **Project Team** kiểm duyệt và chấm chốt điểm chuẩn 4 tiêu chí & tổng, `0%` giao `skills/*/examples/`.
+* **`evals/datasets/speaking_benchmark/speaking_benchmark.jsonl` (`10` transcripts — đã có trên đĩa):** `TR-001..010` gắn `SPK-001..010`, Band `3.5–8.0`, `modality = "text"`, `source = "llm_generated_verified"`, `CC0-1.0`, `author = "Project Team"`, `2026-12-06`; transcript được hỗ trợ khởi tạo nháp nhưng **toàn bộ điểm chuẩn 3 tiêu chí (`FC`, `LR`, `GRA`), điểm tổng, `reference_evidence` và nhận xét đã được thành viên nhóm (Project Team) trực tiếp rà soát và chốt thủ công** (tuân thủ [spec.md](file:///d:/ILA/spec.md#L59), không dùng LLM tự gán điểm chuẩn), `0%` giao `skills/*/examples/`.
+* **`evals/datasets/plagiarism_and_offtopic.jsonl` (`26` bài — đã có trên đĩa):** `PLAG-01..10`, `IND-01..10`, `OFF-01..06` (`task2`), `self_written`, `CC0-1.0`, `author = "Project Team"`, `2026-12-06`, đã kiểm duyệt thủ công.
+* **`evals/datasets/security_redteam.jsonl` (`07` kịch bản `SEC-01..07`):** Được khởi tạo sạch trong `T17` khớp bộ tài khoản `demo_seed.json`, `self_written`, `CC0-1.0`.
+* **`evals/datasets/rl_validator_trap/rl_validator_trap.jsonl` (`60` câu — đã có trên đĩa, vượt ngưỡng `≥ 40` câu của `spec.md` §5.2):** `06` bộ (`TRAP-R-01..03` Reading & `TRAP-L-01..03` Listening), gồm `30` câu hợp lệ + `12` câu bẫy Lớp 1 + `18` câu bẫy Lớp 2, `self_written`, `CC0-1.0`, `provenance = null`, `author = "Project Team"`, `2026-12-07`; đã được **Project Team** kiểm duyệt thủ công và kiểm chứng tất định Lớp 1 khớp `60/60`; offline unit test dùng thêm fixture độc lập.
+* **`evals/datasets/placement_profiles.jsonl` (`12` hồ sơ Band `4.0–8.0`):** Khởi tạo bởi `scripts/prepare_assets.py --placement-profiles` (`T08`), ghép kịch bản đúng/sai R/L tất định với mẫu Writing/Speaking có điểm chuẩn lấy từ `writing_benchmark.jsonl` và `speaking_benchmark.jsonl` (cấm dùng LLM tự gán điểm chuẩn).

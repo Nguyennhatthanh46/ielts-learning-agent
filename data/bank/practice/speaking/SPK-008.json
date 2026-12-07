@@ -1,0 +1,43 @@
+{
+  "item_id": "SPK-008",
+  "bank_partition": "practice",
+  "skill": "speaking",
+  "question_type": "full_3part",
+  "topic": "teamwork",
+  "target_band": 6.5,
+  "difficulty": "mid",
+  "recommended_minutes": 15,
+  "source": "llm_generated_verified",
+  "license": "CC0-1.0",
+  "author": "Project Team",
+  "created_at": "2026-12-06",
+  "provenance": null,
+  "content": {
+    "part1_questions": [
+      "Where at home do you like to spend a quiet afternoon?",
+      "What do you usually do to make a visitor feel at home?",
+      "What is a typical breakfast for you?",
+      "Do you enjoy taking your time over breakfast?",
+      "What animals do you often see near your home?",
+      "Is there an animal you enjoy watching?"
+    ],
+    "part2_cue_card": {
+      "topic": "Describe an occasion when you shared a difficult task with someone.",
+      "bullets": [
+        "what you needed to get done",
+        "how you divided the work",
+        "what happened when you put the pieces together",
+        "explain why the arrangement worked well or could have worked better"
+      ],
+      "follow_up_question": "Would you work with that person again?"
+    },
+    "part3_seed_questions": [
+      "How can a team tell whether its workload is shared fairly?",
+      "When is it helpful for two people to check each other's work?",
+      "Why do some contributions to a project receive less attention than others?",
+      "How should a team handle a change when some members have already finished their part?",
+      "What might be gained or lost if each member of a team received the same reward?"
+    ]
+  },
+  "answer_key": null
+}
