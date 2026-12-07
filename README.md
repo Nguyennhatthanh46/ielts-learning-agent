@@ -150,10 +150,10 @@ Chi tiết ánh xạ tệp nguồn và DAG công việc xem tại [docs/team_rol
 | Thành viên | Use Cases | Mảng chính |
 | :--- | :--- | :--- |
 | **Lê Thiện** | `UC-02`, `UC-10` | `llm.py`, `security.py`, `uc02_writing.py`, `uc10_report_review.py`, `TeacherPage.tsx`, bàn giao (`T21`) |
-| **Nguyễn Phước Thiện** | `UC-03`, `UC-04` | `knowledge.py`, `prepare_assets.py`, `skills/`, `uc03_speaking.py`, `uc04_reading_listening.py`, R/L & Speaking UI |
-| **Nguyễn Nhật Thành** | `UC-01` | `config.py`, `harness.py` (Gateway/Tracer/Assistant), `uc01_placement.py`, `app.py`, `PlacementPage.tsx`, `evals/` |
+| **Nguyễn Phước Thiện** | `UC-03`, `UC-04` | `knowledge.py`, `prepare_assets.py`, `uc03_speaking.py`, `uc04_reading_listening.py`, R/L & Speaking UI |
+| **Nguyễn Nhật Thành** | `UC-01` | `config.py`, `uc01_placement.py`, `app.py`, `PlacementPage.tsx`, `evals/` |
 | **Trần Khôi Nguyên** | `UC-05` | `schemas.py`, `db.py` (SQLite/Triggers/Seed/Retention), `uc05_memory_plan.py`, `PlanProgressPage.tsx` |
-| **Hồ Văn Thành** | `UC-07` | `deterministic.py` ↔ `textParity.ts`, `uc07_council.py`, Frontend Lead (`components.tsx`, `api.ts`, `WritingPage.tsx`) |
+| **Hồ Văn Thành** | `UC-07` | `deterministic.py` ↔ `textParity.ts`, `skills/`, `harness.py` (Gateway/Tracer/Assistant), `uc07_council.py`, Frontend Lead (`components.tsx`, `api.ts`, `WritingPage.tsx`) |
 
 ---
 

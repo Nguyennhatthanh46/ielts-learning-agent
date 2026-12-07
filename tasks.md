@@ -18,9 +18,9 @@
 | `T06` | Gemini Client, Embed 768, TTS & `FakeLLMClient` (`llm.py`) | P2 | Lê Thiện | `T02` | `[ ]` | — |
 | `T07` | Ngân hàng đề & Kho tri thức `.npz` (`knowledge.py`) | P2 | Nguyễn Phước Thiện *(+ Lê Thiện)* | `T03`, `T05`, `T06` | `[ ]` | — |
 | `T08` | CLI chuẩn bị tài nguyên (`scripts/prepare_assets.py`) | P2 | Nguyễn Phước Thiện | `T04`, `T07` | `[ ]` | — |
-| `T09` | 04 Kỹ năng tái sử dụng (`skills/*`) | P2 | Nguyễn Phước Thiện *(+ Lê Thiện, Khôi Nguyên)* | `T01` | `[ ]` | — |
-| `T10a` | Lõi Harness: `ToolGateway`, `LoopDetector`, `RunTracer`, `AttemptService` | P2 | Nguyễn Nhật Thành | `T05`, `T07`, `T09` | `[ ]` | — |
-| `T10b` | Trợ lý Hội thoại `AssistantAgent` (`harness.py`) | P2 | Nguyễn Nhật Thành | `T10a` | `[ ]` | — |
+| `T09` | 04 Kỹ năng tái sử dụng (`skills/*`) | P2 | Hồ Văn Thành *(+ Phước Thiện, Lê Thiện, Khôi Nguyên)* | `T01` | `[ ]` | — |
+| `T10a` | Lõi Harness: `ToolGateway`, `LoopDetector`, `RunTracer`, `AttemptService` | P2 | Hồ Văn Thành | `T05`, `T07`, `T09` | `[ ]` | — |
+| `T10b` | Trợ lý Hội thoại `AssistantAgent` (`harness.py`) | P2 | Hồ Văn Thành | `T10a` | `[ ]` | — |
 | `T11` | `UC-05` Bộ nhớ điểm yếu & Kế hoạch học (`uc05_memory_plan.py`) | P3 | Trần Khôi Nguyên | `T10a` | `[ ]` | — |
 | `T12` | `UC-02` Chấm Writing chuẩn & Hậu kiểm dùng chung (`uc02_writing.py`) | P3 | Lê Thiện | `T11` | `[ ]` | — |
 | `T13` | `UC-07` Hội đồng song song & Moderator (`uc07_council.py`) | P3 | Hồ Văn Thành | `T12` | `[ ]` | — |
@@ -39,7 +39,7 @@
 | `T20` | Khung Đánh giá Tự động & Hồi quy (`evals/metrics.py`, `evals/run_all.py`) | P5 | Nguyễn Nhật Thành | `T08`, `T17` | `[ ]` | — |
 | `T21` | Live Smoke, Evals Live, Tài liệu & Bàn giao (`README`, `AGENTS`, `traces/`) | P5 | Lê Thiện *(+ cả nhóm)* | `T19a`..`T19f`, `T20` | `[ ]` | — |
 
-*(Nhánh chạy song song không xung đột: `{T03, T04, T06, T09}` sau `T02`; `{T10b, T11}` sau `T10a`; `{T12→T13, T14, T15a, T15b, T16}` sau `T11`; `T18` song song toàn bộ P2–P3 sau `T03`; `T19a..T19f` song song sau `T17` & `T18`.)*
+*(Nhánh chạy song song không xung đột: `{T03, T04, T06, T09}` sau `T02`; `{T10b, T11, T18}` sau `T10a` — ưu tiên `T09→T10a` mở khóa `T11` trước `T18`; `{T12→T13, T14, T15a, T15b, T16}` sau `T11`; `T19a..T19f` song song sau `T17` & `T18`.)*
 
 ---
 
@@ -203,7 +203,7 @@ Mọi bài kiểm thử (`tests/`) và mã nguồn (`backend/`, `frontend/`) tu�
 * **Tiêu chí hoàn thành (`DoD`):** `pytest tests/unit/test_prepare_assets.py` xanh (chạy offline với `FakeLLMClient` và fixture PDF/text mẫu trên `tmp_path`); chạy thành công `--descriptors` (đủ đúng `120` đoạn) và `--placement-profiles` (`12` hồ sơ hợp lệ, `0%` giao `skills/*/examples/`).
 
 ### `T09` — 04 Kỹ năng Tái sử dụng (`skills/`)
-* **Phụ trách:** Nguyễn Phước Thiện *(phối hợp Lê Thiện: `writing-assessment`, Trần Khôi Nguyên: `study-plan`)* | **Phụ thuộc:** `T01`
+* **Phụ trách:** Hồ Văn Thành *(phối hợp Nguyễn Phước Thiện: `reading-item-generation`/`speaking-examiner`, Lê Thiện: `writing-assessment`, Trần Khôi Nguyên: `study-plan`)* | **Phụ thuộc:** `T01`
 * **Tệp tạo/sửa:** `skills/{writing-assessment,reading-item-generation,speaking-examiner,study-plan}/{SKILL.md,references/*,examples/*}`, `tests/contract/test_skills.py`.
 * **Yêu cầu kỹ thuật:**
   * Đủ `04` kỹ năng chuẩn `P1` ([spec.md](file:///d:/ILA/spec.md#L218-L227)): viết hoàn toàn bằng **tiếng Anh**.
@@ -213,7 +213,7 @@ Mọi bài kiểm thử (`tests/`) và mã nguồn (`backend/`, `frontend/`) tu�
 * **Tiêu chí hoàn thành (`DoD`):** `pytest tests/contract/test_skills.py` xanh — kiểm tra YAML frontmatter, số bước `5–8`, có `Final Check`, và `0%` overlap văn bản với `evals/datasets/`.
 
 ### `T10a` — Lõi Harness (`backend/harness.py` — Phần 1: Gateway, Tracer & Verifiers)
-* **Phụ trách:** Nguyễn Nhật Thành | **Phụ thuộc:** `T05`, `T07`, `T09`
+* **Phụ trách:** Hồ Văn Thành | **Phụ thuộc:** `T05`, `T07`, `T09`
 * **Tệp tạo/sửa:** `backend/harness.py`, `tests/contract/test_tool_gateway.py`, `tests/unit/test_harness.py`.
 * **Yêu cầu kỹ thuật:**
   * `ToolGateway` (theo **Hợp đồng C**): đăng ký & cưỡng chế RBAC/khóa nghiệp vụ cho đủ `15` công cụ `P1` ([plan.md](file:///d:/ILA/plan.md#L206-L209)), trả phong bì `ToolResult`; cài sẵn các tool DB/Bank/Calc (`retrieve_descriptors`, `check_plagiarism`, `bank_*`, `count_words`, `compute_band`, `save_attempt`, `submit_section`, `tts_speak`) và nhận đăng ký handler từ `T11`/`T16` (`memory_*`, `query_progress_report`, `publish_report`) qua `register()`.
@@ -225,7 +225,7 @@ Mọi bài kiểm thử (`tests/`) và mã nguồn (`backend/`, `frontend/`) tu�
 * **Tiêu chí hoàn thành (`DoD`):** `pytest tests/contract/test_tool_gateway.py tests/unit/test_harness.py` xanh — chứng minh chặn `memory_write` ngoài `uc05_extractor`, chặn `tts_speak` từ LLM, `submit_section`/`memory_delete` đòi `confirmed=True`, `LoopDetector` dừng ở lần lặp thứ 3, `RunTracer` đọc RAM khi đang chạy & ghi 1 lần khi xong, redact `UC-07` còn `comment`/`corrections`.
 
 ### `T10b` — Trợ lý Hội thoại `AssistantAgent` (`backend/harness.py` — Phần 2)
-* **Phụ trách:** Nguyễn Nhật Thành | **Phụ thuộc:** `T10a`
+* **Phụ trách:** Hồ Văn Thành | **Phụ thuộc:** `T10a`
 * **Tệp tạo/sửa:** `backend/harness.py`, `tests/unit/test_assistant_agent.py`.
 * **Yêu cầu kỹ thuật:**
   * `AssistantAgent`: vòng ReAct tối đa `5` bước (`call_key="assistant_chat"`), chỉ cấp `4` tool đọc (`bank_search`, `bank_get_item`, `memory_read`, `query_progress_report`).
