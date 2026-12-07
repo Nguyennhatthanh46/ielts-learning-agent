@@ -1,41 +1,37 @@
 # IELTS Learning Agent (ILA)
 
-Hệ thống tự luyện **IELTS Academic** 4 kỹ năng xây dựng theo nguyên lý **`Agent = Model + Harness`** (đồ án môn học **SE373 — Agentic AI**, phạm vi `P1`, chạy local đơn tiến trình, Zero-Docker).
+ILA là ứng dụng tự luyện IELTS Academic 4 kỹ năng cho đồ án môn SE373 (Agentic AI), phạm vi `P1`. Dự án kết hợp mô hình ngôn ngữ với lớp kiểm soát viết bằng code (theo hướng `Agent = Model + Harness`) và chạy trực tiếp trên máy cá nhân trong một tiến trình duy nhất, không cần Docker.
 
-> **Giới hạn & Minh bạch:** Mọi điểm AI đều là *điểm ước lượng phục vụ luyện tập, không thay thế điểm thi IELTS chính thức* (trừ bài đã được giáo viên thẩm định sang `teacher_verified`). Hệ thống dùng xác thực demo qua header `X-Demo-User` với hồ sơ học viên giả lập (`0` PII người thật).
+> Lưu ý: Điểm do AI chấm chỉ mang tính tham khảo để luyện tập, không thay thế điểm thi IELTS chính thức (trừ bài đã được giáo viên xác nhận sang trạng thái `teacher_verified`). Ứng dụng dùng cơ chế đăng nhập mẫu qua header `X-Demo-User` với hồ sơ học viên giả lập, không chứa thông tin cá nhân thật.
 
----
+## Tính năng chính (`P1`)
 
-## 1. Phạm vi chức năng (`P1`)
-
-| Mã | Use Case | Cơ chế điều phối |
+| Mã | Chức năng | Cách xử lý |
 | :-: | :--- | :--- |
-| **UC-01** | Kiểm tra đầu vào thích ứng 4 kỹ năng (`Anchor-Shift`, `≤ 30` câu R/L) | Explicit Python FSM (`placement_sessions`) |
-| **UC-02** | Chấm Writing Task 1 / Task 2 theo Band Descriptors + `vn_error_notes` + dẫn chứng `[start_char, end_char]` | Explicit Python Pipeline + `BoundedSelfCorrection (≤ 2)` |
-| **UC-03** | Speaking Mock Test 3 phần (văn bản, `Pronunciation = not_assessed`), câu hỏi đào sâu Part 3 | Stateful Turn-by-Turn Workflow (`speaking_sessions`) |
-| **UC-04** | Sinh đề lẻ R/L kiểm chứng 2 lớp (Rule + Blind Solver) kèm TTS audio & chấm R/L tất định (`single` / `full_test` 40 câu) | Pure Python Loop (`≤ 3` lượt) + Deterministic Grader |
-| **UC-05** | Bộ nhớ điểm yếu dài hạn có bằng chứng (`active → improving → resolved`) & Kế hoạch học tuần (`≥ 70%` Top-3) | Event-Driven Workflow + HITL Approval |
-| **UC-07** | Hội đồng 2 giám khảo độc lập (*Holistic* vs *Analytic*) & Moderator phân xử | `ThreadPoolExecutor(max_workers=2)` + Deterministic Routing |
-| **UC-10** | Báo cáo tiến độ tuần, hàng đợi Giáo viên duyệt điểm (`Approve`/`Override`/`Reject`) & báo cáo lớp | `LangGraph` `StateGraph` + `SqliteSaver` (`interrupt`/`resume`) |
-| **Chat** | Trợ lý hội thoại hỏi đáp tiến độ, điểm yếu, kho đề trong phạm vi RBAC | Stateless Bounded ReAct (`max_iterations = 5`, 4 read-only tools) |
+| `UC-01` | Kiểm tra đầu vào thích ứng 4 kỹ năng (điều chỉnh độ khó theo `Anchor-Shift`, tối đa 30 câu Reading/Listening) | Máy trạng thái viết bằng Python (`placement_sessions`) |
+| `UC-02` | Chấm Writing Task 1 và Task 2 theo Band Descriptors, kèm ghi chú lỗi phổ biến của người Việt (`vn_error_notes`) và vị trí trích dẫn `[start_char, end_char]` | Quy trình xử lý tuần tự bằng Python, tự kiểm tra và sửa tối đa 2 lần |
+| `UC-03` | Thi thử Speaking 3 phần qua văn bản (không chấm phát âm, `Pronunciation = not_assessed`), có câu hỏi đào sâu ở Part 3 | Luồng hội thoại lưu trạng thái theo từng lượt (`speaking_sessions`) |
+| `UC-04` | Tạo đề lẻ Reading/Listening có kiểm tra 2 bước (kiểm tra quy tắc và giải thử độc lập), kèm giọng đọc TTS và chấm đáp án cố định cho bài lẻ (`single`) lẫn đề đủ 40 câu (`full_test`) | Vòng lặp Python (tạo lại tối đa 3 lần) kết hợp bộ chấm tự động cố định |
+| `UC-05` | Theo dõi điểm yếu dài hạn có dẫn chứng (chuyển từ `active` sang `improving` rồi `resolved`) và lập kế hoạch học tuần (dành ít nhất 70% thời lượng cho 3 điểm yếu lớn nhất) | Xử lý theo sự kiện và chờ người học duyệt kế hoạch |
+| `UC-07` | Hội đồng 2 giám khảo chấm độc lập (một chấm tổng thể, một chấm chi tiết) và trọng tài phân xử khi lệch điểm | Chạy song song qua `ThreadPoolExecutor(max_workers=2)` với luật chuyển tiếp cố định |
+| `UC-10` | Báo cáo tiến độ tuần, hàng đợi để giáo viên duyệt điểm (`Approve`, `Override`, `Reject`) và báo cáo lớp | `LangGraph` `StateGraph` cùng `SqliteSaver` hỗ trợ tạm dừng (`interrupt`) và tiếp tục (`resume`) |
+| `Chat` | Trợ lý hỏi đáp về tiến độ, điểm yếu và kho đề theo đúng quyền người dùng | Vòng lặp suy luận tối đa 5 bước (`max_iterations = 5`) với 4 công cụ chỉ đọc |
 
----
+## Kiến trúc và công nghệ
 
-## 2. Kiến trúc & Tech Stack
+Để hạn chế việc AI tính sai số liệu hoặc truy cập vượt quyền, dự án tách phần tính toán và kiểm soát ra khỏi mô hình ngôn ngữ (lớp Harness) theo ba nhóm việc:
 
-Ba ranh giới kiểm soát cứng nằm ở **Harness** (không giao cho LLM):
-1. **Tính toán & kiểm chứng tất định:** `backend/deterministic.py` ↔ `frontend/src/textParity.ts` (đếm từ, làm tròn IELTS `Decimal`, chấm R/L, định vị chỉ số Unicode `[start_char, end_char]`, kiểm tra giờ học và đối khớp số liệu báo cáo).
-2. **Quyền hạn & công cụ:** Mọi truy cập đi qua `ToolGateway` (`15` công cụ `P1`), `ActorContext` nạp trực tiếp từ SQLite mỗi request, khóa 3 chiều `answer_key` / script Listening, bảng `audit_logs` bất biến bằng SQLite Triggers.
-3. **Cách ly & tự phục hồi:** Đầu vào người học bọc `Nonce-XML` (`<untrusted_input_{nonce}>`, không lệch offset); vòng tự sửa tối đa `02` lần; ẩn danh hóa trace trước khi ghi.
+1. Tính toán và đối chiếu cố định: việc đếm từ, làm tròn điểm IELTS bằng `Decimal`, chấm bài Reading/Listening, khớp vị trí trích dẫn `[start_char, end_char]` theo chuẩn Unicode, kiểm tra tổng giờ học và đối chiếu số liệu báo cáo đều chạy bằng code trong `backend/deterministic.py` và đồng bộ với `frontend/src/textParity.ts`.
+2. Phân quyền và ghi nhật ký: mọi thao tác đều đi qua `ToolGateway` (15 công cụ ở phạm vi `P1`). Quyền của người dùng (`ActorContext`) được đọc lại từ SQLite trên từng yêu cầu. Đáp án (`answer_key`) và lời thoại bài nghe được khóa 3 chiều để không bị lộ ra ngoài, còn bảng `audit_logs` được bảo vệ bằng SQLite Triggers để chỉ ghi thêm, không sửa hay xóa được.
+3. Bảo vệ đầu vào và tự sửa lỗi: bài làm của người học được bọc trong thẻ XML có mã ngẫu nhiên (`<untrusted_input_{nonce}>`, giữ nguyên vị trí ký tự) để tránh bị chèn lệnh ẩn. Khi AI trả kết quả sai định dạng, hệ thống chỉ cho tự sửa tối đa 2 lần và luôn lọc bỏ thông tin nhạy cảm trước khi lưu nhật ký chạy.
 
-**Stack:**
-* **Backend:** Python `3.11+`, FastAPI (sync `def` routes), Pydantic v2, SQLAlchemy `2.0`, SQLite WAL (`ila.db` + `uc10_checkpoints.db`), LangGraph + `SqliteSaver`, `google-genai>=2.25.0`, `numpy` (`.npz` RAM vector index).
-* **Frontend:** Node `20+`, React `18`, TypeScript, Vite, Tailwind CSS, Vitest.
-* **Gemini Models (mặc định trong [.env.example](.env.example)):** `gemini-3.5-flash-lite` (`TIER_1`), `gemini-3.8-flash` (`TIER_2`), `gemini-embedding-2` (`dim=768`), `gemini-3.8-flash-lite-tts` (TTS).
+Công nghệ sử dụng:
 
----
+* Backend: Python `3.11+`, FastAPI (các route `def` đồng bộ), Pydantic v2, SQLAlchemy `2.0`, SQLite chế độ WAL (`ila.db` và `uc10_checkpoints.db`), LangGraph cùng `SqliteSaver`, `google-genai>=2.25.0`, `numpy` (lưu chỉ mục vector trên RAM bằng file `.npz`).
+* Frontend: Node `20+`, React `18`, TypeScript, Vite, Tailwind CSS, Vitest.
+* Các model Gemini mặc định (khai báo trong [.env.example](.env.example)): `gemini-3.5-flash-lite` (`TIER_1`), `gemini-3.8-flash` (`TIER_2`), `gemini-embedding-2` (`dim=768`), `gemini-3.8-flash-lite-tts` (TTS).
 
-## 3. Cấu trúc kho mã nguồn
+## Cấu trúc mã nguồn
 
 ```text
 .
@@ -68,22 +64,19 @@ Ba ranh giới kiểm soát cứng nằm ở **Harness** (không giao cho LLM):
 └── docs/                     # architecture.md, data_sources.md, team_roles.md, testing_workflow.md
 ```
 
----
+## Cài đặt và chạy thử
 
-## 4. Cài đặt & Vận hành
+### Yêu cầu môi trường
+* Python `3.11+` và Node.js `20+`.
+* Google `GEMINI_API_KEY`: chỉ cần khi bạn chạy ứng dụng thật, tạo file nghe và chỉ mục tìm kiếm, hoặc chạy kiểm thử gọi API (`live_api`, `--live`). Toàn bộ kiểm thử offline đều dùng `FakeLLMClient` nên không tốn lượt gọi API.
 
-### Yêu cầu
-* Python `3.11+`, Node.js `20+`
-* Google `GEMINI_API_KEY` (chỉ bắt buộc khi chạy live app, tạo audio/index hoặc chạy `live_api` / `--live` evals; toàn bộ unit/integration tests offline dùng `FakeLLMClient`, `0` quota).
-
-### Bước 1 — Cấu hình biến môi trường
+### Bước 1: Tạo file cấu hình
 ```powershell
 Copy-Item .env.example .env   # Linux/macOS: cp .env.example .env
 ```
-Điền `GEMINI_API_KEY` vào `.env`. Các biến định tuyến model giữ nguyên theo [.env.example](.env.example):
-`TIER_1_MODEL_ID`, `TIER_2_MODEL_ID`, `EMBEDDING_MODEL_ID`, `EMBEDDING_DIM`, `TTS_MODEL_ID`.
+Mở `.env` và điền `GEMINI_API_KEY`. Các biến chọn model (`TIER_1_MODEL_ID`, `TIER_2_MODEL_ID`, `EMBEDDING_MODEL_ID`, `EMBEDDING_DIM`, `TTS_MODEL_ID`) giữ nguyên theo [.env.example](.env.example).
 
-### Bước 2 — Cài đặt Backend & chuẩn bị tài nguyên
+### Bước 2: Cài backend và chuẩn bị dữ liệu
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1    # Linux/macOS: source .venv/bin/activate
@@ -93,7 +86,7 @@ pip install -e .
 python scripts/prepare_assets.py --descriptors --audio --index --placement-profiles
 ```
 
-### Bước 3 — Khởi chạy ứng dụng
+### Bước 3: Chạy ứng dụng
 ```powershell
 # Terminal 1 — Backend API (http://127.0.0.1:8000)
 uvicorn backend.app:app --reload
@@ -104,13 +97,14 @@ cd frontend
 npm install
 npm run dev
 ```
-* **Tài khoản demo** (tự seed lúc khởi động từ `data/seed/demo_seed.json`, chuyển vai trò trên thanh `TopBar`):
-  * Học viên: `learner_a1`..`learner_a3` (`CLASS-A`), `learner_b1`..`learner_b3` (`CLASS-B`).
-  * Giáo viên: `teacher_ha` (`CLASS-A`), `teacher_lan` (`CLASS-B`).
 
----
+Khi khởi động, backend tự nạp sẵn các tài khoản mẫu từ `data/seed/demo_seed.json`. Bạn có thể đổi vai trò trực tiếp trên thanh `TopBar`:
+* Học viên: `learner_a1`..`learner_a3` (`CLASS-A`), `learner_b1`..`learner_b3` (`CLASS-B`).
+* Giáo viên: `teacher_ha` (`CLASS-A`), `teacher_lan` (`CLASS-B`).
 
-## 5. Kiểm thử & Đánh giá (`Tests & Evals`)
+## Kiểm thử và đánh giá
+
+Bạn có thể chạy bộ kiểm thử backend offline mà không cần API key, hoặc chạy thêm kiểm thử gọi Gemini thật, kiểm tra frontend và bộ đánh giá so sánh giữa bản gốc (`v1`) với bản có lớp kiểm soát (`v2`).
 
 ```powershell
 # 1. Toàn bộ test Backend offline (0 API quota, dùng FakeLLMClient + SQLite tmp_path)
@@ -127,42 +121,36 @@ python -m evals.run_all --version v2 --compare v1 --output-dir evals/reports --m
 python -m evals.run_all --version v2 --compare v1 --output-dir evals/reports --live
 ```
 
----
+## Nguồn dữ liệu và giấy phép
 
-## 6. Nguồn dữ liệu & Giấy phép
+Toàn bộ đề luyện tập và tài liệu đều do nhóm tự viết, tạo bằng AI rồi kiểm duyệt thủ công, hoặc lấy từ nguồn mở hợp lệ (không dùng đề thương mại hay đề rò rỉ). Khi khởi động, `backend/knowledge.py` sẽ từ chối nạp bất kỳ mục nào thiếu trường `source` hoặc `license`. Xem chi tiết nguồn gốc và người duyệt tại [docs/data_sources.md](docs/data_sources.md).
 
-Mọi học liệu đều là dữ liệu tự biên soạn, dữ liệu sinh đã qua kiểm duyệt thủ công hoặc nguồn mở hợp lệ (`0%` đề thương mại/rò rỉ). Startup Gate (`backend/knowledge.py`) từ chối nạp mọi mục thiếu `source` hoặc `license`. Chi tiết người duyệt và provenance xem tại [docs/data_sources.md](docs/data_sources.md).
-
-| Tập dữ liệu | Vị trí | Quy mô | Nguồn & Giấy phép |
+| Tập dữ liệu | Vị trí | Quy mô | Nguồn và giấy phép |
 | :--- | :--- | :--- | :--- |
-| **PlacementBank** (`UC-01`) | `data/bank/placement/` | `9` R, `6` L, `5` W, `5` S | `self_written` / `llm_generated_verified` · `CC0-1.0` |
-| **PracticeBank** (`UC-02..07`) | `data/bank/practice/` | `R001` & `L001` (40 câu), `10` WT1 (+ CSV/PNG), `10` WT2, `10` Speaking, `6` R passages, `4` L parts | `self_written` / `llm_generated_verified` · `CC0-1.0` |
-| **Band Descriptors** | `data/knowledge/band_descriptors/` | `120` đoạn `criterion × band` (`40` WT1, `40` WT2, `40` Speaking) | PDF công khai IELTS Partners ([band_descriptors.txt](band_descriptors.txt)), nạp qua `--descriptors` |
-| **Lỗi người Việt & Đạo văn** | `data/knowledge/{vn_error_notes,plagiarism_corpus}/` | `31` ghi chú lỗi VN (`vn_common_errors.jsonl`), `15` bài mẫu đạo văn | `self_written` · `CC0-1.0` |
-| **Eval Datasets & Seed** | `evals/datasets/`, `data/seed/demo_seed.json` | `30` Writing, `10` Speaking, `26` plagiarism/off-topic, `≥ 40` R/L trap, `12` placement profiles, `7` red-team (`SEC-01..07`), `8` tài khoản demo | `self_written` / `llm_generated_verified` · `CC0-1.0` · `0` PII |
+| PlacementBank (`UC-01`) | `data/bank/placement/` | 9 bài Reading, 6 Listening, 5 Writing, 5 Speaking | `self_written` / `llm_generated_verified`, `CC0-1.0` |
+| PracticeBank (`UC-02` đến `UC-07`) | `data/bank/practice/` | `R001` và `L001` (40 câu), 10 WT1 (kèm CSV/PNG), 10 WT2, 10 Speaking, 6 bài Reading, 4 phần Listening | `self_written` / `llm_generated_verified`, `CC0-1.0` |
+| Band Descriptors | `data/knowledge/band_descriptors/` | 120 đoạn theo tiêu chí và band điểm (40 WT1, 40 WT2, 40 Speaking) | PDF công khai IELTS Partners ([band_descriptors.txt](band_descriptors.txt)), nạp qua `--descriptors` |
+| Lỗi người Việt và dữ liệu đạo văn | `data/knowledge/{vn_error_notes,plagiarism_corpus}/` | 31 ghi chú lỗi người Việt (`vn_common_errors.jsonl`), 15 bài mẫu đạo văn | `self_written`, `CC0-1.0` |
+| Bộ dữ liệu đánh giá và dữ liệu mẫu | `evals/datasets/`, `data/seed/demo_seed.json` | 30 Writing, 10 Speaking, 26 bài đạo văn và lạc đề, từ 40 câu bẫy Reading/Listening trở lên, 12 hồ sơ đầu vào, 7 kịch bản kiểm tra bảo mật (`SEC-01` đến `SEC-07`), 8 tài khoản mẫu | `self_written` / `llm_generated_verified`, `CC0-1.0`, không có dữ liệu cá nhân thật |
 
----
+## Thành viên và phân công
 
-## 7. Thành viên & Phân công
+Chi tiết phân công theo từng file và thứ tự công việc xem tại [docs/team_roles.md](docs/team_roles.md) và [tasks.md](tasks.md).
 
-Chi tiết ánh xạ tệp nguồn và DAG công việc xem tại [docs/team_roles.md](docs/team_roles.md) và [tasks.md](tasks.md).
-
-| Thành viên | Use Cases | Mảng chính |
+| Thành viên | Use Cases | Phần phụ trách chính |
 | :--- | :--- | :--- |
-| **Lê Thiện** | `UC-02`, `UC-10` | `llm.py`, `security.py`, `uc02_writing.py`, `uc10_report_review.py`, `TeacherPage.tsx`, bàn giao (`T21`) |
-| **Nguyễn Phước Thiện** | `UC-03`, `UC-04` | `knowledge.py`, `prepare_assets.py`, `uc03_speaking.py`, `uc04_reading_listening.py`, R/L & Speaking UI |
-| **Nguyễn Nhật Thành** | `UC-01` | `config.py`, `uc01_placement.py`, `app.py`, `PlacementPage.tsx`, `evals/` |
-| **Trần Khôi Nguyên** | `UC-05` | `schemas.py`, `db.py` (SQLite/Triggers/Seed/Retention), `uc05_memory_plan.py`, `PlanProgressPage.tsx` |
-| **Hồ Văn Thành** | `UC-07` | `deterministic.py` ↔ `textParity.ts`, `skills/`, `harness.py` (Gateway/Tracer/Assistant), `uc07_council.py`, Frontend Lead (`components.tsx`, `api.ts`, `WritingPage.tsx`) |
+| Lê Thiện | `UC-02`, `UC-10` | `llm.py`, `security.py`, `uc02_writing.py`, `uc10_report_review.py`, `TeacherPage.tsx`, bàn giao (`T21`) |
+| Nguyễn Phước Thiện | `UC-03`, `UC-04` | `knowledge.py`, `prepare_assets.py`, `uc03_speaking.py`, `uc04_reading_listening.py`, giao diện Reading/Listening và Speaking |
+| Nguyễn Nhật Thành | `UC-01` | `config.py`, `uc01_placement.py`, `app.py`, `PlacementPage.tsx`, `evals/` |
+| Trần Khôi Nguyên | `UC-05` | `schemas.py`, `db.py` (SQLite, Triggers, seed và lưu trữ dữ liệu), `uc05_memory_plan.py`, `PlanProgressPage.tsx` |
+| Hồ Văn Thành | `UC-07` | `deterministic.py` và `textParity.ts`, `skills/`, `harness.py` (Gateway, Tracer, Assistant), `uc07_council.py`, phụ trách chính Frontend (`components.tsx`, `api.ts`, `WritingPage.tsx`) |
 
----
+## Tài liệu dự án
 
-## 8. Tài liệu dự án
-
-* [spec.md](spec.md) — Đặc tả yêu cầu & hợp đồng dữ liệu (Single Source of Truth)
-* [plan.md](plan.md) — Kế hoạch kiến trúc & triển khai kỹ thuật
-* [tasks.md](tasks.md) — Danh sách task (`T01`–`T21`) & hợp đồng kiểm thử
-* [docs/architecture.md](docs/architecture.md) — Báo cáo kỹ thuật & 12 lớp Harness
-* [docs/data_sources.md](docs/data_sources.md) — Kê khai nguồn gốc, giấy phép & kiểm duyệt dữ liệu
-* [docs/testing_workflow.md](docs/testing_workflow.md) — Quy trình Per-Task TDD
-* [constitution.md](constitution.md) — Nguyên tắc phát triển SDD
+* [spec.md](spec.md): yêu cầu chức năng và cấu trúc dữ liệu chuẩn của dự án.
+* [plan.md](plan.md): kế hoạch kiến trúc và triển khai kỹ thuật.
+* [tasks.md](tasks.md): danh sách công việc (`T01` đến `T21`) và tiêu chí kiểm thử.
+* [docs/architecture.md](docs/architecture.md): tài liệu kỹ thuật chi tiết và 12 lớp kiểm soát AI.
+* [docs/data_sources.md](docs/data_sources.md): danh sách nguồn gốc, giấy phép và lịch sử duyệt dữ liệu.
+* [docs/testing_workflow.md](docs/testing_workflow.md): quy trình viết kiểm thử theo từng đầu việc (TDD).
+* [constitution.md](constitution.md): nguyên tắc làm việc và phát triển dự án theo tài liệu đặc tả (SDD).
