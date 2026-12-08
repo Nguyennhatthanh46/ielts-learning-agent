@@ -1,0 +1,40 @@
+{
+  "context": {
+    "today": "2027-05-10",
+    "exam_date": "2027-07-20",
+    "target_band": 7.0,
+    "weekly_hours_limit": 5,
+    "current_overall_band": 6.5,
+    "recommended_focus": ["speaking", "writing"],
+    "week_windows": [
+      {"week_number": 1, "start_date": "2027-05-11", "end_date": "2027-05-17", "hour_cap": 5},
+      {"week_number": 2, "start_date": "2027-05-18", "end_date": "2027-05-24", "hour_cap": 5}
+    ],
+    "priority_weakness_ids": [],
+    "feasibility_warning": null
+  },
+  "note": "Only 2 of the 4 weeks are shown to keep the example short; a real plan here would contain 4 weeks.",
+  "output_weeks": [
+    {
+      "week_number": 1,
+      "start_date": "2027-05-11",
+      "end_date": "2027-05-17",
+      "activities": [
+        {"activity_id": "ACT-W1-01", "skill": "speaking", "title": "Ghi âm 2 đề Part 2 về địa điểm yêu thích, nghe lại và ghi ý thiếu", "duration_hours": 1.5, "targeted_weakness_id": null, "completed": false},
+        {"activity_id": "ACT-W1-02", "skill": "writing", "title": "Viết 1 bài Task 2 dạng thảo luận hai quan điểm trong 40 phút", "duration_hours": 1.5, "targeted_weakness_id": null, "completed": false},
+        {"activity_id": "ACT-W1-03", "skill": "reading", "title": "Làm 1 bài đọc có bấm giờ để giữ phong độ", "duration_hours": 1.0, "targeted_weakness_id": null, "completed": false},
+        {"activity_id": "ACT-W1-04", "skill": "listening", "title": "Nghe 1 phần bài giảng học thuật và tóm tắt 5 ý", "duration_hours": 1.0, "targeted_weakness_id": null, "completed": false}
+      ]
+    },
+    {
+      "week_number": 2,
+      "start_date": "2027-05-18",
+      "end_date": "2027-05-24",
+      "activities": [
+        {"activity_id": "ACT-W2-01", "skill": "speaking", "title": "Luyện Part 3 về công nghệ, mỗi câu trả lời có ví dụ cụ thể", "duration_hours": 1.5, "targeted_weakness_id": null, "completed": false},
+        {"activity_id": "ACT-W2-02", "skill": "writing", "title": "Viết Task 1 mô tả quy trình và tự kiểm tra đoạn tổng quan", "duration_hours": 1.5, "targeted_weakness_id": null, "completed": false},
+        {"activity_id": "ACT-W2-03", "skill": "listening", "title": "Làm 1 phần nghe bản đồ, ghi chú từ chỉ phương hướng", "duration_hours": 1.0, "targeted_weakness_id": null, "completed": false}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "context": {
+    "today": "2027-03-01",
+    "exam_date": "2027-03-13",
+    "target_band": 6.0,
+    "weekly_hours_limit": 4,
+    "current_overall_band": 5.0,
+    "week_windows": [
+      {"week_number": 1, "start_date": "2027-03-02", "end_date": "2027-03-08", "hour_cap": 4},
+      {"week_number": 2, "start_date": "2027-03-09", "end_date": "2027-03-12", "hour_cap": 2.29}
+    ],
+    "priority_weakness_ids": ["WK-EX-101", "WK-EX-102"],
+    "feasibility_warning": "Quỹ giờ trước ngày thi (6.29 giờ) thấp hơn số giờ ước tính cần (200 giờ) để đạt band mục tiêu."
+  },
+  "output": {
+    "plan_id": "PLAN-EX-101",
+    "learner_id": "learner_example_1",
+    "target_band": 6.0,
+    "exam_date": "2027-03-13",
+    "weekly_hours_limit": 4,
+    "approval_status": "pending_approval",
+    "rejection_reason": null,
+    "feasibility_warning": "Quỹ giờ trước ngày thi (6.29 giờ) thấp hơn số giờ ước tính cần (200 giờ) để đạt band mục tiêu.",
+    "priority_weakness_ids": ["WK-EX-101", "WK-EX-102"],
+    "weeks": [
+      {
+        "week_number": 1,
+        "start_date": "2027-03-02",
+        "end_date": "2027-03-08",
+        "activities": [
+          {"activity_id": "ACT-W1-01", "skill": "listening", "title": "Luyện 2 phần nghe điền bảng, soát chính tả tên riêng và số", "duration_hours": 1.5, "targeted_weakness_id": "WK-EX-101", "completed": false},
+          {"activity_id": "ACT-W1-02", "skill": "writing", "title": "Sửa lỗi chia động từ số ít/số nhiều trong 2 đoạn văn đã viết", "duration_hours": 1.5, "targeted_weakness_id": "WK-EX-102", "completed": false},
+          {"activity_id": "ACT-W1-03", "skill": "reading", "title": "Làm 1 bài đọc tổng hợp có bấm giờ 20 phút", "duration_hours": 1.0, "targeted_weakness_id": null, "completed": false}
+        ]
+      },
+      {
+        "week_number": 2,
+        "start_date": "2027-03-09",
+        "end_date": "2027-03-12",
+        "activities": [
+          {"activity_id": "ACT-W2-01", "skill": "listening", "title": "Nghe lại phần điền từ đã sai và chép chính tả từ khóa", "duration_hours": 1.0, "targeted_weakness_id": "WK-EX-101", "completed": false},
+          {"activity_id": "ACT-W2-02", "skill": "writing", "title": "Viết 1 đoạn ngắn về chủ đề giao thông, tự soát hòa hợp chủ vị", "duration_hours": 1.0, "targeted_weakness_id": "WK-EX-102", "completed": false}
+        ]
+      }
+    ]
+  },
+  "check": {"total_hours": 6.0, "targeted_hours": 5.0, "targeted_ratio": 0.833, "week_caps_ok": true}
+}
