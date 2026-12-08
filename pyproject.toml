@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ielts-learning-agent"
+version = "0.1.0"
+description = "IELTS Learning Agent (Academic) - SE373 P1"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic>=2.0",
+  "pydantic-settings>=2.0",
+  "sqlalchemy>=2.0",
+  "langgraph",
+  "langgraph-checkpoint-sqlite",
+  "google-genai>=2.25.0",
+  "numpy",
+  "pypdf",
+  "pytest",
+  "httpx",
+  "tzdata",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["backend*", "evals*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--strict-markers"
+markers = [
+  "live_api: tests that call live external APIs (Google Gemini or network downloads)",
+]

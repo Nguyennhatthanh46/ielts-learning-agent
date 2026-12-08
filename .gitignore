@@ -8,6 +8,14 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 *.egg-info/
+*.egg
+build/
+dist/
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
 
 # Frontend / Node
 node_modules/
@@ -17,6 +25,7 @@ frontend/dist/
 data/runtime/
 *.db-wal
 *.db-shm
+*.db-journal
 data/knowledge/plagiarism_corpus/raw/
 data/bank/practice/reading/passages/GEN-*.json
 data/bank/practice/listening/parts/GEN-*.json

@@ -10,7 +10,7 @@
 
 | Mã | Tên Task | Giai đoạn | Phụ trách chính | Phụ thuộc | Trạng thái | Ghi chú kiểm thử |
 | :-: | :--- | :---: | :--- | :--- | :-: | :--- |
-| `T01` | Khởi tạo dự án & Cấu hình (`config.py`) | P1 | Nguyễn Nhật Thành | — | `[ ]` | — |
+| `T01` | Khởi tạo dự án & Cấu hình (`config.py`) | P1 | Nguyễn Nhật Thành | — | `[x]` | `9/9 passed` (`test_config.py`) |
 | `T02` | Hợp đồng dữ liệu & Request/Response Models (`schemas.py`) | P1 | Trần Khôi Nguyên | `T01` | `[ ]` | — |
 | `T03` | Bộ tính toán tất định (`deterministic.py`) & Parity Fixture | P1 | Hồ Văn Thành | `T02` | `[ ]` | — |
 | `T04` | SQLite WAL, 11 bảng, 3 Triggers, `SqliteSaver`, Seed & Retention (`db.py`) | P1 | Trần Khôi Nguyên | `T02` | `[ ]` | — |
