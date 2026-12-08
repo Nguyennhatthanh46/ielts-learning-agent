@@ -292,7 +292,12 @@ def test_seed_payloads_match_domain_schemas(seeded) -> None:
             else:
                 parsed = schemas.ReadingListeningAttempt.model_validate(assessment)
                 assert parsed.correct_count == sum(r.is_correct for r in parsed.question_results)
-            assert parsed.overall_band if hasattr(parsed, "overall_band") else parsed.band == a.overall_band
+            assert (parsed.overall_band if hasattr(parsed, "overall_band") else parsed.band) == a.overall_band
+            if a.status == "pending_review":
+                assert a.escalation_payload_json is not None
+                esc = schemas.EscalationPayload.model_validate(db.loads_json(a.escalation_payload_json))
+                assert esc.current_state.get("attempt_id") == a.attempt_id
+                assert "override" in esc.available_actions and "reject" in esc.available_actions
 
         for w in s.scalars(select(db.LearnerWeakness)):
             item = schemas.LearnerWeaknessItem.model_validate({

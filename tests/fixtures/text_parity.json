@@ -1,0 +1,89 @@
+{
+  "description": "Shared Python (backend/deterministic.py) and TypeScript (frontend/src/textParity.ts) parity cases per spec.md 2.3.1 & 2.3.5.",
+  "canonicalize_cases": [
+    {
+      "id": "crlf_and_cr",
+      "input": "Line one.\r\nLine two.\rLine three.\n",
+      "expected": "Line one.\nLine two.\nLine three.\n"
+    },
+    {
+      "id": "preserves_spaces_and_unicode",
+      "input": "  “Well-known” — 100%  \r\nNext 😊  ",
+      "expected": "  “Well-known” — 100%  \nNext 😊  "
+    }
+  ],
+  "word_count_cases": [
+    {
+      "id": "empty_and_whitespace",
+      "text": "   \t\r\n  ",
+      "speakers": null,
+      "strip_speaker_prefixes": false,
+      "expected": 0
+    },
+    {
+      "id": "punctuation_and_emoji_only",
+      "text": "— ... “” !! 😊🚀",
+      "speakers": null,
+      "strip_speaker_prefixes": false,
+      "expected": 0
+    },
+    {
+      "id": "hyphen_contraction_and_numbers",
+      "text": "A well-known researcher don't ignore 1,500 samples worth $4,500 or 25% growth.",
+      "speakers": null,
+      "strip_speaker_prefixes": false,
+      "expected": 12
+    },
+    {
+      "id": "unicode_emdash_and_smart_quotes",
+      "text": "“Hot mixing” — unlike pre-slaked lime — raised strength by 30%!",
+      "speakers": null,
+      "strip_speaker_prefixes": false,
+      "expected": 9
+    },
+    {
+      "id": "emoji_between_words",
+      "text": "Great 😊 progress on IELTS 2026 🎉",
+      "speakers": null,
+      "strip_speaker_prefixes": false,
+      "expected": 5
+    },
+    {
+      "id": "listening_speaker_1_2_prefixes",
+      "text": "Speaker 1: Welcome to the library tour.\r\nSpeaker 2: Thanks, I can't wait to see 2,000 maps!",
+      "speakers": null,
+      "strip_speaker_prefixes": true,
+      "expected": 13
+    },
+    {
+      "id": "listening_named_speakers",
+      "text": "Dr Lewis: Let's review your draft.\nMaya: Sure, it covers 45% of sites.\nOliver: Well-structured data!",
+      "speakers": ["Dr Lewis", "Maya", "Oliver"],
+      "strip_speaker_prefixes": false,
+      "expected": 12
+    }
+  ],
+  "unicode_slice_cases": [
+    {
+      "id": "emdash_and_smart_quotes",
+      "text": "The “quick” fox — well-known — jumps.",
+      "quote": "well-known",
+      "start_char": 18,
+      "end_char": 28
+    },
+    {
+      "id": "astral_emoji_before_quote",
+      "text": "Note 😊: “Roman concrete” lasts 2,000 years.",
+      "quote": "Roman concrete",
+      "start_char": 9,
+      "end_char": 23
+    },
+    {
+      "id": "multiline_after_canonicalize",
+      "text": "Para 1 😊\nSecond line: $4,500 budget.",
+      "quote": "$4,500 budget",
+      "start_char": 22,
+      "end_char": 35
+    }
+  ]
+}

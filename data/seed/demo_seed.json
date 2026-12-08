@@ -859,7 +859,34 @@
         "possible_plagiarism",
         "score_jump"
       ],
-      "escalation_payload": null,
+      "escalation_payload": {
+        "current_state": {
+          "attempt_id": "ATT-A1-WT2-003",
+          "learner_id": "learner_a1",
+          "item_id": "WT2-003",
+          "skill": "writing",
+          "status": "pending_review",
+          "overall_band": 7.0
+        },
+        "attempts_and_diagnostics": {
+          "pending_reasons": [
+            "possible_plagiarism",
+            "score_jump"
+          ],
+          "flags": [
+            "under_length",
+            "possible_plagiarism"
+          ],
+          "baseline_mean_band": 5.5,
+          "score_delta": 1.5,
+          "self_correction_retries": 0
+        },
+        "available_actions": [
+          "approve",
+          "override",
+          "reject"
+        ]
+      },
       "review_decision": null,
       "review_reason": null,
       "reviewed_by": null,

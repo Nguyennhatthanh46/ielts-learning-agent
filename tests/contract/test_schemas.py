@@ -705,3 +705,166 @@ def test_shared_response_dtos() -> None:
     item = s.BankItemDetail(item_id="RP-001", bank_partition="practice", skill="reading",
                             question_type="single_passage", topic="t", target_band=6.0, content={"text": "x"})
     assert "answer_key" not in s.BankItemDetail.model_fields and item.content == {"text": "x"}
+
+
+# ---------------------------------------------------------------------------
+# Hardened invariants & AttemptDetail escalation payload (T02 audit fixes)
+# ---------------------------------------------------------------------------
+
+
+def test_attempt_detail_carries_escalation_payload_and_review_fields() -> None:
+    payload = s.EscalationPayload(
+        current_state={"overall_band": 7.0, "status": "pending_review"},
+        attempts_and_diagnostics={"pending_reasons": ["possible_plagiarism"]},
+        available_actions=["approve", "override", "reject"],
+    )
+    detail = s.AttemptDetail(
+        attempt_id="ATT-A1-WT2-003",
+        learner_id="learner_a1",
+        uc_type="uc02",
+        skill="writing",
+        item_id="WT2-003",
+        status="pending_review",
+        escalation_payload=payload,
+        review_decision=None,
+        reviewed_by=None,
+        reviewed_at=None,
+    )
+    assert detail.escalation_payload is not None
+    assert detail.escalation_payload.available_actions == ["approve", "override", "reject"]
+    assert "escalation_payload" in s.AttemptDetail.model_fields
+
+
+def test_whitespace_only_strings_rejected() -> None:
+    with pytest.raises(ValidationError):
+        s.ChatRequest(message="   ")
+    with pytest.raises(ValidationError):
+        s.WeaknessPatchRequest(weakness="   \t ")
+    with pytest.raises(ValidationError):
+        s.GenerateItemRequest(skill="reading", topic="   ", target_band=6.0)
+    with pytest.raises(ValidationError):
+        s.BankItemMetadata.model_validate(mutate(bank_item(), "license", "   "))
+
+
+def test_writing_evidence_rejects_inverted_offsets() -> None:
+    with pytest.raises(ValidationError):
+        s.WritingEvidence(quote="abc", start_char=10, end_char=10)
+    with pytest.raises(ValidationError):
+        s.WritingEvidence(quote="abc", start_char=12, end_char=5)
+
+
+def test_placement_invariants() -> None:
+    dup_skills = placement_result()
+    dup_skills["skills"][1]["skill"] = "listening"
+    with pytest.raises(ValidationError):
+        s.PlacementResult.model_validate(dup_skills)
+
+    bad_range = placement_result()
+    bad_range["skills"][0]["band_range"] = [7.0, 5.0]
+    with pytest.raises(ValidationError):
+        s.PlacementResult.model_validate(bad_range)
+
+    unassessed_with_band = placement_result()
+    unassessed_with_band["skills"][3]["assessed"] = False
+    unassessed_with_band["overall_estimate"] = None
+    with pytest.raises(ValidationError):
+        s.PlacementResult.model_validate(unassessed_with_band)
+
+    unassessed_with_overall = placement_result()
+    unassessed_with_overall["skills"][3]["assessed"] = False
+    unassessed_with_overall["skills"][3]["band_estimate"] = None
+    unassessed_with_overall["skills"][3]["band_range"] = [0.0, 9.0]
+    unassessed_with_overall["skills"][3]["confidence"] = "low"
+    with pytest.raises(ValidationError):
+        s.PlacementResult.model_validate(unassessed_with_overall)
+
+
+def test_speaking_criterion_and_modality_invariants() -> None:
+    bad_not_assessed = speaking_assessment()
+    bad_not_assessed["criteria"][3]["band"] = 6.0
+    with pytest.raises(ValidationError):
+        s.SpeakingAssessment.model_validate(bad_not_assessed)
+
+    bad_assessed = speaking_assessment()
+    bad_assessed["criteria"][0]["band"] = None
+    with pytest.raises(ValidationError):
+        s.SpeakingAssessment.model_validate(bad_assessed)
+
+    bad_text_pron = speaking_assessment()
+    bad_text_pron["criteria"][3]["status"] = "assessed"
+    bad_text_pron["criteria"][3]["band"] = 6.0
+    with pytest.raises(ValidationError):
+        s.SpeakingAssessment.model_validate(bad_text_pron)
+
+
+def test_generated_practice_set_invariants() -> None:
+    bad_multi = generated_set("reading")
+    bad_multi["content"]["questions"][0]["question_type"] = "multiple_choice_multi"
+    with pytest.raises(ValidationError):
+        s.GeneratedPracticeSet.model_validate(bad_multi)
+
+    bad_len = generated_set("listening")
+    bad_len["answer_key"].append({"question_number": 10, "accepted_answers": ["A"], "evidence_span": None})
+    with pytest.raises(ValidationError):
+        s.GeneratedPracticeSet.model_validate(bad_len)
+
+    bad_qnum = generated_set("reading")
+    bad_qnum["answer_key"][-1]["question_number"] = 99
+    with pytest.raises(ValidationError):
+        s.GeneratedPracticeSet.model_validate(bad_qnum)
+
+
+def test_rl_attempt_count_and_unique_questions() -> None:
+    with pytest.raises(ValidationError):
+        s.ReadingListeningAttempt.model_validate(mutate(rl_attempt(), "correct_count", 2))
+    with pytest.raises(ValidationError):
+        s.ReadingListeningAttempt.model_validate(mutate(rl_attempt(), "total_questions", 5))
+
+
+def test_study_plan_dates_and_uniqueness() -> None:
+    bad_dates = study_plan()
+    bad_dates["weeks"][0]["start_date"] = "2026-12-20"
+    bad_dates["weeks"][0]["end_date"] = "2026-12-10"
+    with pytest.raises(ValidationError):
+        s.StudyPlan.model_validate(bad_dates)
+
+    dup_act = study_plan()
+    dup_act["weeks"][0]["activities"].append(copy.deepcopy(dup_act["weeks"][0]["activities"][0]))
+    with pytest.raises(ValidationError):
+        s.StudyPlan.model_validate(dup_act)
+
+    dup_pri = study_plan()
+    dup_pri["priority_weakness_ids"] = ["W1", "W1"]
+    with pytest.raises(ValidationError):
+        s.StudyPlan.model_validate(dup_pri)
+
+
+def test_council_final_criteria_invariants() -> None:
+    dup_crit = council()
+    dup_crit["final_criteria"][1]["criterion"] = "Task Response"
+    with pytest.raises(ValidationError):
+        s.CouncilAssessment.model_validate(dup_crit)
+
+    wrong_task_crit = council()
+    wrong_task_crit["final_criteria"][0]["criterion"] = "Task Achievement"  # examiners are task2
+    with pytest.raises(ValidationError):
+        s.CouncilAssessment.model_validate(wrong_task_crit)
+
+
+def test_report_period_and_learner_count_invariants() -> None:
+    bad_weekly = weekly_report()
+    bad_weekly["period_start"] = "2026-12-10"
+    bad_weekly["period_end"] = "2026-12-01"
+    with pytest.raises(ValidationError):
+        s.WeeklyProgressReport.model_validate(bad_weekly)
+
+    bad_class_dates = class_report()
+    bad_class_dates["period_start"] = "2026-12-10"
+    bad_class_dates["period_end"] = "2026-12-01"
+    with pytest.raises(ValidationError):
+        s.ClassWeeklyReport.model_validate(bad_class_dates)
+
+    bad_active = class_report()
+    bad_active["active_learners"] = bad_active["total_learners"] + 1
+    with pytest.raises(ValidationError):
+        s.ClassWeeklyReport.model_validate(bad_active)

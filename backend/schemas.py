@@ -19,7 +19,14 @@ from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstra
 # Shared primitives
 # ---------------------------------------------------------------------------
 
-NonEmptyStr = Annotated[str, StringConstraints(min_length=1)]
+def _check_non_blank(value: str) -> str:
+    """Reject whitespace-only strings without mutating original characters."""
+    if not value.strip():
+        raise ValueError("string must contain non-whitespace characters")
+    return value
+
+
+NonEmptyStr = Annotated[str, StringConstraints(min_length=1), AfterValidator(_check_non_blank)]
 
 Skill = Literal["listening", "reading", "writing", "speaking"]
 RLSkill = Literal["reading", "listening"]
@@ -118,6 +125,16 @@ class PlacementSkillResult(_Model):
     confidence: Literal["low", "medium", "high"]
     evidence: NonEmptyStr
 
+    @model_validator(mode="after")
+    def _validate_range_and_assessed(self) -> PlacementSkillResult:
+        if self.band_range[0] > self.band_range[1]:
+            raise ValueError("band_range lower bound must not exceed upper bound")
+        if not self.assessed and self.band_estimate is not None:
+            raise ValueError("unassessed skill must have band_estimate = null")
+        if self.assessed and self.band_estimate is None:
+            raise ValueError("assessed skill requires non-null band_estimate")
+        return self
+
 
 class PlacementResult(_Model):
     session_id: NonEmptyStr
@@ -129,8 +146,11 @@ class PlacementResult(_Model):
     disclaimer: NonEmptyStr
 
     @model_validator(mode="after")
-    def _unique_focus(self) -> PlacementResult:
+    def _unique_skills_and_focus(self) -> PlacementResult:
+        _unique([sk.skill for sk in self.skills], "skills")
         _unique(self.recommended_focus, "recommended_focus")
+        if any(not sk.assessed for sk in self.skills) and self.overall_estimate is not None:
+            raise ValueError("overall_estimate must be null when any skill is unassessed")
         return self
 
 
@@ -143,6 +163,12 @@ class WritingEvidence(_Model):
     quote: NonEmptyStr
     start_char: Annotated[int, Field(ge=0)]
     end_char: Annotated[int, Field(ge=1)]
+
+    @model_validator(mode="after")
+    def _valid_span(self) -> WritingEvidence:
+        if self.start_char >= self.end_char:
+            raise ValueError("start_char must be strictly less than end_char")
+        return self
 
 
 class WritingCriterionResult(_Model):
@@ -233,6 +259,14 @@ class SpeakingCriterionResult(_Model):
     descriptor_refs: list[str]
     comment: NonEmptyStr
 
+    @model_validator(mode="after")
+    def _band_matches_status(self) -> SpeakingCriterionResult:
+        if self.status == "not_assessed" and self.band is not None:
+            raise ValueError("not_assessed criterion must have band = null")
+        if self.status == "assessed" and self.band is None:
+            raise ValueError("assessed criterion requires non-null band")
+        return self
+
 
 class SpeakingCorrection(_Model):
     original: NonEmptyStr
@@ -257,6 +291,10 @@ class SpeakingAssessment(_Model):
     def _unique_criteria_and_flags(self) -> SpeakingAssessment:
         _unique([c.criterion for c in self.criteria], "criteria")
         _unique(self.flags, "flags")
+        if self.modality == "text":
+            for c in self.criteria:
+                if c.criterion == "Pronunciation" and (c.status != "not_assessed" or c.band is not None):
+                    raise ValueError("text modality requires Pronunciation to be not_assessed with band = null")
         return self
 
 
@@ -276,6 +314,8 @@ class GeneratedQuestion(_Model):
 
     @model_validator(mode="after")
     def _completion_rules(self) -> GeneratedQuestion:
+        if self.question_type == "multiple_choice_multi":
+            raise ValueError("multiple_choice_multi is not allowed in generated practice sets")
         if self.question_type in COMPLETION_TYPES:
             if self.word_limit is None:
                 raise ValueError("completion questions require word_limit >= 1")
@@ -350,6 +390,12 @@ class GeneratedPracticeSet(_Model):
                 raise ValueError("listening requires 8-10 questions")
             if c.audio_path is None:
                 raise ValueError("listening requires a non-null audio_path")
+        q_nums = [q.question_number for q in c.questions]
+        k_nums = [k.question_number for k in self.answer_key]
+        _unique(q_nums, "content.questions.question_number")
+        _unique(k_nums, "answer_key.question_number")
+        if set(q_nums) != set(k_nums):
+            raise ValueError("content.questions and answer_key must have matching question_number sets")
         return self
 
 
@@ -382,6 +428,11 @@ class ReadingListeningAttempt(_Model):
 
     @model_validator(mode="after")
     def _band_by_type(self) -> ReadingListeningAttempt:
+        if self.correct_count > self.total_questions:
+            raise ValueError("correct_count cannot exceed total_questions")
+        if len(self.question_results) != self.total_questions:
+            raise ValueError("question_results length must match total_questions")
+        _unique([r.question_number for r in self.question_results], "question_results.question_number")
         if self.question_type == "full_test":
             if self.band is None or self.disclaimer is None:
                 raise ValueError("full_test requires band and disclaimer")
@@ -433,6 +484,12 @@ class PlanWeek(_Model):
     end_date: date
     activities: Annotated[list[PlanActivity], Field(min_length=1)]
 
+    @model_validator(mode="after")
+    def _valid_week_dates(self) -> PlanWeek:
+        if self.start_date > self.end_date:
+            raise ValueError("week start_date must not exceed end_date")
+        return self
+
 
 class StudyPlan(_Model):
     plan_id: NonEmptyStr
@@ -445,6 +502,13 @@ class StudyPlan(_Model):
     feasibility_warning: str | None = None
     priority_weakness_ids: Annotated[list[str], Field(max_length=3)]
     weeks: Annotated[list[PlanWeek], Field(min_length=1, max_length=4)]
+
+    @model_validator(mode="after")
+    def _unique_plan_ids(self) -> StudyPlan:
+        _unique([w.week_number for w in self.weeks], "weeks.week_number")
+        _unique([a.activity_id for w in self.weeks for a in w.activities], "activities.activity_id")
+        _unique(self.priority_weakness_ids, "priority_weakness_ids")
+        return self
 
 
 # ---------------------------------------------------------------------------
@@ -483,6 +547,19 @@ class CouncilAssessment(_Model):
     final_band: Band | None
     disclaimer: NonEmptyStr
 
+    @model_validator(mode="after")
+    def _validate_final_criteria(self) -> CouncilAssessment:
+        if self.final_criteria is not None:
+            names = [c.criterion for c in self.final_criteria]
+            _unique(names, "final_criteria")
+            name_set = set(names)
+            if name_set not in (_TASK_CRITERIA["task1"], _TASK_CRITERIA["task2"]):
+                raise ValueError("final_criteria must match either task1 or task2 criteria set")
+            for examiner in (self.examiner_a, self.examiner_b):
+                if examiner is not None and name_set != _TASK_CRITERIA[examiner.task_type]:
+                    raise ValueError(f"final_criteria must match examiner task_type {examiner.task_type}")
+        return self
+
 
 # ---------------------------------------------------------------------------
 # 11. WeeklyProgressReport
@@ -515,6 +592,12 @@ class WeeklyProgressReport(_Model):
     top_weaknesses: list[str]
     next_week_recommendations: list[str]
     disclaimer: NonEmptyStr
+
+    @model_validator(mode="after")
+    def _valid_period(self) -> WeeklyProgressReport:
+        if self.period_start > self.period_end:
+            raise ValueError("period_start must not exceed period_end")
+        return self
 
 
 # ---------------------------------------------------------------------------
@@ -551,6 +634,14 @@ class ClassWeeklyReport(_Model):
     common_weaknesses: Annotated[list[str], Field(max_length=5)]
     learner_summaries: list[LearnerSummary]
     disclaimer: NonEmptyStr
+
+    @model_validator(mode="after")
+    def _valid_class_report(self) -> ClassWeeklyReport:
+        if self.period_start > self.period_end:
+            raise ValueError("period_start must not exceed period_end")
+        if self.active_learners > self.total_learners:
+            raise ValueError("active_learners cannot exceed total_learners")
+        return self
 
 
 # ---------------------------------------------------------------------------
@@ -683,7 +774,7 @@ class SpeakingTurnRequest(_Request):
 
 
 class WeaknessPatchRequest(_Request):
-    weakness: Annotated[str, StringConstraints(min_length=1, max_length=200)]
+    weakness: Annotated[str, StringConstraints(min_length=1, max_length=200), AfterValidator(_check_non_blank)]
 
 
 class PlanDecisionRequest(_Request):
@@ -745,7 +836,11 @@ class AttemptDetail(AttemptSummary):
     assessment: dict[str, Any] | None = None
     flags: list[str] = Field(default_factory=list)
     pending_reasons: list[str] = Field(default_factory=list)
+    escalation_payload: EscalationPayload | None = None
+    review_decision: Literal["approve", "override", "reject"] | None = None
     review_reason: str | None = None
+    reviewed_by: str | None = None
+    reviewed_at: datetime | None = None
     elapsed_seconds: Annotated[int, Field(ge=0)] = 0
     scored_at: datetime | None = None
 

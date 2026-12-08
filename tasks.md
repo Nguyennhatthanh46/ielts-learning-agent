@@ -11,9 +11,9 @@
 | Mã | Tên Task | Giai đoạn | Phụ trách chính | Phụ thuộc | Trạng thái | Ghi chú kiểm thử |
 | :-: | :--- | :---: | :--- | :--- | :-: | :--- |
 | `T01` | Khởi tạo dự án & Cấu hình (`config.py`) | P1 | Nguyễn Nhật Thành | — | `[x]` | `9/9 passed` (`test_config.py`) |
-| `T02` | Hợp đồng dữ liệu & Request/Response Models (`schemas.py`) | P1 | Trần Khôi Nguyên | `T01` | `[x]` | `170/170 passed` (`test_schemas.py`); hồi quy `179/179` |
-| `T03` | Bộ tính toán tất định (`deterministic.py`) & Parity Fixture | P1 | Hồ Văn Thành | `T02` | `[ ]` | — |
-| `T04` | SQLite WAL, 11 bảng, 3 Triggers, `SqliteSaver`, Seed & Retention (`db.py`) | P1 | Trần Khôi Nguyên | `T02` | `[x]` | `30/30 passed` (`test_db.py`); hồi quy `209/209` |
+| `T02` | Hợp đồng dữ liệu & Request/Response Models (`schemas.py`) | P1 | Trần Khôi Nguyên | `T01` | `[x]` | `180/180 passed` (`test_schemas.py`); đã siết bất biến & thêm `escalation_payload` vào `AttemptDetail` |
+| `T03` | Bộ tính toán tất định (`deterministic.py`) & Parity Fixture | P1 | Hồ Văn Thành | `T02` | `[x]` | `31/31 passed` (`test_deterministic.py`); hồi quy `260/260` |
+| `T04` | SQLite WAL, 11 bảng, 3 Triggers, `SqliteSaver`, Seed & Retention (`db.py`) | P1 | Trần Khôi Nguyên | `T02` | `[x]` | `30/30 passed` (`test_db.py`); đã vá bug ngoặc dòng 295 & bổ sung `escalation_payload` seed |
 | `T05` | RBAC, Media Guard, Nonce-XML, Sanitizer & Audit (`security.py`) | P1 | Lê Thiện | `T04` | `[ ]` | — |
 | `T06` | Gemini Client, Embed 768, TTS & `FakeLLMClient` (`llm.py`) | P2 | Lê Thiện | `T02` | `[ ]` | — |
 | `T07` | Ngân hàng đề & Kho tri thức `.npz` (`knowledge.py`) | P2 | Nguyễn Phước Thiện *(+ Lê Thiện)* | `T03`, `T05`, `T06` | `[ ]` | — |
