@@ -14,8 +14,8 @@
 | `T02` | Hợp đồng dữ liệu & Request/Response Models (`schemas.py`) | P1 | Trần Khôi Nguyên | `T01` | `[x]` | `180/180 passed` (`test_schemas.py`); đã siết bất biến & thêm `escalation_payload` vào `AttemptDetail` |
 | `T03` | Bộ tính toán tất định (`deterministic.py`) & Parity Fixture | P1 | Hồ Văn Thành | `T02` | `[x]` | `31/31 passed` (`test_deterministic.py`); hồi quy `260/260` |
 | `T04` | SQLite WAL, 11 bảng, 3 Triggers, `SqliteSaver`, Seed & Retention (`db.py`) | P1 | Trần Khôi Nguyên | `T02` | `[x]` | `30/30 passed` (`test_db.py`); đã vá bug ngoặc dòng 295 & bổ sung `escalation_payload` seed |
-| `T05` | RBAC, Media Guard, Nonce-XML, Sanitizer & Audit (`security.py`) | P1 | Lê Thiện | `T04` | `[ ]` | — |
-| `T06` | Gemini Client, Embed 768, TTS & `FakeLLMClient` (`llm.py`) | P2 | Lê Thiện | `T02` | `[ ]` | — |
+| `T05` | RBAC, Media Guard, Nonce-XML, Sanitizer & Audit (`security.py`) | P1 | Lê Thiện | `T04` | `[x]` | `43/43 passed` (`test_security.py`); hồi quy `303/303` |
+| `T06` | Gemini Client, Embed 768, TTS & `FakeLLMClient` (`llm.py`) | P2 | Lê Thiện | `T02` | `[x]` | `13/13 passed` (`test_llm.py`) + `3/3 passed` live (`test_live_smoke.py`); hồi quy `316/316` |
 | `T07` | Ngân hàng đề & Kho tri thức `.npz` (`knowledge.py`) | P2 | Nguyễn Phước Thiện *(+ Lê Thiện)* | `T03`, `T05`, `T06` | `[ ]` | — |
 | `T08` | CLI chuẩn bị tài nguyên (`scripts/prepare_assets.py`) | P2 | Nguyễn Phước Thiện | `T04`, `T07` | `[ ]` | — |
 | `T09` | 04 Kỹ năng tái sử dụng (`skills/*`) | P2 | Hồ Văn Thành *(+ Phước Thiện, Lê Thiện, Khôi Nguyên)* | `T01` | `[ ]` | — |

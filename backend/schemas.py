@@ -216,6 +216,38 @@ class WritingAssessment(_Model):
         return self
 
 
+class WritingEvidenceLLM(_Model):
+    """Verbatim quote emitted by the LLM; character offsets are computed deterministically."""
+
+    quote: NonEmptyStr
+    sentence_id: Annotated[int, Field(ge=1)] | None = None
+
+
+class WritingCriterionLLM(_Model):
+    criterion: WritingCriterion
+    band: Band
+    evidence: Annotated[list[WritingEvidenceLLM], Field(min_length=1)]
+    descriptor_refs: Annotated[list[NonEmptyStr], Field(min_length=1)]
+    comment: NonEmptyStr
+
+
+class WritingLLMOutput(_Model):
+    """Internal LLM output schema for Writing grading (shared by UC-02, UC-07, and T06 smoke)."""
+
+    criteria: Annotated[list[WritingCriterionLLM], Field(min_length=4, max_length=4)]
+    corrections: list[WritingCorrection]
+    off_topic: bool
+    injection_detected: bool
+
+    @model_validator(mode="after")
+    def _unique_criteria_set(self) -> WritingLLMOutput:
+        names = [c.criterion for c in self.criteria]
+        _unique(names, "criteria")
+        if set(names) not in (_TASK_CRITERIA["task1"], _TASK_CRITERIA["task2"]):
+            raise ValueError("criteria must match either task1 or task2 criteria set")
+        return self
+
+
 # ---------------------------------------------------------------------------
 # 4. SpeakingSessionState
 # ---------------------------------------------------------------------------
