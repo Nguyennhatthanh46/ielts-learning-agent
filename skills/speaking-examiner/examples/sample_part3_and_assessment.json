@@ -1,0 +1,75 @@
+{
+  "description": "Compact structural example of a Part 3 follow-up and text-mode SpeakingAssessment.",
+  "candidate_points": [
+    "restoring an antique brass compass with a retired watchmaker",
+    "learning patience by cleaning tiny gears under a magnifying lamp"
+  ],
+  "part3_followup_question": "You mentioned cleaning tiny gears under a magnifying lamp. Why do hands-on crafts often teach patience more effectively than digital hobbies?",
+  "assessment_sample": {
+    "attempt_id": "ATT-DEMO-SPK-01",
+    "session_id": "SESS-DEMO-SPK-01",
+    "modality": "text",
+    "criteria": [
+      {
+        "criterion": "Fluency and Coherence",
+        "status": "assessed",
+        "band": 6.5,
+        "evidence": [
+          {
+            "turn_index": 15,
+            "quote": "cleaning tiny gears under a magnifying lamp"
+          }
+        ],
+        "descriptor_refs": ["speaking:FC:B6", "speaking:FC:B7"],
+        "comment": "Develops ideas logically across all three parts with occasional self-correction."
+      },
+      {
+        "criterion": "Lexical Resource",
+        "status": "assessed",
+        "band": 6.5,
+        "evidence": [
+          {
+            "turn_index": 15,
+            "quote": "antique brass compass"
+          }
+        ],
+        "descriptor_refs": ["speaking:LR:B6", "speaking:LR:B7"],
+        "comment": "Uses topic-specific vocabulary accurately with minor repetition in abstract turns."
+      },
+      {
+        "criterion": "Grammatical Range and Accuracy",
+        "status": "assessed",
+        "band": 6.0,
+        "evidence": [
+          {
+            "turn_index": 19,
+            "quote": "digital hobbies gives instant feedback"
+          }
+        ],
+        "descriptor_refs": ["speaking:GRA:B6"],
+        "comment": "Mixes simple and complex clauses with occasional subject-verb agreement slips."
+      },
+      {
+        "criterion": "Pronunciation",
+        "status": "not_assessed",
+        "band": null,
+        "evidence": [],
+        "descriptor_refs": [],
+        "comment": "Not assessed in text-only practice mode."
+      }
+    ],
+    "overall_band": 6.5,
+    "corrections": [
+      {
+        "original": "digital hobbies gives instant feedback",
+        "suggestion": "digital hobbies give instant feedback",
+        "reason": "Plural subject requires plural verb agreement.",
+        "category": "grammar",
+        "note_ref": "VN_GRAM_003"
+      }
+    ],
+    "flags": [],
+    "modality_limitation_note": "This session used text mode; pronunciation, stress, intonation, and acoustic pacing were not evaluated.",
+    "disclaimer": "Điểm ước lượng do AI chấm, chỉ dùng để luyện tập, không thay thế điểm thi chính thức"
+  }
+}
