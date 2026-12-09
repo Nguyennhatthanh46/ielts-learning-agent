@@ -15,7 +15,8 @@ from pathlib import Path
 import pytest
 import yaml
 
-from backend.schemas import StudyPlan
+from backend.deterministic import compute_band, count_words
+from backend.schemas import StudyPlan, WritingAssessment
 
 ROOT = Path(__file__).resolve().parents[2]
 SKILLS_DIR = ROOT / "skills"
@@ -58,8 +59,7 @@ def eval_shingles() -> set[tuple[str, ...]]:
 
 def test_skill_folders_are_known():
     names = {p.name for p in SKILL_DIRS}
-    assert "study-plan" in names
-    assert names <= EXPECTED_SKILLS
+    assert names == EXPECTED_SKILLS
 
 
 @pytest.mark.parametrize("skill_dir", SKILL_DIRS, ids=lambda p: p.name)
@@ -174,3 +174,53 @@ def test_study_plan_tools_are_read_only():
     meta, _ = split_skill(STUDY_PLAN / "SKILL.md")
     assert "memory_read" in meta["allowed-tools"]
     assert not {"memory_write", "memory_delete", "tts_speak", "bank_get_answer_key"} & set(meta["allowed-tools"])
+
+
+# ---------- writing-assessment specific ----------
+
+WRITING_SKILL = SKILLS_DIR / "writing-assessment"
+
+
+def test_writing_assessment_example_is_valid():
+    ex = json.loads((WRITING_SKILL / "examples" / "sample_task2_assessment.json").read_text(encoding="utf-8"))
+    text = ex["canonical_text"]
+    assessment = WritingAssessment.model_validate(ex["assessment_sample"])
+
+    assert assessment.word_count == count_words(text)
+    assert assessment.overall_band == compute_band([c.band for c in assessment.criteria])
+
+    valid_descriptors = {
+        json.loads(line)["descriptor_id"]
+        for line in (ROOT / "data" / "knowledge" / "band_descriptors" / "writing_task2.jsonl")
+        .read_text(encoding="utf-8")
+        .splitlines()
+        if line.strip()
+    }
+    valid_notes = {
+        row["note_id"]
+        for row in (
+            json.loads(line)
+            for line in (ROOT / "data" / "knowledge" / "vn_error_notes" / "vn_common_errors.jsonl")
+            .read_text(encoding="utf-8")
+            .splitlines()
+            if line.strip()
+        )
+        if row["skill"] in {"writing", "both"}
+    }
+
+    for crit in assessment.criteria:
+        for ev in crit.evidence:
+            assert text[ev.start_char : ev.end_char] == ev.quote
+        for ref in crit.descriptor_refs:
+            assert ref in valid_descriptors
+
+    for corr in assessment.corrections:
+        if corr.note_ref is not None:
+            assert corr.note_ref in valid_notes
+
+
+def test_writing_assessment_tools_respect_least_privilege():
+    meta, _ = split_skill(WRITING_SKILL / "SKILL.md")
+    allowed = set(meta["allowed-tools"])
+    assert {"retrieve_descriptors", "check_plagiarism", "count_words", "compute_band"} <= allowed
+    assert not {"memory_write", "memory_delete", "tts_speak", "bank_get_answer_key"} & allowed

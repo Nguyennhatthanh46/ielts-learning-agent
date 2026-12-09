@@ -18,7 +18,7 @@
 | `T06` | Gemini Client, Embed 768, TTS & `FakeLLMClient` (`llm.py`) | P2 | Lê Thiện | `T02` | `[x]` | `13/13 passed` (`test_llm.py`) + `3/3 passed` live (`test_live_smoke.py`); hồi quy `316/316` |
 | `T07` | Ngân hàng đề & Kho tri thức `.npz` (`knowledge.py`) | P2 | Nguyễn Phước Thiện *(+ Lê Thiện)* | `T03`, `T05`, `T06` | `[x]` | `12/12 passed` (`test_knowledge.py`); hồi quy `328/328` |
 | `T08` | CLI chuẩn bị tài nguyên (`scripts/prepare_assets.py`) | P2 | Nguyễn Phước Thiện | `T04`, `T07` | `[x]` | `8/8 passed` (`test_prepare_assets.py`); `--descriptors` (`120` đoạn sạch) & `--placement-profiles` (`12` hồ sơ); hồi quy `336/336` |
-| `T09` | 04 Kỹ năng tái sử dụng (`skills/*`) | P2 | Hồ Văn Thành *(+ Phước Thiện, Lê Thiện, Khôi Nguyên)* | `T01` | `[ ]` | — |
+| `T09` | 04 Kỹ năng tái sử dụng (`skills/*`) | P2 | Hồ Văn Thành *(+ Phước Thiện, Lê Thiện, Khôi Nguyên)* | `T01` | `[x]` | `27/27 passed` (`test_skills.py`); đủ 4 skills (`0%` overlap evals); hồi quy `353/353` |
 | `T10a` | Lõi Harness: `ToolGateway`, `LoopDetector`, `RunTracer`, `AttemptService` | P2 | Hồ Văn Thành | `T05`, `T07`, `T09` | `[ ]` | — |
 | `T10b` | Trợ lý Hội thoại `AssistantAgent` (`harness.py`) | P2 | Hồ Văn Thành | `T10a` | `[ ]` | — |
 | `T11` | `UC-05` Bộ nhớ điểm yếu & Kế hoạch học (`uc05_memory_plan.py`) | P3 | Trần Khôi Nguyên | `T10a` | `[ ]` | — |
