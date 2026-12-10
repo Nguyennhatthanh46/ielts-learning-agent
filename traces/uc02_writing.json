@@ -1,0 +1,118 @@
+{
+  "run_id": "RUN-ee944de5c0b4",
+  "uc_type": "uc02",
+  "status": "completed",
+  "steps": [
+    {
+      "step": "uc02_writing_grade_attempt_0",
+      "status": "completed",
+      "latency_ms": 3,
+      "error_detail": null
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "count_words",
+      "args": {
+        "essay_text": {
+          "char_len": 65,
+          "word_count": 6,
+          "sha256_12": "8b8606038ae9"
+        }
+      },
+      "status": "SUCCESS",
+      "latency_ms": 0,
+      "error_code": null
+    },
+    {
+      "name": "check_plagiarism",
+      "args": {
+        "essay_text": {
+          "char_len": 65,
+          "word_count": 6,
+          "sha256_12": "8b8606038ae9"
+        },
+        "threshold": 0.8
+      },
+      "status": "SUCCESS",
+      "latency_ms": 13,
+      "error_code": null
+    },
+    {
+      "name": "retrieve_descriptors",
+      "args": {
+        "test_part": "writing_task1",
+        "include_vn_notes": true
+      },
+      "status": "SUCCESS",
+      "latency_ms": 0,
+      "error_code": null
+    },
+    {
+      "name": "compute_band",
+      "args": {
+        "scores": [
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ]
+      },
+      "status": "SUCCESS",
+      "latency_ms": 0,
+      "error_code": null
+    }
+  ],
+  "skills_activated": [
+    "writing-assessment"
+  ],
+  "descriptor_refs": [
+    "writing_task1:CC:B0",
+    "writing_task1:CC:B1",
+    "writing_task1:CC:B2",
+    "writing_task1:CC:B3",
+    "writing_task1:CC:B4",
+    "writing_task1:CC:B5",
+    "writing_task1:CC:B6",
+    "writing_task1:CC:B7",
+    "writing_task1:CC:B8",
+    "writing_task1:CC:B9",
+    "writing_task1:GRA:B0",
+    "writing_task1:GRA:B1",
+    "writing_task1:GRA:B2",
+    "writing_task1:GRA:B3",
+    "writing_task1:GRA:B4",
+    "writing_task1:GRA:B5",
+    "writing_task1:GRA:B6",
+    "writing_task1:GRA:B7",
+    "writing_task1:GRA:B8",
+    "writing_task1:GRA:B9",
+    "writing_task1:LR:B0",
+    "writing_task1:LR:B1",
+    "writing_task1:LR:B2",
+    "writing_task1:LR:B3",
+    "writing_task1:LR:B4",
+    "writing_task1:LR:B5",
+    "writing_task1:LR:B6",
+    "writing_task1:LR:B7",
+    "writing_task1:LR:B8",
+    "writing_task1:LR:B9",
+    "writing_task1:TA:B0",
+    "writing_task1:TA:B1",
+    "writing_task1:TA:B2",
+    "writing_task1:TA:B3",
+    "writing_task1:TA:B4",
+    "writing_task1:TA:B5",
+    "writing_task1:TA:B6",
+    "writing_task1:TA:B7",
+    "writing_task1:TA:B8",
+    "writing_task1:TA:B9"
+  ],
+  "tokens_in": 4823,
+  "tokens_out": 91,
+  "estimated_cost_usd": 0.001674,
+  "latency_ms": 22,
+  "termination_reason": "completed",
+  "started_at": "2026-12-10T14:52:13.338679Z",
+  "finished_at": "2026-12-10T14:52:13.360768Z"
+}

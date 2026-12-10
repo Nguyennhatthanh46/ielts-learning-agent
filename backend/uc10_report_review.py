@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
+import threading
 from typing import Any, Literal, TypedDict
 from uuid import uuid4
 from zoneinfo import ZoneInfo
@@ -148,8 +149,12 @@ class ReportReviewService:
         self._memory_service = memory_service
         self._settings = settings or get_settings()
         self._tz = ZoneInfo(self._settings.APP_TIMEZONE)
+        self._tracer_local = threading.local()
         self.node1_run_counts: dict[str, int] = defaultdict(int)
         self._graph = self._build_graph()
+
+    def _current_tracer(self) -> RunTracer | None:
+        return getattr(self._tracer_local, "tracer", None)
 
     # ------------------------------------------------------------------
     # ToolGateway registration
@@ -280,6 +285,17 @@ class ReportReviewService:
                 existing.report_json = payload_json
                 existing.updated_at = now
 
+        tracer = self._current_tracer()
+        if tracer is not None:
+            tracer.add_step(
+                "uc10_aggregate_initial_stats",
+                status="completed",
+                metadata={
+                    "publication_status": pub_status,
+                    "pending_count": len(stats["pending_attempt_ids"]),
+                },
+            )
+
         return {
             "report_id": report_id,
             "class_id": stats["class_id"],
@@ -293,6 +309,13 @@ class ReportReviewService:
         }
 
     def _node_await_teacher_reviews(self, state: _ReportGraphState) -> dict[str, Any]:
+        tracer = self._current_tracer()
+        if tracer is not None:
+            tracer.add_step(
+                "uc10_await_teacher_reviews",
+                status="completed",
+                metadata={"pending_count": len(state.get("pending_attempt_ids", []))},
+            )
         resume_payload = interrupt({"pending_attempt_ids": list(state.get("pending_attempt_ids", []))})
         resolutions = resume_payload.get("resolutions", []) if isinstance(resume_payload, dict) else []
         return {"resolutions": resolutions}
@@ -372,6 +395,7 @@ class ReportReviewService:
             class_id=None,
             allowed_class_ids=frozenset({verified["class_id"]}),
         )
+        tracer = self._current_tracer()
         pub_result = self._gateway.invoke(
             "publish_report",
             {
@@ -381,12 +405,19 @@ class ReportReviewService:
             },
             actor=system_actor,
             caller_workflow="uc10_report",
+            tracer=tracer,
         )
         if pub_result.status != "SUCCESS":
             raise SecurityError(
                 409,
                 "CONFLICT",
                 pub_result.message_vi or "Không thể phát hành báo cáo tuần.",
+            )
+        if tracer is not None:
+            tracer.add_step(
+                "uc10_finalize_and_publish",
+                status="completed",
+                metadata={"total_attempts": total_attempts},
             )
 
         return {
@@ -470,15 +501,20 @@ class ReportReviewService:
 
         # Invoke LangGraph for closed week
         thread_id = f"uc10:{target_learner_id}:{start.isoformat()}"
-        self._graph.invoke(
-            {
-                "learner_id": target_learner_id,
-                "period_start": start.isoformat(),
-                "period_end": end.isoformat(),
-                "thread_id": thread_id,
-            },
-            config={"configurable": {"thread_id": thread_id}},
-        )
+        prev_tracer = self._current_tracer()
+        self._tracer_local.tracer = tracer
+        try:
+            self._graph.invoke(
+                {
+                    "learner_id": target_learner_id,
+                    "period_start": start.isoformat(),
+                    "period_end": end.isoformat(),
+                    "thread_id": thread_id,
+                },
+                config={"configurable": {"thread_id": thread_id}},
+            )
+        finally:
+            self._tracer_local.tracer = prev_tracer
 
         with session_scope(self._session_factory) as s:
             row = s.scalars(
@@ -557,6 +593,8 @@ class ReportReviewService:
         actor: ActorContext,
         attempt_id: str,
         req: TeacherReviewRequest,
+        *,
+        tracer: RunTracer | None = None,
     ) -> AttemptDetail:
         try:
             assert_teacher(actor)
@@ -671,13 +709,25 @@ class ReportReviewService:
             reason=req.reason,
         )
 
+        if tracer is not None:
+            tracer.add_step(
+                "uc10_teacher_review",
+                status="completed",
+                metadata={"attempt_id": attempt_id, "decision": req.decision},
+            )
+
         # Trigger UC-05 weakness extraction for Approve / Override only
         if req.decision in ("approve", "override") and self._memory_service is not None:
-            self._memory_service.extract_and_update_weaknesses(attempt_id)
+            self._memory_service.extract_and_update_weaknesses(attempt_id, tracer=tracer)
 
         # Resume paused LangGraph report ONLY if it exists in awaiting_teacher_review AND no pending left
         if submitted_at is not None:
-            self._maybe_resume_weekly_report(learner_id, submitted_at)
+            prev_tracer = self._current_tracer()
+            self._tracer_local.tracer = tracer
+            try:
+                self._maybe_resume_weekly_report(learner_id, submitted_at)
+            finally:
+                self._tracer_local.tracer = prev_tracer
 
         return detail
 
@@ -1009,16 +1059,20 @@ class ReportReviewService:
             "top_weaknesses": top_weaknesses,
         }
 
+        tracer = self._current_tracer()
+
         def _call_llm(errors: list[str], _attempt_idx: int) -> _RecommendationsLLMOutput:
             content = dumps_json(user_payload) or "{}"
             if errors:
                 content += f"\nFix these verification errors from your previous output: {errors}"
-            parsed, _usage, _lat = self._llm.generate_structured(
+            parsed, usage, _lat = self._llm.generate_structured(
                 call_key="uc10_recommendations",
                 system_prefix=system_prefix,
                 user_content=content,
                 response_schema=_RecommendationsLLMOutput,
             )
+            if tracer is not None:
+                tracer.record_llm_usage(usage)
             if isinstance(parsed, _RecommendationsLLMOutput):
                 return parsed
             return _RecommendationsLLMOutput.model_validate(parsed)
@@ -1031,7 +1085,9 @@ class ReportReviewService:
 
         try:
             corrector = BoundedSelfCorrection(max_retries=self._settings.MAX_SELF_CORRECTION_RETRIES)
-            outcome = corrector.run(_call_llm, _verify, step_prefix="uc10_recommendations")
+            outcome = corrector.run(
+                _call_llm, _verify, tracer=tracer, step_prefix="uc10_recommendations"
+            )
             if outcome.succeeded and outcome.value is not None:
                 return outcome.value.recommendations
             return [FALLBACK_RECOMMENDATION_VI]

@@ -1,0 +1,65 @@
+{
+  "run_id": "RUN-67ce0925c15a",
+  "uc_type": "uc03",
+  "status": "completed",
+  "steps": [
+    {
+      "step": "uc03_start_session",
+      "status": "completed",
+      "latency_ms": null,
+      "error_detail": null,
+      "metadata": {
+        "topic_id": "SPK-001"
+      }
+    },
+    {
+      "step": "uc03_grade_attempt_0",
+      "status": "completed",
+      "latency_ms": 1,
+      "error_detail": null
+    }
+  ],
+  "tool_calls": [],
+  "skills_activated": [
+    "speaking-examiner"
+  ],
+  "descriptor_refs": [
+    "speaking:FC:B0",
+    "speaking:FC:B1",
+    "speaking:FC:B2",
+    "speaking:FC:B3",
+    "speaking:FC:B4",
+    "speaking:FC:B5",
+    "speaking:FC:B6",
+    "speaking:FC:B7",
+    "speaking:FC:B8",
+    "speaking:FC:B9",
+    "speaking:GRA:B0",
+    "speaking:GRA:B1",
+    "speaking:GRA:B2",
+    "speaking:GRA:B3",
+    "speaking:GRA:B4",
+    "speaking:GRA:B5",
+    "speaking:GRA:B6",
+    "speaking:GRA:B7",
+    "speaking:GRA:B8",
+    "speaking:GRA:B9",
+    "speaking:LR:B0",
+    "speaking:LR:B1",
+    "speaking:LR:B2",
+    "speaking:LR:B3",
+    "speaking:LR:B4",
+    "speaking:LR:B5",
+    "speaking:LR:B6",
+    "speaking:LR:B7",
+    "speaking:LR:B8",
+    "speaking:LR:B9"
+  ],
+  "tokens_in": 4114,
+  "tokens_out": 182,
+  "estimated_cost_usd": 0.001137,
+  "latency_ms": 55,
+  "termination_reason": "completed",
+  "started_at": "2026-12-10T14:52:15.107738Z",
+  "finished_at": "2026-12-10T14:52:15.163721Z"
+}

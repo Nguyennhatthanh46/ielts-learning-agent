@@ -1,0 +1,48 @@
+{
+  "run_id": "RUN-964c2554d131",
+  "uc_type": "uc04",
+  "status": "completed",
+  "steps": [
+    {
+      "step": "uc04_two_layer_validation",
+      "status": "completed",
+      "latency_ms": null,
+      "error_detail": null,
+      "metadata": {
+        "n_draft": 10,
+        "layer1_failed": 2,
+        "layer2_mismatch": 3,
+        "invalid_rate": 0.5,
+        "layer2_agreement": 0.625
+      }
+    },
+    {
+      "step": "uc04_grade_rl",
+      "status": "completed",
+      "latency_ms": null,
+      "error_detail": null,
+      "metadata": {
+        "item_id": "LP-001",
+        "correct": 0,
+        "total": 10,
+        "band": null
+      }
+    },
+    {
+      "step": "uc05_extract_weaknesses",
+      "status": "completed",
+      "latency_ms": null,
+      "error_detail": null
+    }
+  ],
+  "tool_calls": [],
+  "skills_activated": [],
+  "descriptor_refs": [],
+  "tokens_in": 1404,
+  "tokens_out": 3,
+  "estimated_cost_usd": 0.000429,
+  "latency_ms": 21,
+  "termination_reason": "completed",
+  "started_at": "2026-12-10T14:52:15.243279Z",
+  "finished_at": "2026-12-10T14:52:15.265611Z"
+}

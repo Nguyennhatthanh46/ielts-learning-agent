@@ -1215,9 +1215,11 @@ def create_app(
         attempt_id: str,
         req: TeacherReviewRequest,
         actor: ActorContext = Depends(_get_actor),
+        x_run_id: str | None = Header(default=None, alias="X-Run-Id"),
         c: _AppContainer = Depends(_get_container),
     ) -> AttemptDetail:
-        return c.uc10.review_attempt(actor, attempt_id, req)
+        with _run_scope(c, uc_type="uc10", actor=actor, run_id=x_run_id) as tracer:
+            return c.uc10.review_attempt(actor, attempt_id, req, tracer=tracer)
 
     @app.get("/api/teacher/class-report", response_model=ClassWeeklyReport)
     def get_teacher_class_report(

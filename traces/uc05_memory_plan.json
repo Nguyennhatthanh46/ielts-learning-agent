@@ -1,0 +1,37 @@
+{
+  "run_id": "RUN-54992e0d70b8",
+  "uc_type": "uc05",
+  "status": "completed",
+  "steps": [
+    {
+      "step": "uc05_extract_weaknesses",
+      "status": "completed",
+      "latency_ms": null,
+      "error_detail": null
+    },
+    {
+      "step": "uc05_plan_llm",
+      "status": "failed",
+      "latency_ms": null,
+      "error_detail": "LLMTransportError"
+    },
+    {
+      "step": "uc05_plan_fallback",
+      "status": "completed",
+      "latency_ms": null,
+      "error_detail": null
+    }
+  ],
+  "tool_calls": [],
+  "skills_activated": [
+    "study-plan"
+  ],
+  "descriptor_refs": [],
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "estimated_cost_usd": 0.0,
+  "latency_ms": 13,
+  "termination_reason": "completed",
+  "started_at": "2026-12-10T14:52:15.299519Z",
+  "finished_at": "2026-12-10T14:52:15.313047Z"
+}

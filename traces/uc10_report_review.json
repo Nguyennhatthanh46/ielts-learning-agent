@@ -1,0 +1,104 @@
+{
+  "run_id": "EVAL-UC10-TRACE-REVIEW",
+  "uc_type": "uc10",
+  "status": "completed",
+  "steps": [
+    {
+      "step": "uc10_teacher_review",
+      "status": "completed",
+      "latency_ms": null,
+      "error_detail": null,
+      "metadata": {
+        "attempt_id": "ATT-A1-WT2-003",
+        "decision": "approve"
+      }
+    },
+    {
+      "step": "uc05_extract_weaknesses",
+      "status": "completed",
+      "latency_ms": null,
+      "error_detail": null
+    },
+    {
+      "step": "uc10_await_teacher_reviews",
+      "status": "completed",
+      "latency_ms": null,
+      "error_detail": null,
+      "metadata": {
+        "pending_count": 1
+      }
+    },
+    {
+      "step": "uc10_recommendations_attempt_0",
+      "status": "completed",
+      "latency_ms": 0,
+      "error_detail": null
+    },
+    {
+      "step": "uc10_finalize_and_publish",
+      "status": "completed",
+      "latency_ms": null,
+      "error_detail": null,
+      "metadata": {
+        "total_attempts": 2
+      }
+    }
+  ],
+  "tool_calls": [
+    {
+      "name": "publish_report",
+      "args": {
+        "report_id": "RPT-7e7e83f193b9",
+        "pending_attempt_ids": [],
+        "report": {
+          "report_id": "RPT-7e7e83f193b9",
+          "learner_id": "learner_a1",
+          "class_id": "CLASS-A",
+          "period_start": "2026-11-30",
+          "period_end": "2026-12-06",
+          "publication_status": "published",
+          "pending_attempt_ids": [],
+          "summary_stats": {
+            "total_attempts": 2,
+            "plan_completion_rate": null
+          },
+          "recorded_scores": [
+            {
+              "attempt_id": "ATT-A1-R001",
+              "skill": "reading",
+              "band": 6.5,
+              "score_source": "ai_estimated",
+              "recorded_at": "2026-12-02T03:00:00Z"
+            },
+            {
+              "attempt_id": "ATT-A1-WT2-003",
+              "skill": "writing",
+              "band": 7.0,
+              "score_source": "teacher_verified",
+              "recorded_at": "2026-12-10T14:52:17.020699Z"
+            }
+          ],
+          "top_weaknesses": [
+            "[reading] Confuses FALSE and NOT GIVEN in True/False/Not Given questions"
+          ],
+          "next_week_recommendations": [
+            "Ưu tiên hoàn thành các bài luyện Writing và Speaking bám sát điểm yếu trọng tâm tuần tới."
+          ],
+          "disclaimer": "Điểm ước lượng do AI chấm, chỉ dùng để luyện tập, không thay thế điểm thi chính thức"
+        }
+      },
+      "status": "SUCCESS",
+      "latency_ms": 3,
+      "error_code": null
+    }
+  ],
+  "skills_activated": [],
+  "descriptor_refs": [],
+  "tokens_in": 71,
+  "tokens_out": 18,
+  "estimated_cost_usd": 1.4e-05,
+  "latency_ms": 30,
+  "termination_reason": "completed",
+  "started_at": "2026-12-10T14:52:17.020699Z",
+  "finished_at": "2026-12-10T14:52:17.051681Z"
+}
