@@ -32,7 +32,7 @@
 | `T18` | Khung Frontend SPA, `textParity.ts`, `api.ts` & Shared Components | P4 | Hồ Văn Thành | `T02`, `T03` | `[x]` | `14/14 passed` (`textParity.test.ts`: 3 = 100% parity `text_parity.json`, `components.test.tsx`: 11); `tsc --noEmit` & `vite build` xanh; hồi quy backend `547/547` |
 | `T19a` | Trang `PlacementPage.tsx` (`UC-01`) | P4 | Nguyễn Nhật Thành | `T17`, `T18` | `[x]` | `5/5 passed` (`PlacementPage.test.tsx`), hồi quy frontend `19/19`; `tsc --noEmit` & `vite build` xanh |
 | `T19b` | Trang `ReadingListeningPage.tsx` (`UC-04`) | P4 | Nguyễn Phước Thiện | `T17`, `T18` | `[x]` | `tsc --noEmit` xanh, `vitest 19/19`, `vite build` xanh; ẩn script/đáp án trước nộp & hiện 3 chủ đề gợi ý khi `TOPIC_REJECTED` |
-| `T19c` | Trang `WritingPage.tsx` (`UC-02`, `UC-07`) | P4 | Hồ Văn Thành | `T17`, `T18` | `[ ]` | — |
+| `T19c` | Trang `WritingPage.tsx` (`UC-02`, `UC-07`) | P4 | Hồ Văn Thành | `T17`, `T18` | `[x]` | `4/4 passed` (`WritingPage.test.tsx`: Task 1 CSV+chart, Unicode span highlight, Hội đồng A/B/Moderator & ẩn điểm `pending_review`, `422→retry-scoring`); hồi quy frontend `23/23`, `tsc --noEmit` & `vite build` xanh; hồi quy backend `551/551` |
 | `T19d` | Trang `SpeakingPage.tsx` (`UC-03`) | P4 | Nguyễn Phước Thiện | `T17`, `T18` | `[x]` | `tsc --noEmit` xanh, `vitest 19/19`, `vite build` xanh; khôi phục `prep_seconds_remaining` sau reload, `Pronunciation = not_assessed`, `retry-scoring` |
 | `T19e` | Trang `PlanProgressPage.tsx` (`UC-05`, `UC-10`) | P4 | Trần Khôi Nguyên | `T17`, `T18` | `[ ]` | — |
 | `T19f` | Trang `TeacherPage.tsx` (`UC-10`, Metrics) | P4 | Lê Thiện | `T17`, `T18` | `[ ]` | — |

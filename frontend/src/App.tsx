@@ -4,6 +4,7 @@ import { AssistantPanel, NavTab, TopBar } from "./components";
 import { PlacementPage } from "./PlacementPage";
 import { ReadingListeningPage } from "./ReadingListeningPage";
 import { SpeakingPage } from "./SpeakingPage";
+import { WritingPage } from "./WritingPage";
 
 const TAB_PLACEHOLDERS: Record<NavTab, { title: string; uc: string; summary: string }> = {
   placement: {
@@ -136,6 +137,8 @@ export function App() {
           <PlacementPage activeAccount={activeAccount} onNavigateTab={setActiveTab} />
         ) : activeTab === "rl" ? (
           <ReadingListeningPage activeAccount={activeAccount} />
+        ) : activeTab === "writing" ? (
+          <WritingPage activeAccount={activeAccount} />
         ) : activeTab === "speaking" ? (
           <SpeakingPage activeAccount={activeAccount} />
         ) : (
