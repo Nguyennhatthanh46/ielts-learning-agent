@@ -26,7 +26,7 @@
 | `T13` | `UC-07` Hội đồng song song & Moderator (`uc07_council.py`) | P3 | Hồ Văn Thành | `T12` | `[ ]` | — |
 | `T14` | `UC-01` Kiểm tra đầu vào thích ứng (`uc01_placement.py`) | P3 | Nguyễn Nhật Thành | `T11` | `[x]` | `13/13 passed` (`test_uc01_placement.py`); hồi quy `491/491` |
 | `T15a` | `UC-03` Speaking Mock 3 phần & Chấm Transcript (`uc03_speaking.py`) | P3 | Nguyễn Phước Thiện | `T11` | `[x]` | `6/6 passed` (`test_uc03_speaking.py`: `EC-03.1..03.5`, `SEC-05`, procedural cap `8`, `failed→retry-scoring`); hồi quy `478/478` |
-| `T15b` | `UC-04` Sinh đề 2 lớp + TTS & Luyện tập R/L (`uc04_reading_listening.py`) | P3 | Nguyễn Phước Thiện | `T11` | `[ ]` | — |
+| `T15b` | `UC-04` Sinh đề 2 lớp + TTS & Luyện tập R/L (`uc04_reading_listening.py`) | P3 | Nguyễn Phước Thiện | `T11` | `[x]` | `8/8 passed` (`test_uc04_rl.py`: `EC-04.1..04.5`, `SEC-02`, lọc `≤ 20%`, `422`, `502 TTS`); hồi quy `499/499` |
 | `T16` | `UC-10` LangGraph + `SqliteSaver` Báo cáo & Duyệt điểm (`uc10_report_review.py`) | P3 | Lê Thiện | `T11` | `[ ]` | — |
 | `T17` | FastAPI Host (`app.py`), `security_redteam.jsonl` & Kiểm thử `SEC-01..07` | P3 | Nguyễn Nhật Thành | `T10b`, `T12`, `T13`, `T14`, `T15a`, `T15b`, `T16` | `[ ]` | — |
 | `T18` | Khung Frontend SPA, `textParity.ts`, `api.ts` & Shared Components | P4 | Hồ Văn Thành | `T02`, `T03` | `[ ]` | — |
