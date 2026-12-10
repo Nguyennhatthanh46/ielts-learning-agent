@@ -34,7 +34,7 @@
 | `T19b` | Trang `ReadingListeningPage.tsx` (`UC-04`) | P4 | Nguyễn Phước Thiện | `T17`, `T18` | `[x]` | `tsc --noEmit` xanh, `vitest 19/19`, `vite build` xanh; ẩn script/đáp án trước nộp & hiện 3 chủ đề gợi ý khi `TOPIC_REJECTED` |
 | `T19c` | Trang `WritingPage.tsx` (`UC-02`, `UC-07`) | P4 | Hồ Văn Thành | `T17`, `T18` | `[x]` | `4/4 passed` (`WritingPage.test.tsx`: Task 1 CSV+chart, Unicode span highlight, Hội đồng A/B/Moderator & ẩn điểm `pending_review`, `422→retry-scoring`); hồi quy frontend `23/23`, `tsc --noEmit` & `vite build` xanh; hồi quy backend `551/551` |
 | `T19d` | Trang `SpeakingPage.tsx` (`UC-03`) | P4 | Nguyễn Phước Thiện | `T17`, `T18` | `[x]` | `tsc --noEmit` xanh, `vitest 19/19`, `vite build` xanh; khôi phục `prep_seconds_remaining` sau reload, `Pronunciation = not_assessed`, `retry-scoring` |
-| `T19e` | Trang `PlanProgressPage.tsx` (`UC-05`, `UC-10`) | P4 | Trần Khôi Nguyên | `T17`, `T18` | `[ ]` | — |
+| `T19e` | Trang `PlanProgressPage.tsx` (`UC-05`, `UC-10`) | P4 | Trần Khôi Nguyên | `T17`, `T18` | `[x]` | `tsc --noEmit` sạch; Vitest 40/40 (PlanProgressPage 16, App.plan 1); `npm run build` OK |
 | `T19f` | Trang `TeacherPage.tsx` (`UC-10`, Metrics) | P4 | Lê Thiện | `T17`, `T18` | `[ ]` | — |
 | `T20` | Khung Đánh giá Tự động & Hồi quy (`evals/metrics.py`, `evals/run_all.py`) | P5 | Nguyễn Nhật Thành | `T08`, `T17` | `[x]` | `4/4 passed` (`test_evals.py`: đủ chỉ số `spec.md` §5.2, JSONL cache, `evals.run_all --version v2 --compare v1 --mock` xuất JSON/MD & `7/7` trace ẩn danh `0` rò rỉ); hồi quy backend `551/551` |
 | `T21` | Live Smoke, Evals Live, Tài liệu & Bàn giao (`README`, `AGENTS`, `traces/`) | P5 | Lê Thiện *(+ cả nhóm)* | `T19a`..`T19f`, `T20` | `[ ]` | — |
