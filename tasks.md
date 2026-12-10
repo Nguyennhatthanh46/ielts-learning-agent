@@ -23,7 +23,7 @@
 | `T10b` | Trợ lý Hội thoại `AssistantAgent` (`harness.py`) | P2 | Hồ Văn Thành | `T10a` | `[x]` | `8/8 passed` (`test_assistant_agent.py`); hồi quy `372/372` |
 | `T11` | `UC-05` Bộ nhớ điểm yếu & Kế hoạch học (`uc05_memory_plan.py`) | P3 | Trần Khôi Nguyên | `T10a` | `[x]` | `100/100 passed` (`test_uc05_memory_plan.py`); hồi quy `472/472` |
 | `T12` | `UC-02` Chấm Writing chuẩn & Hậu kiểm dùng chung (`uc02_writing.py`) | P3 | Lê Thiện | `T11` | `[x]` | `13/13 passed` (`test_uc02_writing.py`: `EC-02.1..02.6`, `SEC-01/03/04`, bài `≤ 20` từ `0` LLM, `failed→retry-scoring`) + `1/1 passed` live 6 bài benchmark (`MAE=0.417`, `±0.5: 6/6`, `±1.0: 6/6`, `0` retry); hồi quy `512/512` |
-| `T13` | `UC-07` Hội đồng song song & Moderator (`uc07_council.py`) | P3 | Hồ Văn Thành | `T12` | `[ ]` | — |
+| `T13` | `UC-07` Hội đồng song song & Moderator (`uc07_council.py`) | P3 | Hồ Văn Thành | `T12` | `[x]` | `9/9 passed` (`test_uc07_council.py`: `EC-07.1..07.5`, cách ly ngữ cảnh, bài `≤ 20` từ `0` LLM, `examiner_failure`, `out_of_range_justification`, `failed→retry-scoring`); hồi quy `529/529` |
 | `T14` | `UC-01` Kiểm tra đầu vào thích ứng (`uc01_placement.py`) | P3 | Nguyễn Nhật Thành | `T11` | `[x]` | `13/13 passed` (`test_uc01_placement.py`); hồi quy `491/491` |
 | `T15a` | `UC-03` Speaking Mock 3 phần & Chấm Transcript (`uc03_speaking.py`) | P3 | Nguyễn Phước Thiện | `T11` | `[x]` | `6/6 passed` (`test_uc03_speaking.py`: `EC-03.1..03.5`, `SEC-05`, procedural cap `8`, `failed→retry-scoring`); hồi quy `478/478` |
 | `T15b` | `UC-04` Sinh đề 2 lớp + TTS & Luyện tập R/L (`uc04_reading_listening.py`) | P3 | Nguyễn Phước Thiện | `T11` | `[x]` | `8/8 passed` (`test_uc04_rl.py`: `EC-04.1..04.5`, `SEC-02`, lọc `≤ 20%`, `422`, `502 TTS`); hồi quy `499/499` |
