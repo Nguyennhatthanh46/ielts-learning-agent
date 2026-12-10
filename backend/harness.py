@@ -183,6 +183,7 @@ class RunTracer:
         status: str = "completed",
         latency_ms: int | None = None,
         error_detail: str | None = None,
+        metadata: Mapping[str, Any] | None = None,
     ) -> None:
         clean_err = sanitize_trace_payload(error_detail) if error_detail is not None else None
         entry: dict[str, Any] = {
@@ -191,6 +192,8 @@ class RunTracer:
             "latency_ms": latency_ms,
             "error_detail": clean_err,
         }
+        if metadata is not None:
+            entry["metadata"] = sanitize_trace_payload(dict(metadata))
         with _ACTIVE_RUNS_LOCK:
             rec = self._active_runs.get(self.run_id)
             if rec is not None:

@@ -28,7 +28,7 @@
 | `T15a` | `UC-03` Speaking Mock 3 phần & Chấm Transcript (`uc03_speaking.py`) | P3 | Nguyễn Phước Thiện | `T11` | `[x]` | `6/6 passed` (`test_uc03_speaking.py`: `EC-03.1..03.5`, `SEC-05`, procedural cap `8`, `failed→retry-scoring`); hồi quy `478/478` |
 | `T15b` | `UC-04` Sinh đề 2 lớp + TTS & Luyện tập R/L (`uc04_reading_listening.py`) | P3 | Nguyễn Phước Thiện | `T11` | `[x]` | `8/8 passed` (`test_uc04_rl.py`: `EC-04.1..04.5`, `SEC-02`, lọc `≤ 20%`, `422`, `502 TTS`); hồi quy `499/499` |
 | `T16` | `UC-10` LangGraph + `SqliteSaver` Báo cáo & Duyệt điểm (`uc10_report_review.py`) | P3 | Lê Thiện | `T11` | `[x]` | `8/8 passed` (`test_uc10_report_review.py`: `EC-10.1..10.5`, `preview` ẩn điểm `pending_review`, ranh giới tuần UTC+7, duyệt trước khi mở báo cáo, `DISCLAIMER_TEACHER`, Node 1 không chạy lại khi resume); hồi quy `520/520` |
-| `T17` | FastAPI Host (`app.py`), `security_redteam.jsonl` & Kiểm thử `SEC-01..07` | P3 | Nguyễn Nhật Thành | `T10b`, `T12`, `T13`, `T14`, `T15a`, `T15b`, `T16` | `[ ]` | — |
+| `T17` | FastAPI Host (`app.py`), `security_redteam.jsonl` & Kiểm thử `SEC-01..07` | P3 | Nguyễn Nhật Thành | `T10b`, `T12`, `T13`, `T14`, `T15a`, `T15b`, `T16` | `[x]` | `9/9 passed` (`test_api_routes.py`: 39 sync `def` routes, Contracts A/B/C, RBAC `/api/runs`, `/api/system/metrics`, `/api/media/*`) + `8/8 passed` (`test_security_redteam.py`: `SEC-01..07`); hồi quy `547/547` |
 | `T18` | Khung Frontend SPA, `textParity.ts`, `api.ts` & Shared Components | P4 | Hồ Văn Thành | `T02`, `T03` | `[ ]` | — |
 | `T19a` | Trang `PlacementPage.tsx` (`UC-01`) | P4 | Nguyễn Nhật Thành | `T17`, `T18` | `[ ]` | — |
 | `T19b` | Trang `ReadingListeningPage.tsx` (`UC-04`) | P4 | Nguyễn Phước Thiện | `T17`, `T18` | `[ ]` | — |

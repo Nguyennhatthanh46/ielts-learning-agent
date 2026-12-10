@@ -275,3 +275,25 @@ def test_attempt_service_pending_review_escalation_and_uc07_redaction(seeded_sf)
         assert teacher_view.escalation_payload is not None
         assert teacher_view.assessment is not None
         assert teacher_view.assessment["arbitration_metrics"]["overall_delta"] == 1.0
+
+
+def test_run_tracer_add_step_accepts_optional_metadata(seeded_sf) -> None:
+    """RunTracer.add_step accepts optional metadata (used by UC-03/UC-04) and sanitizes forbidden keys."""
+    active_runs: dict = {}
+    tracer = RunTracer(
+        run_id="RUN-META-001",
+        uc_type="uc04",
+        actor_id="learner_a1",
+        session_factory=seeded_sf,
+        active_runs=active_runs,
+    )
+    tracer.add_step(
+        "uc04_grade_rl",
+        status="completed",
+        metadata={"item_id": "R001", "essay_text": "super secret essay text"},
+    )
+    live = tracer.get_status()
+    assert len(live.steps) == 1
+    assert live.steps[0].step == "uc04_grade_rl"
+    row = tracer.finish(status="completed", termination_reason="completed")
+    assert "super secret essay text" not in row.steps_json
