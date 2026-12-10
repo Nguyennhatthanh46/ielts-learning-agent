@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { ApiError, DemoAccount, api, setCurrentDemoUser } from "./api";
 import { AssistantPanel, NavTab, TopBar } from "./components";
 import { PlacementPage } from "./PlacementPage";
+import { ReadingListeningPage } from "./ReadingListeningPage";
+import { SpeakingPage } from "./SpeakingPage";
 
 const TAB_PLACEHOLDERS: Record<NavTab, { title: string; uc: string; summary: string }> = {
   placement: {
@@ -132,6 +134,10 @@ export function App() {
 
         {activeTab === "placement" ? (
           <PlacementPage activeAccount={activeAccount} onNavigateTab={setActiveTab} />
+        ) : activeTab === "rl" ? (
+          <ReadingListeningPage activeAccount={activeAccount} />
+        ) : activeTab === "speaking" ? (
+          <SpeakingPage activeAccount={activeAccount} />
         ) : (
           <section className="rounded-xl border border-line bg-surface p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-4">

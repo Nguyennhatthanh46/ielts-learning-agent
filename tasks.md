@@ -31,9 +31,9 @@
 | `T17` | FastAPI Host (`app.py`), `security_redteam.jsonl` & Kiểm thử `SEC-01..07` | P3 | Nguyễn Nhật Thành | `T10b`, `T12`, `T13`, `T14`, `T15a`, `T15b`, `T16` | `[x]` | `9/9 passed` (`test_api_routes.py`: 39 sync `def` routes, Contracts A/B/C, RBAC `/api/runs`, `/api/system/metrics`, `/api/media/*`) + `8/8 passed` (`test_security_redteam.py`: `SEC-01..07`); hồi quy `547/547` |
 | `T18` | Khung Frontend SPA, `textParity.ts`, `api.ts` & Shared Components | P4 | Hồ Văn Thành | `T02`, `T03` | `[x]` | `14/14 passed` (`textParity.test.ts`: 3 = 100% parity `text_parity.json`, `components.test.tsx`: 11); `tsc --noEmit` & `vite build` xanh; hồi quy backend `547/547` |
 | `T19a` | Trang `PlacementPage.tsx` (`UC-01`) | P4 | Nguyễn Nhật Thành | `T17`, `T18` | `[x]` | `5/5 passed` (`PlacementPage.test.tsx`), hồi quy frontend `19/19`; `tsc --noEmit` & `vite build` xanh |
-| `T19b` | Trang `ReadingListeningPage.tsx` (`UC-04`) | P4 | Nguyễn Phước Thiện | `T17`, `T18` | `[ ]` | — |
+| `T19b` | Trang `ReadingListeningPage.tsx` (`UC-04`) | P4 | Nguyễn Phước Thiện | `T17`, `T18` | `[x]` | `tsc --noEmit` xanh, `vitest 19/19`, `vite build` xanh; ẩn script/đáp án trước nộp & hiện 3 chủ đề gợi ý khi `TOPIC_REJECTED` |
 | `T19c` | Trang `WritingPage.tsx` (`UC-02`, `UC-07`) | P4 | Hồ Văn Thành | `T17`, `T18` | `[ ]` | — |
-| `T19d` | Trang `SpeakingPage.tsx` (`UC-03`) | P4 | Nguyễn Phước Thiện | `T17`, `T18` | `[ ]` | — |
+| `T19d` | Trang `SpeakingPage.tsx` (`UC-03`) | P4 | Nguyễn Phước Thiện | `T17`, `T18` | `[x]` | `tsc --noEmit` xanh, `vitest 19/19`, `vite build` xanh; khôi phục `prep_seconds_remaining` sau reload, `Pronunciation = not_assessed`, `retry-scoring` |
 | `T19e` | Trang `PlanProgressPage.tsx` (`UC-05`, `UC-10`) | P4 | Trần Khôi Nguyên | `T17`, `T18` | `[ ]` | — |
 | `T19f` | Trang `TeacherPage.tsx` (`UC-10`, Metrics) | P4 | Lê Thiện | `T17`, `T18` | `[ ]` | — |
 | `T20` | Khung Đánh giá Tự động & Hồi quy (`evals/metrics.py`, `evals/run_all.py`) | P5 | Nguyễn Nhật Thành | `T08`, `T17` | `[x]` | `4/4 passed` (`test_evals.py`: đủ chỉ số `spec.md` §5.2, JSONL cache, `evals.run_all --version v2 --compare v1 --mock` xuất JSON/MD & `7/7` trace ẩn danh `0` rò rỉ); hồi quy backend `551/551` |
