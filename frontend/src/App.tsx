@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, DemoAccount, api, setCurrentDemoUser } from "./api";
 import { AssistantPanel, NavTab, TopBar } from "./components";
+import { PlacementPage } from "./PlacementPage";
 
 const TAB_PLACEHOLDERS: Record<NavTab, { title: string; uc: string; summary: string }> = {
   placement: {
@@ -129,17 +130,21 @@ export function App() {
           </div>
         )}
 
-        <section className="rounded-xl border border-line bg-surface p-6">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-4">
-            <h1 className="text-xl font-bold text-ink">{currentSection.title}</h1>
-            <span className="rounded-md bg-subtle px-2.5 py-1 font-mono text-xs font-medium text-muted">
-              {currentSection.uc}
-            </span>
-          </div>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
-            {currentSection.summary}
-          </p>
-        </section>
+        {activeTab === "placement" ? (
+          <PlacementPage activeAccount={activeAccount} onNavigateTab={setActiveTab} />
+        ) : (
+          <section className="rounded-xl border border-line bg-surface p-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-4">
+              <h1 className="text-xl font-bold text-ink">{currentSection.title}</h1>
+              <span className="rounded-md bg-subtle px-2.5 py-1 font-mono text-xs font-medium text-muted">
+                {currentSection.uc}
+              </span>
+            </div>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
+              {currentSection.summary}
+            </p>
+          </section>
+        )}
       </main>
 
       <AssistantPanel
