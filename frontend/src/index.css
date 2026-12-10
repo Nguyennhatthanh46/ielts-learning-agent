@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-paper: #f7f5f0;
+  --bg-surface: #ffffff;
+  --bg-subtle: #efece4;
+  --text-ink: #171a1f;
+  --text-muted: #525b69;
+  --border-line: #dcd7cc;
+  --accent-primary: #1d4e89;
+  --accent-hover: #153c6b;
+  --accent-soft: #e9f0f8;
+}
+
+html,
+body {
+  background-color: var(--bg-paper);
+  color: var(--text-ink);
+  overflow-x: clip;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
