@@ -136,3 +136,12 @@ describe("ReadingListeningPage (UC-04 practice)", () => {
     expect(screen.getAllByTestId("gap-marker").length).toBeGreaterThanOrEqual(2);
   });
 });
+
+describe("ReadingListeningPage teacher view", () => {
+  it("hides the UC-04 generate tab for teachers", async () => {
+    const teacher: DemoAccount = { ...LEARNER, user_id: "teacher_ha", role: "teacher" };
+    render(<ReadingListeningPage activeAccount={teacher} />);
+    await screen.findByText("RP-TEST");
+    expect(screen.queryByRole("button", { name: /Sinh đề mới/ })).toBeNull();
+  });
+});

@@ -762,3 +762,18 @@ def test_input_length_limits_for_generate_topic_and_speaking_message(tmp_path: P
         )
         assert r_turn.status_code == 400
         assert ApiErrorResponse.model_validate(r_turn.json()).error_code == "INVALID_INPUT"
+
+
+def test_teacher_cannot_generate_uc04_items(tmp_path: Path) -> None:
+    """Only learners may generate UC-04 practice items (teachers review, they do not spend generation tokens)."""
+    llm = FakeLLMClient(responses={})
+    app = create_app(settings=_make_settings(tmp_path), llm_client=llm)
+    with TestClient(app) as client:
+        r = client.post(
+            "/api/uc04/generate",
+            headers=_headers("teacher_ha"),
+            json={"skill": "reading", "topic": "urban architecture", "target_band": 6.5},
+        )
+        assert r.status_code == 403
+        assert ApiErrorResponse.model_validate(r.json()).error_code == "ACCESS_DENIED"
+    assert llm.calls == []

@@ -1147,7 +1147,7 @@ Kiểm tra trước khi sửa: header đầu đang là `'﻿Year'`. Nếu `BankS
 
 Thêm vào `frontend/src/ReadingListeningPage.tsx`: ô nhập chủ đề thêm `maxLength={200}`. Tìm `value={genTopic}`.
 
-> **Chỉ làm khi chủ dự án đồng ý (không tự làm):** `uc04_reading_listening.generate_item` không kiểm tra vai trò, nên giáo viên cũng sinh đề được. Đặc tả không nói rõ. Nếu chủ dự án chốt "chỉ học viên", thêm ở đầu hàm `if actor.role != "learner": raise SecurityError(403, "ACCESS_DENIED", "Chỉ học viên được sinh bài luyện.")`, cùng mẫu với dòng 504 trong tệp đó.
+> **Đã làm (chủ dự án đồng ý):** `uc04_reading_listening.generate_item` không kiểm tra vai trò, nên giáo viên cũng sinh đề được. Đặc tả không nói rõ. Nếu chủ dự án chốt "chỉ học viên", thêm ở đầu hàm `if actor.role != "learner": raise SecurityError(403, "ACCESS_DENIED", "Chỉ học viên được sinh bài luyện.")`, cùng mẫu với dòng 504 trong tệp đó.
 
 ### BUG-15 (P1) Báo cáo lớp hỏng hoàn toàn khi dịch vụ embedding lỗi
 

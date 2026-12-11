@@ -414,6 +414,7 @@ export function ReadingListeningPage({
           >
             Kho đề luyện tập
           </button>
+          {activeAccount?.role !== "teacher" && (
           <button
             type="button"
             onClick={() => setSubTab("generate")}
@@ -425,6 +426,7 @@ export function ReadingListeningPage({
           >
             Sinh đề mới (UC-04)
           </button>
+          )}
         </div>
       </div>
 
@@ -434,7 +436,7 @@ export function ReadingListeningPage({
         </div>
       )}
 
-      {subTab === "generate" ? (
+      {subTab === "generate" && activeAccount?.role !== "teacher" ? (
         <section className="rounded-xl border border-line bg-surface p-6 space-y-5">
           <h2 className="text-base font-bold text-ink">Sinh bài luyện Reading / Listening mới</h2>
 

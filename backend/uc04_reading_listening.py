@@ -246,6 +246,8 @@ class ReadingListeningService:
         tracer: RunTracer | None = None,
     ) -> BankItemDetail:
         """Generate a validated Reading/Listening practice item and publish to PracticeBank."""
+        if actor.role != "learner":
+            raise SecurityError(403, "ACCESS_DENIED", "Chỉ học viên được sinh bài luyện.")
         if skill not in ("reading", "listening"):
             raise SecurityError(400, "INVALID_INPUT", f"Kỹ năng sinh đề không hợp lệ: {skill}")
         if not topic or not topic.strip():
