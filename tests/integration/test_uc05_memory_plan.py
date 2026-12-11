@@ -1158,3 +1158,23 @@ def test_f05_8_retention_removes_memory_and_plans_but_keeps_attempts(sf) -> None
     assert get_weakness(sf, "WK-ACTIVE") is not None
     with db.session_scope(sf) as s:
         assert s.get(Attempt, "R1") is not None
+
+
+def test_rl_quote_uses_source_coordinates_for_placement_attempts(sf) -> None:
+    """BUG-05: placement attempts quote the real bank prompt, not 'Question N'."""
+    prompts = {("PLC-R-LOW-01", 3): "Crystals called {{3}} formed inside."}
+    svc = MemoryPlanService(
+        session_factory=sf,
+        question_prompt_lookup=lambda iid, q: prompts.get((iid, q)),
+    )
+    quote = svc._rl_quote(
+        "PLC-SESSION:reading",
+        {
+            "question_number": 8,
+            "source_item_id": "PLC-R-LOW-01",
+            "source_question_number": 3,
+            "learner_answer": "fibres",
+            "accepted_answers": ["tobermorite"],
+        },
+    )
+    assert quote == "Q8: Crystals called ____ formed inside. | Ans: fibres | Key: tobermorite"

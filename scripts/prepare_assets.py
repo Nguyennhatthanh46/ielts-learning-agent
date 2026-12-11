@@ -43,7 +43,7 @@ from backend.db import (
     session_scope,
 )
 from backend.knowledge import BankService, KnowledgeIndex
-from backend.llm import GeminiClient, LLMClientProtocol
+from backend.llm import LLMClientProtocol, build_llm_client
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -379,7 +379,7 @@ def prepare_index(
 ) -> dict[str, Any]:
     """Build .npz vector index for plagiarism_corpus + R/L bank and backfill DB weakness embeddings."""
     settings = get_settings()
-    client = embedder or GeminiClient(settings=settings)
+    client = embedder or build_llm_client(settings)
     bank = BankService(bank_dir=bank_dir or settings.BANK_DIR, validate_minimums=validate_minimums)
     k_index = KnowledgeIndex(
         knowledge_dir=knowledge_dir or settings.KNOWLEDGE_DIR,
@@ -433,7 +433,7 @@ def prepare_audio(
     """Scan L001, practice listening parts, and placement listening clusters; synthesize missing .wav."""
     settings = get_settings()
     root = Path(bank_dir or settings.BANK_DIR).resolve()
-    client = tts_client or GeminiClient(settings=settings)
+    client = tts_client or build_llm_client(settings)
 
     candidate_files: list[Path] = []
     l001 = root / "practice" / "listening" / "full_tests" / "L001.json"

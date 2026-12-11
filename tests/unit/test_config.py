@@ -47,7 +47,7 @@ def test_default_api_key_is_empty_and_not_hardcoded(clean_config_env: None) -> N
 
 
 def test_default_env_example_model_settings(clean_config_env: None) -> None:
-    """Verify Settings includes all 6 keys from .env.example with matching defaults."""
+    """Verify Settings includes all 9 active keys from .env.example (6 Gemini + 3 provider switches)."""
     cfg = Settings(_env_file=None)
 
     assert cfg.GEMINI_API_KEY == ""
@@ -56,6 +56,8 @@ def test_default_env_example_model_settings(clean_config_env: None) -> None:
     assert cfg.EMBEDDING_MODEL_ID == "gemini-embedding-2"
     assert cfg.EMBEDDING_DIM == 768
     assert cfg.TTS_MODEL_ID == "gemini-3.8-flash-lite-tts"
+    assert (cfg.LLM_PROVIDER, cfg.EMBEDDING_PROVIDER, cfg.TTS_PROVIDER) == ("gemini", "gemini", "gemini")
+    assert cfg.GROQ_API_KEY == ""
 
     env_example = (PROJECT_ROOT / ".env.example").read_text(encoding="utf-8")
     env_keys = [
@@ -63,7 +65,7 @@ def test_default_env_example_model_settings(clean_config_env: None) -> None:
         for line in env_example.splitlines()
         if line.strip() and not line.strip().startswith("#")
     ]
-    assert len(env_keys) == 6
+    assert len(env_keys) == 9
     for key in env_keys:
         assert key in Settings.model_fields
 

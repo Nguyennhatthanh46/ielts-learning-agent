@@ -14,6 +14,7 @@ import {
 import {
   PlanProgressPage,
   addDays,
+  formatDateTimeVi,
   mondayOf,
   todayVn,
   validateGoals,
@@ -170,6 +171,10 @@ describe("helpers", () => {
     expect(validateGoals({ ...ok, targetBand: "3.5" }, "2026-12-11")).toHaveLength(1);
     expect(validateGoals({ ...ok, weeklyHours: "0" }, "2026-12-11")).toHaveLength(1);
     expect(validateGoals({ ...ok, weeklyHours: "2,5" }, "2026-12-11")).toEqual([]);
+    expect(validateGoals({ ...ok, weeklyHours: "168" }, "2026-12-11")).toEqual([]);
+    expect(validateGoals({ ...ok, weeklyHours: "169" }, "2026-12-11")).toEqual([
+      "Số giờ học mỗi tuần không thể vượt quá 168 giờ.",
+    ]);
   });
 
   it("validates weakness text 1..200 characters", () => {
@@ -382,5 +387,15 @@ describe("PlanProgressPage", () => {
     render(<PlanProgressPage activeAccount={LEARNER} />);
     expect(await screen.findByText(/Hãy lưu mục tiêu học tập ở trên/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Tạo / Cập nhật kế hoạch học" })).toBeDisabled();
+  });
+});
+
+describe("formatDateTimeVi", () => {
+  it("treats naive backend timestamps as UTC (Asia/Ho_Chi_Minh = UTC+7)", () => {
+    expect(formatDateTimeVi("2026-12-11T06:50:00")).toBe(formatDateTimeVi("2026-12-11T06:50:00Z"));
+    expect(formatDateTimeVi("2026-12-11T06:50:00.123456")).toContain("13:50");
+    expect(formatDateTimeVi("2026-12-11T13:50:00+07:00")).toContain("13:50");
+    expect(formatDateTimeVi(null)).toBe("—");
+    expect(formatDateTimeVi("not-a-date")).toBe("—");
   });
 });

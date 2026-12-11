@@ -851,3 +851,12 @@ def test_check_bank_similarity_deduplication(tmp_path: Path) -> None:
     non_dup = idx.check_bank_similarity(fresh_text, "reading")
     assert non_dup["is_duplicate"] is False
     assert non_dup["max_similarity"] <= 0.90
+
+
+def test_writing_task1_csv_headers_have_no_bom() -> None:
+    """BUG-13: data.csv files start with a UTF-8 BOM that must not leak into headers."""
+    from backend.config import get_settings
+
+    bank = BankService(get_settings().BANK_DIR)
+    tables = bank.get_internal_item("WT1-001")["content"]["assets"]["data_tables"]
+    assert tables and tables[0]["headers"][0] == "Year"

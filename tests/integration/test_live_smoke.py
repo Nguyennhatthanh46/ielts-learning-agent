@@ -11,7 +11,13 @@ from pydantic import BaseModel
 import pytest
 
 from backend.config import PROJECT_ROOT, Settings
-from backend.llm import GeminiClient, TTS_CHANNELS, TTS_SAMPLE_RATE, TTS_SAMPLE_WIDTH
+from backend.llm import (
+    TTS_CHANNELS,
+    TTS_SAMPLE_RATE,
+    TTS_SAMPLE_WIDTH,
+    LLMClientProtocol,
+    build_llm_client,
+)
 from backend.schemas import WritingLLMOutput
 
 pytestmark = pytest.mark.live_api
@@ -23,11 +29,19 @@ class _TopicCheck(BaseModel):
 
 
 @pytest.fixture(scope="module")
-def live_client() -> GeminiClient:
-    cfg = Settings()
-    if not cfg.GEMINI_API_KEY.strip():
-        pytest.skip("GEMINI_API_KEY is not configured in .env")
-    return GeminiClient(settings=cfg)
+def live_cfg() -> Settings:
+    return Settings()
+
+
+def _key_for(cfg: Settings, provider: str) -> str:
+    return (cfg.GROQ_API_KEY if provider == "groq" else cfg.GEMINI_API_KEY).strip()
+
+
+@pytest.fixture(scope="module")
+def live_client(live_cfg: Settings) -> LLMClientProtocol:
+    if not _key_for(live_cfg, live_cfg.LLM_PROVIDER):
+        pytest.skip(f"No API key configured in .env for LLM_PROVIDER={live_cfg.LLM_PROVIDER}")
+    return build_llm_client(live_cfg)
 
 
 def _assert_valid_wav(path: Path) -> None:
@@ -39,7 +53,7 @@ def _assert_valid_wav(path: Path) -> None:
         assert wf.getnframes() > 0
 
 
-def test_live_tier1_and_tier2_writing_schema(live_client: GeminiClient) -> None:
+def test_live_tier1_and_tier2_writing_schema(live_client: LLMClientProtocol) -> None:
     topic_res, usage1, _ = live_client.generate_structured(
         "uc04_topic_safety",
         "You verify whether an IELTS academic topic is safe and neutral. Return valid JSON.",
@@ -66,7 +80,9 @@ def test_live_tier1_and_tier2_writing_schema(live_client: GeminiClient) -> None:
     assert usage2.tokens_in > 0 and usage2.tokens_out > 0
 
 
-def test_live_embed_texts_768(live_client: GeminiClient) -> None:
+def test_live_embed_texts_768(live_client: LLMClientProtocol, live_cfg: Settings) -> None:
+    if live_cfg.EMBEDDING_PROVIDER != "gemini" or not live_cfg.GEMINI_API_KEY.strip():
+        pytest.skip("Live embedding check needs EMBEDDING_PROVIDER=gemini and GEMINI_API_KEY")
     vecs = live_client.embed_texts(
         [
             "Renewable energy reduces greenhouse gas emissions in cities.",
@@ -80,7 +96,11 @@ def test_live_embed_texts_768(live_client: GeminiClient) -> None:
     assert float(np.dot(vecs[0], vecs[1])) > float(np.dot(vecs[0], vecs[2]))
 
 
-def test_live_tts_1_2_3_speakers_and_l001_long_part(live_client: GeminiClient, tmp_path: Path) -> None:
+def test_live_tts_1_2_3_speakers_and_l001_long_part(
+    live_client: LLMClientProtocol, live_cfg: Settings, tmp_path: Path
+) -> None:
+    if not _key_for(live_cfg, live_cfg.TTS_PROVIDER):
+        pytest.skip(f"No API key configured in .env for TTS_PROVIDER={live_cfg.TTS_PROVIDER}")
     p1 = live_client.synthesize_speech(
         "Speaker 1: Good morning, and welcome to the university library orientation.",
         ["Speaker 1"],

@@ -24,6 +24,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from decimal import ROUND_FLOOR, Decimal
 import json
+import re
 from typing import Annotated, Any, Literal
 from uuid import uuid4
 from zoneinfo import ZoneInfo
@@ -116,6 +117,9 @@ Return one JSON object matching the StudyPlan schema."""
 # ---------------------------------------------------------------------------
 # LLM output contract for weakness extraction (internal)
 # ---------------------------------------------------------------------------
+
+
+_GAP_MARKER_RE = re.compile(r"\{\{\s*\d+\s*\}\}")
 
 
 class ExtractedWeakness(BaseModel):
@@ -434,10 +438,15 @@ class MemoryPlanService:
 
     def _rl_quote(self, item_id: str, result: Mapping[str, Any]) -> str:
         qnum = int(result["question_number"])
+        # UC-01 placement attempts store a synthetic item_id and renumbered questions;
+        # the original bank coordinates are kept in source_item_id / source_question_number.
+        source_item_id = str(result.get("source_item_id") or item_id)
+        source_qnum = int(result.get("source_question_number") or qnum)
+        prompt = _GAP_MARKER_RE.sub("____", self._question_prompt(source_item_id, source_qnum))
         answer = result.get("learner_answer")
         answer_text = str(answer).strip() if answer not in (None, "") else "(bỏ trống)"
         key = " / ".join(str(a) for a in result.get("accepted_answers") or []) or "(không có)"
-        return f"Q{qnum}: {self._question_prompt(item_id, qnum)} | Ans: {answer_text} | Key: {key}"
+        return f"Q{qnum}: {prompt} | Ans: {answer_text} | Key: {key}"
 
     @staticmethod
     def _rl_weakness_text(skill: str, question_type: str) -> str:

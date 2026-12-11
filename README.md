@@ -69,13 +69,31 @@ Công nghệ sử dụng:
 
 ### Yêu cầu môi trường
 * Python `3.11+` và Node.js `20+`.
-* Google `GEMINI_API_KEY`: chỉ cần khi bạn chạy ứng dụng thật, tạo file nghe và chỉ mục tìm kiếm, hoặc chạy kiểm thử gọi API (`live_api`, `--live`). Toàn bộ kiểm thử offline đều dùng `FakeLLMClient` nên không tốn lượt gọi API.
+* Khóa API (`GEMINI_API_KEY` hoặc `GROQ_API_KEY`): chỉ cần khi bạn chạy ứng dụng thật, tạo file nghe và chỉ mục tìm kiếm, hoặc chạy kiểm thử gọi API (`live_api`, `--live`). Toàn bộ kiểm thử offline đều dùng `FakeLLMClient` nên không tốn lượt gọi API.
 
 ### Bước 1: Tạo file cấu hình
 ```powershell
 Copy-Item .env.example .env   # Linux/macOS: cp .env.example .env
 ```
 Mở `.env` và điền `GEMINI_API_KEY`. Các biến chọn model (`TIER_1_MODEL_ID`, `TIER_2_MODEL_ID`, `EMBEDDING_MODEL_ID`, `EMBEDDING_DIM`, `TTS_MODEL_ID`) giữ nguyên theo [.env.example](.env.example).
+
+**Dùng Groq thay Gemini.** Lấy khóa tại https://console.groq.com/keys rồi điền vào `.env`:
+```dotenv
+LLM_PROVIDER=groq
+GROQ_API_KEY=gsk_...
+TIER_1_MODEL_ID=openai/gpt-oss-20b
+TIER_2_MODEL_ID=openai/gpt-oss-120b
+TIER_1_INPUT_PRICE_PER_1M=0.17
+TIER_1_OUTPUT_PRICE_PER_1M=0.36
+TIER_2_INPUT_PRICE_PER_1M=0.33
+TIER_2_OUTPUT_PRICE_PER_1M=0.71
+EMBEDDING_PROVIDER=hash
+EMBEDDING_MODEL_ID=hash-ngram-v1
+TTS_PROVIDER=groq
+```
+Groq không có API embeddings. Đặt `EMBEDDING_PROVIDER=hash` để chạy offline (chỉ bắt được sao chép gần nguyên văn), hoặc `EMBEDDING_PROVIDER=gemini` kèm `GEMINI_API_KEY` để so khớp ngữ nghĩa tốt hơn; khi đó giữ `EMBEDDING_MODEL_ID=gemini-embedding-2`. Nếu Groq từ chối định dạng JSON Schema, thêm `GROQ_RESPONSE_FORMAT=json_object`. Sửa điểm yếu và báo cáo lớp cần có embedding hoạt động.
+
+Sau khi đổi `EMBEDDING_PROVIDER` hoặc `EMBEDDING_MODEL_ID`, chạy lại `python scripts/prepare_assets.py --index`.
 
 ### Bước 2: Cài backend và chuẩn bị dữ liệu
 ```powershell

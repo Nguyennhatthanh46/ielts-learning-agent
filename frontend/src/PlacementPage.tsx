@@ -15,8 +15,11 @@ import {
   ConfirmModal,
   NavTab,
   ScoreBadge,
+  SharedStimulusView,
   TimerBar,
+  renderGapText,
 } from "./components";
+import type { SharedStimulus } from "./components";
 import { countWords } from "./textParity";
 
 export interface PlacementPageProps {
@@ -68,13 +71,6 @@ interface NormalizedQuestion {
   prompt: string;
   options: NormalizedOption[] | null;
   word_limit: number | null;
-}
-
-interface SharedStimulus {
-  format?: string | null;
-  title?: string | null;
-  body?: string | null;
-  table?: { headers?: string[]; rows?: string[][] } | null;
 }
 
 interface NormalizedGroup {
@@ -204,45 +200,6 @@ function extractRlContent(item: BankItemDetail): {
   }
 
   return { title, audioPath, paragraphs, groups };
-}
-
-function renderSharedStimulus(stimulus: SharedStimulus | null) {
-  if (!stimulus) return null;
-  const tbl = stimulus.table;
-  return (
-    <div className="rounded-md border border-line bg-paper p-3.5 text-sm text-ink">
-      {stimulus.title && <div className="mb-1.5 font-semibold text-ink">{stimulus.title}</div>}
-      {stimulus.body && (
-        <p className="whitespace-pre-wrap leading-relaxed text-ink">{stimulus.body}</p>
-      )}
-      {tbl && Array.isArray(tbl.headers) && tbl.headers.length > 0 && (
-        <div className="mt-2 overflow-x-auto rounded border border-line bg-surface">
-          <table className="min-w-full border-collapse text-left text-xs">
-            <thead className="bg-subtle text-ink">
-              <tr>
-                {tbl.headers.map((h, idx) => (
-                  <th key={idx} className="border-b border-line px-3 py-2 font-semibold">
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {(tbl.rows ?? []).map((row, rIdx) => (
-                <tr key={rIdx}>
-                  {tbl.headers!.map((_, cIdx) => (
-                    <td key={cIdx} className="px-3 py-2 text-ink">
-                      {row[cIdx] ?? ""}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </div>
-  );
 }
 
 function PlacementResultView({
@@ -390,6 +347,14 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
   const [busy, setBusy] = useState(false);
   const [activeRunId, setActiveRunId] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const errorRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (!errorMessage) return;
+    // Optional calls: jsdom (Vitest) does not implement scrollIntoView.
+    errorRef.current?.scrollIntoView?.({ behavior: "smooth", block: "center" });
+    errorRef.current?.focus?.({ preventScroll: true });
+  }, [errorMessage]);
   const [recoveredNotice, setRecoveredNotice] = useState(false);
 
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -403,11 +368,22 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
 
   const isTeacher = activeAccount?.role === "teacher";
 
-  // Reset per-step inputs whenever active item or phase changes
+  const pageTopRef = useRef<HTMLDivElement | null>(null);
+  const lastStepKeyRef = useRef<string | null>(null);
+
+  // Reset per-step inputs whenever active item or phase changes, and bring the new step into view
   useEffect(() => {
     setAnswers({});
     setEssayText("");
     setSpeakingInput("");
+    const stepKey = session
+      ? `${session.session_id}:${session.current_phase}:${session.current_item?.item_id ?? ""}`
+      : null;
+    if (lastStepKeyRef.current !== null && stepKey !== null && stepKey !== lastStepKeyRef.current) {
+      pageTopRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+    }
+    lastStepKeyRef.current = stepKey;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session?.session_id, session?.current_phase, session?.current_item?.item_id]);
 
   // Load or recover active placement session when learner account changes
@@ -589,7 +565,7 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
     return (
       <div className="space-y-4">
         {errorMessage && (
-          <div role="alert" className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900">
+          <div ref={errorRef} tabIndex={-1} role="alert" className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900">
             {errorMessage}
           </div>
         )}
@@ -608,7 +584,7 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
     return (
       <div className="space-y-4">
         {errorMessage && (
-          <div role="alert" className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900">
+          <div ref={errorRef} tabIndex={-1} role="alert" className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900">
             {errorMessage}
           </div>
         )}
@@ -706,9 +682,9 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
   const activeModal = confirmKind ? confirmConfig[confirmKind] : null;
 
   return (
-    <div className="space-y-4">
+    <div ref={pageTopRef} className="space-y-4">
       {errorMessage && (
-        <div role="alert" className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900">
+        <div ref={errorRef} tabIndex={-1} role="alert" className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900">
           {errorMessage}
         </div>
       )}
@@ -744,7 +720,8 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
             </h1>
             <p className="text-xs text-muted">
               Phiên <span className="font-mono">{session.session_id}</span>
-              {session.current_item?.difficulty
+              {session.current_item?.difficulty &&
+              (session.current_phase === "reading" || session.current_phase === "listening")
                 ? ` · Mức độ hiện tại: ${DIFFICULTY_VI[session.current_item.difficulty] ?? session.current_item.difficulty}`
                 : ""}
             </p>
@@ -839,6 +816,7 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
               audioPath={rlData.audioPath}
               title={`Nghe cụm Listening: ${rlData.title}`}
               showTranscript={false}
+              hiddenTranscriptNote="Bài kiểm tra đầu vào không hiển thị bản ghi lời thoại. Hãy nghe kỹ để trả lời các câu hỏi bên dưới."
             />
           )}
 
@@ -869,7 +847,7 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
                   </div>
                 )}
 
-                {renderSharedStimulus(grp.shared_stimulus)}
+                <SharedStimulusView stimulus={grp.shared_stimulus} />
 
                 <div className="space-y-4">
                   {grp.questions.map((q) => {
@@ -890,7 +868,7 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
                           className="rounded-lg border border-line bg-paper p-3.5"
                         >
                           <legend className="px-1 text-sm font-medium text-ink">
-                            <span className="font-bold">Câu {q.question_number}.</span> {q.prompt}
+                            <span className="font-bold">Câu {q.question_number}.</span> {renderGapText(q.prompt)}
                           </legend>
                           <div className="mt-2 flex flex-wrap gap-2">
                             {fixedChoices.map((choice) => (
@@ -928,7 +906,7 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
                           className="rounded-lg border border-line bg-paper p-3.5"
                         >
                           <label htmlFor={selectId} className="block text-sm font-medium text-ink">
-                            <span className="font-bold">Câu {q.question_number}.</span> {q.prompt}
+                            <span className="font-bold">Câu {q.question_number}.</span> {renderGapText(q.prompt)}
                           </label>
                           <select
                             id={selectId}
@@ -956,7 +934,7 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
                           className="rounded-lg border border-line bg-paper p-3.5"
                         >
                           <legend className="px-1 text-sm font-medium text-ink">
-                            <span className="font-bold">Câu {q.question_number}.</span> {q.prompt}
+                            <span className="font-bold">Câu {q.question_number}.</span> {renderGapText(q.prompt)}
                           </legend>
                           <div className="mt-2 space-y-1.5">
                             {q.options.map((opt) => (
@@ -997,7 +975,7 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
                         className="rounded-lg border border-line bg-paper p-3.5"
                       >
                         <label htmlFor={inputId} className="block text-sm font-medium text-ink">
-                          <span className="font-bold">Câu {q.question_number}.</span> {q.prompt}
+                          <span className="font-bold">Câu {q.question_number}.</span> {renderGapText(q.prompt)}
                         </label>
                         <input
                           id={inputId}

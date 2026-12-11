@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ApiError,
   AttemptDetail,
@@ -16,12 +16,21 @@ import {
   AudioPlayer,
   ConfirmModal,
   ScoreBadge,
+  SharedStimulusView,
   TimerBar,
+  formatTopicLabel,
+  renderGapText,
 } from "./components";
+import type { SharedStimulus } from "./components";
 
 export interface ReadingListeningPageProps {
   activeAccount: DemoAccount | null;
   initialActivityId?: string | null;
+}
+
+interface RLOption {
+  key: string;
+  text: string;
 }
 
 interface FlatQuestion {
@@ -29,10 +38,14 @@ interface FlatQuestion {
   question_type: string;
   instruction?: string;
   prompt: string;
-  options?: string[] | null;
+  options?: RLOption[] | null;
   word_limit?: number | null;
   allow_number?: boolean | null;
   sectionLabel?: string;
+  /** True for the first question of a bank question group, and for every question of a flat set. */
+  groupStart: boolean;
+  /** Shared notes/table/summary of the group; set only on the group's first question. */
+  groupStimulus?: SharedStimulus | null;
 }
 
 interface NormalizedSection {
@@ -40,6 +53,33 @@ interface NormalizedSection {
   audioPath: string | null;
   paragraphs: string[];
   questions: FlatQuestion[];
+}
+
+/** Same prefix rule as backend/deterministic.py `_OPTION_PREFIX_RE` ("A. text", "ii) text", "3 - text"). */
+const OPTION_PREFIX_RE = /^\s*([A-Za-z0-9]+)\s*[.):-]\s+(.*)$/;
+
+/** Bank options are `{key, text}` objects; generated practice sets may use plain strings ("A. text"). */
+function normalizeRlOptions(raw: unknown): RLOption[] | null {
+  if (!Array.isArray(raw) || raw.length === 0) return null;
+  const out: RLOption[] = [];
+  for (const item of raw) {
+    if (typeof item === "string") {
+      const trimmed = item.trim();
+      if (!trimmed) continue;
+      const m = trimmed.match(OPTION_PREFIX_RE);
+      out.push(m ? { key: m[1], text: m[2].trim() || m[1] } : { key: trimmed, text: trimmed });
+    } else if (item && typeof item === "object") {
+      const obj = item as Record<string, unknown>;
+      const key = String(obj.key ?? obj.value ?? "").trim();
+      const text = String(obj.text ?? obj.label ?? key).trim();
+      if (key) out.push({ key, text });
+    }
+  }
+  return out.length > 0 ? out : null;
+}
+
+function asStimulus(raw: unknown): SharedStimulus | null {
+  return raw && typeof raw === "object" ? (raw as SharedStimulus) : null;
 }
 
 function extractSections(item: BankItemDetail): NormalizedSection[] {
@@ -72,21 +112,27 @@ function extractSections(item: BankItemDetail): NormalizedSection[] {
         for (const grp of sec.question_groups as Array<Record<string, unknown>>) {
           const grpType = String(grp.question_type ?? "");
           const grpInstr = typeof grp.instruction === "string" ? grp.instruction : undefined;
-          const grpOpts = Array.isArray(grp.shared_options) ? (grp.shared_options as string[]) : null;
+          const grpOpts = normalizeRlOptions(grp.shared_options);
+          const grpStimulus = asStimulus(grp.shared_stimulus);
           const grpWl = typeof grp.word_limit === "number" ? grp.word_limit : null;
           const grpAllowNum = typeof grp.allow_number === "boolean" ? grp.allow_number : false;
-          for (const q of (grp.questions as Array<Record<string, unknown>>) ?? []) {
+          const grpQuestions = Array.isArray(grp.questions)
+            ? (grp.questions as Array<Record<string, unknown>>)
+            : [];
+          grpQuestions.forEach((q, qIdx) => {
             questions.push({
               question_number: Number(q.question_number),
               question_type: String(q.question_type ?? grpType),
               instruction: typeof q.instruction === "string" ? q.instruction : grpInstr,
               prompt: String(q.prompt ?? ""),
-              options: Array.isArray(q.options) ? (q.options as string[]) : grpOpts,
+              options: normalizeRlOptions(q.options) ?? grpOpts,
               word_limit: typeof q.word_limit === "number" ? q.word_limit : grpWl,
               allow_number: typeof q.allow_number === "boolean" ? q.allow_number : grpAllowNum,
               sectionLabel: label,
+              groupStart: qIdx === 0,
+              groupStimulus: qIdx === 0 ? grpStimulus : null,
             });
-          }
+          });
         }
       } else if (Array.isArray(sec.questions)) {
         for (const q of sec.questions as Array<Record<string, unknown>>) {
@@ -95,10 +141,12 @@ function extractSections(item: BankItemDetail): NormalizedSection[] {
             question_type: String(q.question_type ?? ""),
             instruction: typeof q.instruction === "string" ? q.instruction : undefined,
             prompt: String(q.prompt ?? ""),
-            options: Array.isArray(q.options) ? (q.options as string[]) : null,
+            options: normalizeRlOptions(q.options),
             word_limit: typeof q.word_limit === "number" ? q.word_limit : null,
             allow_number: typeof q.allow_number === "boolean" ? q.allow_number : false,
             sectionLabel: label,
+            groupStart: true,
+            groupStimulus: null,
           });
         }
       }
@@ -120,19 +168,21 @@ function extractSections(item: BankItemDetail): NormalizedSection[] {
         question_type: String(q.question_type ?? ""),
         instruction: typeof q.instruction === "string" ? q.instruction : undefined,
         prompt: String(q.prompt ?? ""),
-        options: Array.isArray(q.options) ? (q.options as string[]) : null,
+        options: normalizeRlOptions(q.options),
         word_limit: typeof q.word_limit === "number" ? q.word_limit : null,
         allow_number: typeof q.allow_number === "boolean" ? q.allow_number : false,
+        groupStart: true,
+        groupStimulus: null,
       }))
     : [];
 
   return [{ title, audioPath, paragraphs, questions }];
 }
 
-function optionValue(opt: string): string {
-  const m = opt.match(/^([A-Za-z0-9ivxIVX]+)\.\s/);
-  return m ? m[1] : opt;
-}
+const FIXED_CHOICES: Record<string, string[]> = {
+  true_false_not_given: ["TRUE", "FALSE", "NOT GIVEN"],
+  yes_no_not_given: ["YES", "NO", "NOT GIVEN"],
+};
 
 export function ReadingListeningPage({
   activeAccount,
@@ -316,6 +366,15 @@ export function ReadingListeningPage({
   );
 
   const sections = useMemo(() => (activeItem ? extractSections(activeItem) : []), [activeItem]);
+  const unansweredCount = useMemo(() => {
+    const total = sections.reduce((n, s) => n + s.questions.length, 0);
+    const answered = sections.reduce(
+      (n, s) =>
+        n + s.questions.filter((q) => (answers[String(q.question_number)] ?? "").trim().length > 0).length,
+      0,
+    );
+    return total - answered;
+  }, [sections, answers]);
   const rlAssessment = useMemo(() => {
     if (!submittedDetail?.assessment) return null;
     return submittedDetail.assessment as unknown as ReadingListeningAttempt;
@@ -423,6 +482,7 @@ export function ReadingListeningPage({
                 id="uc04-topic"
                 type="text"
                 value={genTopic}
+                maxLength={200}
                 onChange={(e) => setGenTopic(e.target.value)}
                 disabled={generating}
                 placeholder="VD: Urban green roofs, Maritime navigation..."
@@ -519,7 +579,7 @@ export function ReadingListeningPage({
                           {it.question_type === "full_test" ? "Full Test (40 câu)" : "Bài lẻ"}
                         </span>
                       </div>
-                      <div className="mt-1 text-sm font-medium text-ink">{it.topic}</div>
+                      <div className="mt-1 text-sm font-medium text-ink">{formatTopicLabel(it.topic)}</div>
                       <div className="mt-1 flex gap-3 text-xs text-muted">
                         <span>Band ~{it.target_band.toFixed(1)}</span>
                         {it.recommended_minutes && <span>{it.recommended_minutes} phút</span>}
@@ -649,10 +709,36 @@ export function ReadingListeningPage({
                         const qKey = String(q.question_number);
                         const val = answers[qKey] ?? "";
                         const res = resultsByQNum.get(q.question_number);
+                        const choiceList: RLOption[] | null =
+                          q.options && q.options.length > 0
+                            ? q.options
+                            : FIXED_CHOICES[q.question_type]
+                              ? FIXED_CHOICES[q.question_type].map((c) => ({ key: c, text: c }))
+                              : null;
+                        // "Choose TWO letters": a letter picked in one selection slot is locked in the sibling slot
+                        const siblingAnswers =
+                          q.question_type === "multiple_choice_multi"
+                            ? sec.questions
+                                .filter(
+                                  (o) =>
+                                    o.question_type === "multiple_choice_multi" &&
+                                    o.question_number !== q.question_number &&
+                                    o.sectionLabel === q.sectionLabel,
+                                )
+                                .map((o) => answers[String(o.question_number)])
+                            : [];
 
                         return (
+                          <Fragment key={q.question_number}>
+                          {q.groupStart && (q.instruction || q.groupStimulus) ? (
+                            <div className="space-y-2 pt-1">
+                              {q.instruction && (
+                                <p className="text-xs italic text-muted">{q.instruction}</p>
+                              )}
+                              {q.groupStimulus && <SharedStimulusView stimulus={q.groupStimulus} />}
+                            </div>
+                          ) : null}
                           <div
-                            key={q.question_number}
                             className={`rounded-lg border p-3.5 ${
                               res
                                 ? res.is_correct
@@ -661,22 +747,19 @@ export function ReadingListeningPage({
                                 : "border-line bg-paper"
                             }`}
                           >
-                            {q.instruction && (
-                              <div className="mb-1 text-xs italic text-muted">{q.instruction}</div>
-                            )}
                             <div className="text-sm font-medium text-ink">
                               <span className="mr-1.5 font-mono font-bold">Q{q.question_number}.</span>
-                              {q.prompt}
+                              {renderGapText(q.prompt)}
                             </div>
 
-                            {q.options && q.options.length > 0 ? (
+                            {choiceList ? (
                               <div className="mt-2 flex flex-wrap gap-2">
-                                {q.options.map((opt) => {
-                                  const optVal = optionValue(opt);
+                                {choiceList.map((opt) => {
+                                  const optVal = opt.key;
                                   const checked = val === optVal;
                                   return (
                                     <label
-                                      key={opt}
+                                      key={opt.key}
                                       className={`cursor-pointer rounded-md border px-3 py-1.5 text-xs ${
                                         checked
                                           ? "border-accent bg-accent/10 font-semibold text-ink"
@@ -688,13 +771,13 @@ export function ReadingListeningPage({
                                         name={`q-${q.question_number}`}
                                         value={optVal}
                                         checked={checked}
-                                        disabled={isSubmitted}
+                                        disabled={isSubmitted || siblingAnswers.includes(optVal)}
                                         onChange={() =>
                                           setAnswers((prev) => ({ ...prev, [qKey]: optVal }))
                                         }
                                         className="mr-1.5"
                                       />
-                                      {opt}
+                                      {opt.text === opt.key ? opt.text : `${opt.key}. ${opt.text}`}
                                     </label>
                                   );
                                 })}
@@ -748,6 +831,7 @@ export function ReadingListeningPage({
                               </div>
                             )}
                           </div>
+                          </Fragment>
                         );
                       })}
                     </div>
@@ -762,7 +846,7 @@ export function ReadingListeningPage({
       <ConfirmModal
         open={confirmOpen}
         title="Xác nhận nộp bài"
-        description="Sau khi nộp bài, hệ thống sẽ chấm điểm, mở khóa đáp án chuẩn và script Listening (nếu có). Bạn có chắc chắn muốn nộp?"
+        description={`${unansweredCount > 0 ? `Bạn còn ${unansweredCount} câu chưa trả lời. ` : ""}Sau khi nộp bài, hệ thống sẽ chấm điểm, mở khóa đáp án chuẩn và script Listening (nếu có). Bạn có chắc chắn muốn nộp?`}
         confirmLabel="Nộp bài ngay"
         busy={submitting}
         onConfirm={() => void handleConfirmSubmit()}

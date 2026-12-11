@@ -106,6 +106,7 @@ SPEAKING_MIN_VALID_ANSWERS = 4
 SPEAKING_MAX_REMINDERS_PER_QUESTION = 2
 WRITING_DEFAULT_MIN_WORDS = 100
 WRITING_DETERMINISTIC_SHORT_MAX_WORDS = 20
+_DIFFICULTY_VI = {"low": "dễ", "mid": "trung bình", "high": "khó"}
 
 _WRITING_DIAG_SYSTEM = """You are an IELTS Academic diagnostic Writing examiner for UC-01 placement.
 Evaluate a short Task 2 placement essay against the provided IELTS Writing Task 2 Band Descriptors (Band 0-9).
@@ -430,6 +431,9 @@ class PlacementService:
         q_offset = len(rl_skill_state["question_results"])
         for idx, qr in enumerate(graded, start=1):
             entry = qr.model_dump(mode="json")
+            # Keep the bank coordinates so UC-05 can quote the real question prompt later.
+            entry["source_item_id"] = item_id
+            entry["source_question_number"] = int(qr.question_number)
             entry["question_number"] = q_offset + idx
             rl_skill_state["question_results"].append(entry)
 
@@ -460,9 +464,9 @@ class PlacementService:
             "band_range": est["band_range"],
             "confidence": est["confidence"],
             "evidence": (
-                f"Completed {clusters_done} adaptive {phase} clusters "
-                f"({total_correct}/{total_items} correct; path: "
-                f"{' -> '.join(h['difficulty'] for h in rl_skill_state['history'])})."
+                f"Hoàn thành {clusters_done} cụm {phase.capitalize()} thích ứng "
+                f"({total_correct}/{total_items} câu đúng; lộ trình độ khó: "
+                f"{' → '.join(_DIFFICULTY_VI.get(h['difficulty'], h['difficulty']) for h in rl_skill_state['history'])})."
             ),
         }
 
@@ -509,7 +513,7 @@ class PlacementService:
             )
             is_short = True
             band = 1.0
-            evidence_summary = f"Deterministic short writing diagnostic ({wc} words <= 20 -> Band 1.0)."
+            evidence_summary = f"Bài viết ngắn ({wc} từ, không quá 20 từ) được chấm tất định Band 1.0."
         else:
             assessment = self._grade_writing_with_llm(
                 attempt_id=placeholder_attempt_id,
@@ -522,8 +526,8 @@ class PlacementService:
             is_short = False
             band = float(assessment.overall_band)
             evidence_summary = (
-                f"Diagnostic Writing Task 2 ({wc} words; "
-                f"flags: {', '.join(assessment.flags) if assessment.flags else 'none'})."
+                f"Writing Task 2 chẩn đoán ({wc} từ; cờ cảnh báo: "
+                f"{', '.join(assessment.flags) if assessment.flags else 'không có'})."
             )
 
         state["writing_record"] = {
@@ -703,7 +707,7 @@ class PlacementService:
             "band_estimate": band,
             "band_range": [max(0.0, band - 1.0), min(9.0, band + 1.0)],
             "confidence": "medium",
-            "evidence": f"Diagnostic Speaking Part 1 ({len(answers)} valid English responses; FC/LR/GRA assessed).",
+            "evidence": f"Speaking Part 1 chẩn đoán ({len(answers)} câu trả lời tiếng Anh hợp lệ; đã đánh giá FC/LR/GRA).",
         }
         return self._finalize_session(actor, session_id, state, tracer=tracer)
 
@@ -841,7 +845,13 @@ class PlacementService:
         try:
             outcome = corrector.run(_generate, _verify, tracer=tracer, step_prefix="uc01_writing_diag")
         except LLMTransportError as exc:
-            raise SecurityError(422, "SCORING_FAILED", f"Lỗi kết nối mô hình khi chấm Writing đầu vào: {exc}") from exc
+            raise SecurityError(
+                422,
+                "SCORING_FAILED",
+                "Dịch vụ AI tạm thời gián đoạn nên chưa chấm được phần Writing đầu vào. "
+                "Bài viết của bạn vẫn được giữ, vui lòng thử nộp lại sau ít phút.",
+                details={"reason": str(exc)},
+            ) from exc
 
         if not outcome.succeeded or verified_output is None:
             raise SecurityError(
@@ -954,7 +964,13 @@ class PlacementService:
         try:
             outcome = corrector.run(_generate, _verify, tracer=tracer, step_prefix="uc01_speaking_diag")
         except LLMTransportError as exc:
-            raise SecurityError(422, "SCORING_FAILED", f"Lỗi kết nối mô hình khi chấm Speaking đầu vào: {exc}") from exc
+            raise SecurityError(
+                422,
+                "SCORING_FAILED",
+                "Dịch vụ AI tạm thời gián đoạn nên chưa chấm được phần Speaking đầu vào. "
+                "Câu trả lời của bạn vẫn được giữ, vui lòng thử nộp lại sau ít phút.",
+                details={"reason": str(exc)},
+            ) from exc
 
         if not outcome.succeeded or verified_out is None:
             raise SecurityError(

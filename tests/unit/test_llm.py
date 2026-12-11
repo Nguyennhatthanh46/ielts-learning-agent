@@ -4,18 +4,23 @@ from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
 import io
+import json
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 import wave
 
 from google.genai import errors as genai_errors
+import httpx
 import numpy as np
 from pydantic import BaseModel, ValidationError
 import pytest
 
 from backend.config import Settings
 from backend.llm import (
+    CompositeLLMClient,
+    GroqClient,
+    build_llm_client,
     FakeLLMClient,
     GeminiClient,
     LLMClientProtocol,
@@ -544,3 +549,152 @@ def test_fake_llm_client_queue_callable_exception_and_thread_safety(tmp_path: Pa
     failing_fake = FakeLLMClient(settings=cfg, tts_error=LLMTransportError("tts down"))
     with pytest.raises(LLMTransportError, match="tts down"):
         failing_fake.synthesize_speech("Speaker 1: Hello.", ["Speaker 1"], tmp_path / "fail.wav")
+
+
+# ---------------------------------------------------------------------------
+# Groq provider (mocked HTTP transport, no network)
+# ---------------------------------------------------------------------------
+
+
+class _GroqOut(BaseModel):
+    band: float
+    note: str
+
+
+def _groq_cfg(**overrides: Any) -> Settings:
+    base: dict[str, Any] = {
+        "_env_file": None,
+        "LLM_PROVIDER": "groq",
+        "GROQ_API_KEY": "gsk_test_key",
+        "TIER_1_MODEL_ID": "openai/gpt-oss-20b",
+        "TIER_2_MODEL_ID": "openai/gpt-oss-120b",
+    }
+    base.update(overrides)
+    return Settings(**base)
+
+
+def _groq_client(cfg: Settings, handler: Any, sleeps: list[float] | None = None) -> GroqClient:
+    http = httpx.Client(
+        base_url=cfg.GROQ_BASE_URL,
+        headers={"Authorization": f"Bearer {cfg.GROQ_API_KEY}"},
+        transport=httpx.MockTransport(handler),
+    )
+    return GroqClient(
+        settings=cfg,
+        http_client=http,
+        sleep_fn=(sleeps.append if sleeps is not None else (lambda _s: None)),
+        retry_base_delay_seconds=0.5,
+    )
+
+
+def _ok(content: str) -> httpx.Response:
+    return httpx.Response(
+        200,
+        json={
+            "choices": [{"message": {"role": "assistant", "content": content}}],
+            "usage": {"prompt_tokens": 100, "completion_tokens": 20},
+        },
+    )
+
+
+def test_groq_generate_structured_sends_json_schema_and_parses_usage() -> None:
+    seen: dict[str, Any] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["url"] = str(request.url)
+        seen["auth"] = request.headers["authorization"]
+        seen["body"] = json.loads(request.content)
+        return _ok('{"band": 6.5, "note": "ok"}')
+
+    cfg = _groq_cfg()
+    out, usage, _lat = _groq_client(cfg, handler).generate_structured("uc01_writing_diag", "SYS", "USER", _GroqOut)
+    assert out == _GroqOut(band=6.5, note="ok")
+    assert seen["url"] == "https://api.groq.com/openai/v1/chat/completions"
+    assert seen["auth"] == "Bearer gsk_test_key"
+    assert seen["body"]["model"] == "openai/gpt-oss-20b"
+    assert seen["body"]["messages"][0] == {"role": "system", "content": "SYS"}
+    rf = seen["body"]["response_format"]
+    assert rf["type"] == "json_schema" and rf["json_schema"]["name"] == "_GroqOut"
+    assert rf["json_schema"]["strict"] is False
+    assert (usage.tokens_in, usage.tokens_out, usage.model_id) == (100, 20, "openai/gpt-oss-20b")
+
+
+def test_groq_retries_429_then_succeeds() -> None:
+    calls = {"n": 0}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return httpx.Response(429, headers={"retry-after": "2"}, json={"error": {"message": "rate limited"}})
+        return _ok('{"band": 7.0, "note": "x"}')
+
+    sleeps: list[float] = []
+    out, _u, _l = _groq_client(_groq_cfg(), handler, sleeps).generate_structured(
+        "uc01_writing_diag", "S", "U", _GroqOut
+    )
+    assert out.band == 7.0 and calls["n"] == 2 and len(sleeps) == 1 and sleeps[0] >= 2.0
+
+
+def test_groq_401_fails_fast_without_leaking_key() -> None:
+    calls = {"n": 0}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls["n"] += 1
+        return httpx.Response(401, json={"error": {"message": "Invalid API Key", "code": "invalid_api_key"}})
+
+    with pytest.raises(LLMTransportError) as excinfo:
+        _groq_client(_groq_cfg(), handler).generate_structured("uc01_writing_diag", "S", "U", _GroqOut)
+    assert calls["n"] == 1
+    assert "401" in str(excinfo.value) and "gsk_test_key" not in str(excinfo.value)
+
+
+def test_groq_json_validate_failed_raises_value_error_for_self_correction() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(400, json={"error": {"message": "bad json", "code": "json_validate_failed"}})
+
+    with pytest.raises(ValueError):
+        _groq_client(_groq_cfg(), handler).generate_structured("uc01_writing_diag", "S", "U", _GroqOut)
+
+
+def test_groq_missing_key_raises_transport_error() -> None:
+    with pytest.raises(LLMTransportError, match="GROQ_API_KEY is missing"):
+        GroqClient(settings=_groq_cfg(GROQ_API_KEY="")).generate_structured("uc01_writing_diag", "S", "U", _GroqOut)
+
+
+def test_build_llm_client_routes_providers() -> None:
+    default = build_llm_client(Settings(_env_file=None))
+    assert type(default).__name__ == "GeminiClient"
+
+    cfg = _groq_cfg(EMBEDDING_PROVIDER="hash")
+    client = build_llm_client(cfg)
+    assert isinstance(client, CompositeLLMClient)
+    assert isinstance(client, LLMClientProtocol)
+    vecs = client.embed_texts(["the cat sat", ""])
+    assert vecs.shape == (2, cfg.EMBEDDING_DIM)
+    assert abs(float(np.linalg.norm(vecs[0])) - 1.0) < 1e-5
+
+
+def test_groq_tts_uses_one_voice_per_speaker_and_writes_24k_wav(tmp_path: Path) -> None:
+    voices: list[str] = []
+
+    def wav_bytes() -> bytes:
+        buf = io.BytesIO()
+        with wave.open(buf, "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(24_000)
+            wf.writeframes(b"\x00\x01" * 240)
+        return buf.getvalue()
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        assert request.url.path.endswith("/audio/speech") and body["response_format"] == "wav"
+        voices.append(body["voice"])
+        return httpx.Response(200, content=wav_bytes(), headers={"content-type": "audio/wav"})
+
+    out = _groq_client(_groq_cfg(TTS_PROVIDER="groq"), handler).synthesize_speech(
+        "Speaker 1: Hello there.\nSpeaker 2: Hi, how can I help?", ["Speaker 1", "Speaker 2"], tmp_path / "o.wav"
+    )
+    assert voices == ["troy", "hannah"]
+    with wave.open(str(out), "rb") as wf:
+        assert (wf.getnchannels(), wf.getsampwidth(), wf.getframerate()) == (1, 2, 24_000)

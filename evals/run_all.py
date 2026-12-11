@@ -55,7 +55,7 @@ from backend.harness import (
     SkillRegistry,
 )
 from backend.knowledge import BankService, KnowledgeIndex
-from backend.llm import FakeLLMClient, GeminiClient, LLMClientProtocol, LLMTransportError, TokenUsage
+from backend.llm import FakeLLMClient, LLMClientProtocol, LLMTransportError, TokenUsage, build_llm_client
 from backend.schemas import (
     AttemptDetail,
     FinalCriterion,
@@ -1843,7 +1843,7 @@ def evaluate_version(
             SKILLS_DIR=PROJECT_ROOT / "skills",
         )
 
-        raw_llm: LLMClientProtocol = GeminiClient(settings=cfg) if live else _build_offline_fake_llm()
+        raw_llm: LLMClientProtocol = build_llm_client(cfg) if live else _build_offline_fake_llm()
         llm: LLMClientProtocol = (
             CachedLLMClient(
                 raw_llm,
@@ -2042,7 +2042,7 @@ def evaluate_version(
         )
         sec_llm: LLMClientProtocol = (
             CachedLLMClient(
-                GeminiClient(settings=sec_cfg),
+                build_llm_client(sec_cfg),
                 cache_path=PROJECT_ROOT / "data" / "runtime" / "eval_cache.jsonl",
                 prompt_version=prompt_version,
                 settings=sec_cfg,

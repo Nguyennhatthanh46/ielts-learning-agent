@@ -703,3 +703,39 @@ def test_task1_subtype_override_and_linked_plan_activity_completion(tmp_path: Pa
         acts = {a["activity_id"]: a["completed"] for w in weeks for a in w["activities"]}
         assert acts["ACT-A1-W2-1"] is True
         assert acts["ACT-A1-W2-2"] is False
+
+
+def test_class_weekly_report_degrades_when_embeddings_are_down(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """BUG-15: an embedding outage must not break the deterministic class report."""
+    from backend.llm import LLMTransportError
+
+    factory, llm, _gateway, uc10 = _setup_env(tmp_path)
+    teacher_ha = _actor(factory, "teacher_ha")
+    now = datetime(2026, 12, 1, 3, 0, tzinfo=timezone.utc).replace(tzinfo=None)
+    with session_scope(factory) as s:
+        for idx, learner in enumerate(("learner_a1", "learner_a2")):
+            s.add(
+                LearnerWeakness(
+                    weakness_id=f"WK-OUTAGE-{idx}",
+                    learner_id=learner,
+                    skill="writing",
+                    scope_key="writing:general",
+                    weakness="Thiếu   từ nối giữa các đoạn" if idx else "thiếu từ nối giữa các đoạn",
+                    evidence_list_json=dumps_json([]),
+                    first_seen=now,
+                    last_seen=now,
+                    count=9,
+                    status="active",
+                    clean_streak=0,
+                    embedding_blob=None,
+                    updated_at=now,
+                )
+            )
+
+    def _down(_texts):
+        raise LLMTransportError("embeddings down")
+
+    monkeypatch.setattr(llm, "embed_texts", _down)
+    report = uc10.get_class_weekly_report(teacher_ha, class_id="CLASS-A", period_start=date(2026, 11, 30))
+    assert report.class_id == "CLASS-A"
+    assert report.common_weaknesses[0] == "[writing] thiếu từ nối giữa các đoạn"

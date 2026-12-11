@@ -528,7 +528,7 @@ class StudyPlan(_Model):
     learner_id: NonEmptyStr
     target_band: TargetBand
     exam_date: date
-    weekly_hours_limit: Annotated[float, Field(gt=0)]
+    weekly_hours_limit: Annotated[float, Field(gt=0, le=168)]
     approval_status: Literal["pending_approval", "approved", "rejected", "superseded"]
     rejection_reason: str | None = None
     feasibility_warning: str | None = None
@@ -754,7 +754,7 @@ class GoalsRequest(_Request):
     # exam_date >= today_vn + 2 days is checked in the service layer (date-dependent)
     target_band: TargetBand
     exam_date: date
-    weekly_hours_limit: Annotated[float, Field(gt=0)]
+    weekly_hours_limit: Annotated[float, Field(gt=0, le=168)]
 
 
 class SubmitStepRequest(_Request):
@@ -773,7 +773,7 @@ class ConfirmRequest(_Request):
 
 class GenerateItemRequest(_Request):
     skill: RLSkill
-    topic: NonEmptyStr
+    topic: Annotated[NonEmptyStr, Field(max_length=200)]
     target_band: TargetBand
 
 
@@ -800,7 +800,7 @@ class StartSpeakingRequest(_Request):
 
 
 class SpeakingTurnRequest(_Request):
-    message: str
+    message: Annotated[str, Field(max_length=4000)]
     elapsed_seconds: Annotated[int, Field(ge=0)]
     start_part2_early: bool = False
 

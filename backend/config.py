@@ -89,6 +89,15 @@ class Settings(BaseSettings):
     EMBEDDING_MODEL_ID: str = "gemini-embedding-2"
     EMBEDDING_DIM: int = 768
     TTS_MODEL_ID: str = "gemini-3.8-flash-lite-tts"
+    # Provider routing (Groq support). Text generation, embeddings and TTS are routed independently.
+    LLM_PROVIDER: Literal["gemini", "groq"] = "gemini"
+    EMBEDDING_PROVIDER: Literal["gemini", "hash"] = "gemini"
+    TTS_PROVIDER: Literal["gemini", "groq"] = "gemini"
+    GROQ_API_KEY: str = ""
+    GROQ_BASE_URL: str = "https://api.groq.com/openai/v1"
+    GROQ_RESPONSE_FORMAT: Literal["json_schema", "json_object"] = "json_schema"
+    GROQ_TTS_MODEL_ID: str = "canopylabs/orpheus-v1-english"
+    GROQ_TTS_VOICES: str = "troy,hannah,austin"
 
     # Paths, timezone, and CORS
     DATABASE_URL: str = f"sqlite:///{(PROJECT_ROOT / 'data' / 'runtime' / 'ila.db').as_posix()}"

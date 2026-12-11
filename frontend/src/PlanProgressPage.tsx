@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  ATTEMPT_STATUS_LABELS,
   ApiError,
   AttemptSummary,
   DemoAccount,
@@ -75,15 +76,6 @@ const REPORT_STATUS: Record<
   },
 };
 
-const ATTEMPT_STATUS_LABELS: Record<AttemptSummary["status"], string> = {
-  draft: "Bản nháp",
-  submitted: "Đã nộp, đang chấm",
-  pending_review: "Chờ giáo viên duyệt",
-  scored: "Đã chấm",
-  rejected: "Bị từ chối",
-  failed: "Chấm lỗi",
-};
-
 const UC_LABELS: Record<AttemptSummary["uc_type"], string> = {
   uc01: "Kiểm tra đầu vào",
   uc02: "Writing tiêu chuẩn",
@@ -122,9 +114,16 @@ export function formatDateVi(isoDate: string | null | undefined): string {
   return `${d}/${m}/${y}`;
 }
 
+const HAS_TZ_DESIGNATOR_RE = /(Z|[+-]\d{2}:?\d{2})$/i;
+const ISO_DATETIME_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
+
+/** Backend serializes naive UTC datetimes without "Z"; treat them as UTC, never as browser-local time. */
 export function formatDateTimeVi(iso: string | null | undefined): string {
   if (!iso) return "—";
-  const date = new Date(iso);
+  const trimmed = iso.trim();
+  const normalized =
+    ISO_DATETIME_RE.test(trimmed) && !HAS_TZ_DESIGNATOR_RE.test(trimmed) ? `${trimmed}Z` : trimmed;
+  const date = new Date(normalized);
   if (Number.isNaN(date.getTime())) return "—";
   return new Intl.DateTimeFormat("vi-VN", {
     timeZone: APP_TIMEZONE,
@@ -167,6 +166,8 @@ export function validateGoals(values: GoalsFormValues, today: string): string[] 
   const hours = Number(values.weeklyHours.replace(",", "."));
   if (!values.weeklyHours.trim() || !Number.isFinite(hours) || hours <= 0) {
     errors.push("Số giờ học mỗi tuần phải lớn hơn 0.");
+  } else if (hours > 168) {
+    errors.push("Số giờ học mỗi tuần không thể vượt quá 168 giờ.");
   }
   return errors;
 }

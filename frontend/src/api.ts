@@ -198,6 +198,15 @@ export interface AttemptSummary {
   submitted_at: string | null;
 }
 
+export const ATTEMPT_STATUS_LABELS: Record<AttemptSummary["status"], string> = {
+  draft: "Bản nháp",
+  submitted: "Đã nộp, đang chấm",
+  pending_review: "Chờ giáo viên duyệt",
+  scored: "Đã chấm",
+  rejected: "Bị từ chối",
+  failed: "Chấm lỗi",
+};
+
 export interface AttemptDetail extends AttemptSummary {
   submission: Record<string, unknown> | null;
   assessment: Record<string, unknown> | null;

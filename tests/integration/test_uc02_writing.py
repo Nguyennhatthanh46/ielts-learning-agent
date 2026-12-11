@@ -41,7 +41,7 @@ from backend.db import (
 from backend.deterministic import canonicalize_text, compute_band, count_words
 from backend.harness import AttemptService, RunTracer, SkillRegistry
 from backend.knowledge import BankService, KnowledgeIndex
-from backend.llm import FakeLLMClient, GeminiClient, LLMTransportError
+from backend.llm import FakeLLMClient, LLMTransportError, build_llm_client
 from backend.schemas import (
     WritingAssessment,
     WritingCorrection,
@@ -1269,10 +1269,13 @@ def test_grade_writing_single_supports_uc07_persona_and_v1_baseline_flags(tmp_pa
 def test_live_uc02_writing_benchmark_spot_check_6_essays(tmp_path: Path) -> None:
     """Spot-check 6 writing_benchmark essays (3 Task 1 + 3 Task 2, Band 4.5-8.0) against live Gemini."""
     cfg = Settings()
-    if not cfg.GEMINI_API_KEY.strip():
-        pytest.skip("GEMINI_API_KEY is not configured in .env")
+    key = cfg.GROQ_API_KEY if cfg.LLM_PROVIDER == "groq" else cfg.GEMINI_API_KEY
+    if not key.strip():
+        pytest.skip(f"No API key configured in .env for LLM_PROVIDER={cfg.LLM_PROVIDER}")
+    if cfg.EMBEDDING_PROVIDER == "gemini" and not cfg.GEMINI_API_KEY.strip():
+        pytest.skip("EMBEDDING_PROVIDER=gemini needs GEMINI_API_KEY")
 
-    live_llm = GeminiClient(settings=cfg)
+    live_llm = build_llm_client(cfg)
     bank = BankService(PROJECT_ROOT / "data" / "bank", validate_minimums=True)
     ki = KnowledgeIndex(
         knowledge_dir=PROJECT_ROOT / "data" / "knowledge",

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  ATTEMPT_STATUS_LABELS,
   ApiError,
   ArbitrationMetrics,
   AttemptDetail,
@@ -194,6 +195,14 @@ export function WritingPage({ activeAccount, initialActivityId = null }: Writing
   const [draftNotice, setDraftNotice] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
+  const errorRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (!errorMessage) return;
+    // Optional calls: jsdom (Vitest) does not implement scrollIntoView.
+    errorRef.current?.scrollIntoView?.({ behavior: "smooth", block: "center" });
+    errorRef.current?.focus?.({ preventScroll: true });
+  }, [errorMessage]);
+
   const filteredItems = useMemo(() => {
     if (taskFilter === "all") return items;
     return items.filter((item) => inferTaskType(item) === taskFilter);
@@ -328,6 +337,15 @@ export function WritingPage({ activeAccount, initialActivityId = null }: Writing
     [isLearner, selectedItemId, savingDraft, essayText],
   );
 
+  const refreshAttemptList = useCallback(async (itemId: string | null) => {
+    if (!itemId) return;
+    try {
+      setAttempts(await api.listAttempts({ item_id: itemId }));
+    } catch {
+      // Keep the previous list; the error banner already explains the failure.
+    }
+  }, []);
+
   const handleConfirmSubmit = async () => {
     if (!isLearner || !selectedItemId || submitting) return;
     setConfirmOpen(false);
@@ -356,8 +374,6 @@ export function WritingPage({ activeAccount, initialActivityId = null }: Writing
       if (detail.status === "failed") {
         setFailedAttemptId(detail.attempt_id);
       }
-      const updatedList = await api.listAttempts({ item_id: selectedItemId });
-      setAttempts(updatedList);
     } catch (err) {
       if (err instanceof ApiError) {
         setErrorMessage(err.message_vi);
@@ -372,6 +388,7 @@ export function WritingPage({ activeAccount, initialActivityId = null }: Writing
         setErrorMessage("Nộp bài thất bại. Vui lòng thử lại.");
       }
     } finally {
+      void refreshAttemptList(selectedItemId);
       setSubmitting(false);
     }
   };
@@ -389,10 +406,6 @@ export function WritingPage({ activeAccount, initialActivityId = null }: Writing
       const detail = await api.retryAttemptScoring(attemptId, runId);
       setActiveAttempt(detail);
       setFailedAttemptId(detail.status === "failed" ? detail.attempt_id : null);
-      if (selectedItemId) {
-        const updatedList = await api.listAttempts({ item_id: selectedItemId });
-        setAttempts(updatedList);
-      }
     } catch (err) {
       if (err instanceof ApiError) {
         setErrorMessage(err.message_vi);
@@ -407,6 +420,7 @@ export function WritingPage({ activeAccount, initialActivityId = null }: Writing
         setErrorMessage("Thử chấm lại thất bại. Vui lòng thử lại sau.");
       }
     } finally {
+      void refreshAttemptList(selectedItemId);
       setRetrying(false);
     }
   };
@@ -606,22 +620,43 @@ export function WritingPage({ activeAccount, initialActivityId = null }: Writing
       {/* Error Banner + Retry-Scoring Button on 422 SCORING_FAILED */}
       {errorMessage && (
         <div
+          ref={errorRef}
+          tabIndex={-1}
           role="alert"
           data-testid="writing-error-banner"
           className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900"
         >
           <span>{errorMessage}</span>
           {failedAttemptId && (
-            <button
-              type="button"
-              disabled={retrying}
-              onClick={() => void handleRetryScoring(failedAttemptId)}
-              className="rounded-md bg-red-700 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-red-800 disabled:opacity-50"
-            >
-              {retrying ? "Đang thử chấm lại..." : "Thử chấm lại"}
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                disabled={retrying}
+                onClick={() => void handleRetryScoring(failedAttemptId)}
+                className="rounded-md bg-red-700 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-red-800 disabled:opacity-50"
+              >
+                {retrying ? "Đang thử chấm lại..." : "Thử chấm lại"}
+              </button>
+              <button
+                type="button"
+                disabled={retrying}
+                onClick={() => {
+                  setFailedAttemptId(null);
+                  setErrorMessage(null);
+                }}
+                className="rounded-md border border-red-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-red-800 hover:bg-red-100 disabled:opacity-50"
+              >
+                Sửa bài và nộp lần mới
+              </button>
+            </div>
           )}
         </div>
+      )}
+      {failedAttemptId && (
+        <p className="text-xs text-muted">
+          Bài đã được lưu trên máy chủ. "Thử chấm lại" sẽ chấm đúng bản đã nộp. Muốn sửa bài, hãy chọn
+          "Sửa bài và nộp lần mới".
+        </p>
       )}
 
       {activeRunId && (submitting || retrying) && (
@@ -711,6 +746,7 @@ export function WritingPage({ activeAccount, initialActivityId = null }: Writing
                   value={essayText}
                   onChange={(e) => setEssayText(e.target.value)}
                   disabled={!isLearner || submitting || retrying}
+                  readOnly={failedAttemptId !== null}
                   placeholder="Write your IELTS Academic essay in English here..."
                   className="mt-3 w-full rounded-lg border border-line bg-paper p-3.5 font-sans text-sm leading-7 text-ink placeholder:text-muted focus:border-accent focus:outline-none disabled:opacity-60"
                 />
@@ -1011,7 +1047,7 @@ export function WritingPage({ activeAccount, initialActivityId = null }: Writing
                       <div className="font-mono font-semibold text-ink">{att.attempt_id}</div>
                       <div className="text-muted">
                         {att.uc_type === "uc07" ? "Hội đồng" : "Tiêu chuẩn"} · Trạng thái:{" "}
-                        <span className="font-medium text-ink">{att.status}</span>
+                        <span className="font-medium text-ink">{ATTEMPT_STATUS_LABELS[att.status] ?? att.status}</span>
                         {att.status !== "pending_review" && att.overall_band !== null
                           ? ` · Band ${att.overall_band.toFixed(1)}`
                           : ""}

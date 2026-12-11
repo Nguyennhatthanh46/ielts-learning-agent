@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   ApiError,
   AttemptDetail,
+  AttemptSummary,
   BankItemDetail,
   BankItemSummary,
   DISCLAIMER_AI,
@@ -369,5 +370,43 @@ describe("WritingPage (T19c - UC-02 & UC-07)", () => {
       expect(retrySpy).toHaveBeenCalledWith("ATT-FAIL-422", expect.any(String));
       expect(screen.getByTestId("score-badge")).toHaveTextContent("Band 6.0");
     });
+  });
+
+  it("refreshes history after a failed submit, shows Vietnamese status and locks the essay until the learner opts to edit", async () => {
+    vi.spyOn(api, "submitAttempt").mockRejectedValueOnce(
+      new ApiError(422, "SCORING_FAILED", "Dịch vụ AI tạm thời gián đoạn", { attempt_id: "ATT-FAIL" }),
+    );
+    const listSpy = vi
+      .spyOn(api, "listAttempts")
+      .mockResolvedValueOnce([])
+      .mockResolvedValue([
+        {
+          attempt_id: "ATT-FAIL",
+          learner_id: "learner_a1",
+          uc_type: "uc02",
+          skill: "writing",
+          item_id: "WT1-001",
+          question_type: "line_graph",
+          status: "failed",
+          score_source: "ai_estimated",
+          overall_band: null,
+          submitted_at: "2026-12-10T10:10:00",
+          scored_at: null,
+        } as unknown as AttemptSummary,
+      ]);
+
+    render(<WritingPage activeAccount={LEARNER} />);
+    const textarea = () => screen.getByLabelText(/Bài viết của bạn/i);
+    await waitFor(() => expect(textarea()).toBeEnabled());
+    fireEvent.change(textarea(), { target: { value: "A valid academic paragraph for retry." } });
+    fireEvent.click(screen.getByRole("button", { name: /Nộp bài/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Xác nhận nộp bài" }));
+
+    await waitFor(() => expect(screen.getByText("Chấm lỗi")).toBeInTheDocument());
+    expect(listSpy.mock.calls.length).toBeGreaterThanOrEqual(2);
+    expect(textarea()).toHaveAttribute("readonly");
+
+    fireEvent.click(screen.getByRole("button", { name: "Sửa bài và nộp lần mới" }));
+    expect(textarea()).not.toHaveAttribute("readonly");
   });
 });

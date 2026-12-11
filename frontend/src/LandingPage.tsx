@@ -507,7 +507,7 @@ const FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: "AI nào đang chấm bài của tôi?",
-    a: "Các mô hình Google Gemini, chạy sau một lớp kiểm soát bằng code: phép tính điểm, kiểm tra quyền và các bộ kiểm chứng được thực hiện tất định, không để mô hình tự quyết.",
+    a: "Các mô hình ngôn ngữ lớn (Google Gemini hoặc Groq, tùy cấu hình), chạy sau một lớp kiểm soát bằng code: phép tính điểm, kiểm tra quyền và các bộ kiểm chứng được thực hiện tất định, không để mô hình tự quyết.",
   },
 ];
 

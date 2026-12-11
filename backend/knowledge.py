@@ -424,7 +424,7 @@ class BankService:
             csv_path = (file_path.parent / str(tbl["path"])).resolve()
             if not csv_path.is_file():
                 continue
-            raw_csv = csv_path.read_text(encoding="utf-8").strip()
+            raw_csv = csv_path.read_text(encoding="utf-8-sig").strip()
             parsed_rows = list(csv.reader(raw_csv.splitlines()))
             headers = parsed_rows[0] if parsed_rows else []
             rows = parsed_rows[1:] if len(parsed_rows) > 1 else []

@@ -963,3 +963,20 @@ def test_speaking_quote_self_correction_and_scoring_failed_preserves_session(tmp
     assert still_active is not None
     assert still_active.status == "in_progress"
     assert still_active.current_phase == "speaking"
+
+
+def test_writing_transport_error_returns_clean_vietnamese_message(tmp_path: Path) -> None:
+    """BUG-06: raw transport errors stay in details, never in message_vi."""
+    llm = FakeLLMClient({"uc01_writing_diag": [LLMTransportError("upstream timeout")]})
+    service, _sf, _, _, _, learner, _ = _build_env(tmp_path, llm, with_uc05=False)
+
+    dto = service.start_session(learner)
+    dto = service.skip_skill(learner, dto.session_id, confirmed=True)
+    dto = service.skip_skill(learner, dto.session_id, confirmed=True)
+    with pytest.raises(SecurityError) as excinfo:
+        service.submit_step(learner, dto.session_id, {"confirmed": True, "essay_text": _valid_essay(105)})
+    err = excinfo.value
+    assert err.error_code == "SCORING_FAILED"
+    assert err.message_vi.startswith("Dịch vụ AI tạm thời gián đoạn")
+    assert "upstream timeout" not in err.message_vi
+    assert "upstream timeout" in str(err.details.get("reason"))

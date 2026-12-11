@@ -111,7 +111,7 @@ Mọi bài kiểm thử (`tests/`) và mã nguồn (`backend/`, `frontend/`) tu�
 * **Yêu cầu kỹ thuật:**
   * Khai báo dependencies tối thiểu theo [plan.md](file:///d:/ILA/plan.md#L18) (`fastapi`, `uvicorn[standard]`, `pydantic`, `pydantic-settings`, `sqlalchemy>=2.0`, `langgraph`, `langgraph-checkpoint-sqlite`, `google-genai>=2.25.0`, `numpy`, `pypdf`, `pytest`, `httpx`), đăng ký pytest marker `live_api`.
   * Cập nhật `.gitignore` đủ danh mục runtime/dữ liệu tạm ([plan.md](file:///d:/ILA/plan.md#L94)).
-  * `Settings(BaseSettings)` chứa đủ 6 biến [.env.example](file:///d:/ILA/.env.example), đường dẫn (`DATABASE_URL`, `CHECKPOINT_DB_PATH`, `KNOWLEDGE_INDEX_PATH`, `BANK_DIR`, `KNOWLEDGE_DIR`, `SEED_DIR`), ngưỡng nghiệp vụ, timeout (`LLM_TIMEOUT_SECONDS=45`, `TTS_TIMEOUT_SECONDS=120`), bảng giá USD/1M token, hằng số `DISCLAIMER_AI`/`DISCLAIMER_TEACHER` và bảng `TASK_ROUTING` (`16` `call_key` + tier + `temperature`, [plan.md](file:///d:/ILA/plan.md#L32-L49)).
+  * `Settings(BaseSettings)` chứa đủ 9 biến đang bật trong [.env.example](file:///d:/ILA/.env.example) (6 biến Gemini + `LLM_PROVIDER`, `EMBEDDING_PROVIDER`, `TTS_PROVIDER`; tùy chọn Groq để dạng chú thích), đường dẫn (`DATABASE_URL`, `CHECKPOINT_DB_PATH`, `KNOWLEDGE_INDEX_PATH`, `BANK_DIR`, `KNOWLEDGE_DIR`, `SEED_DIR`), ngưỡng nghiệp vụ, timeout (`LLM_TIMEOUT_SECONDS=45`, `TTS_TIMEOUT_SECONDS=120`), bảng giá USD/1M token, hằng số `DISCLAIMER_AI`/`DISCLAIMER_TEACHER` và bảng `TASK_ROUTING` (`16` `call_key` + tier + `temperature`, [plan.md](file:///d:/ILA/plan.md#L32-L49)).
 * **Tiêu chí hoàn thành (`DoD`):** `pytest tests/unit/test_config.py` xanh — verify đủ `16` `call_key`, không hardcode API key, ghi đè env hoạt động.
 
 ### `T02` — Hợp đồng Dữ liệu & Request/Response Models (`backend/schemas.py`)

@@ -741,3 +741,24 @@ def test_unhandled_llm_transport_error_returns_contract_a_json(tmp_path: Path) -
         )
         assert r_turn.status_code == 422
         assert ApiErrorResponse.model_validate(r_turn.json()).error_code == "SCORING_FAILED"
+
+
+def test_input_length_limits_for_generate_topic_and_speaking_message(tmp_path: Path) -> None:
+    """BUG-14: oversized prompt inputs are rejected before reaching any LLM."""
+    app = create_app(settings=_make_settings(tmp_path), llm_client=FakeLLMClient(responses={}))
+    with TestClient(app) as client:
+        r_gen = client.post(
+            "/api/uc04/generate",
+            headers=_headers("learner_a2"),
+            json={"skill": "reading", "topic": "a" * 201, "target_band": 6.5},
+        )
+        assert r_gen.status_code == 400
+        assert ApiErrorResponse.model_validate(r_gen.json()).error_code == "INVALID_INPUT"
+
+        r_turn = client.post(
+            "/api/speaking/sessions/SPK-NONE/turn",
+            headers=_headers("learner_a2"),
+            json={"message": "a" * 4001, "elapsed_seconds": 5},
+        )
+        assert r_turn.status_code == 400
+        assert ApiErrorResponse.model_validate(r_turn.json()).error_code == "INVALID_INPUT"

@@ -55,7 +55,7 @@ from backend.harness import (
     get_run_status,
 )
 from backend.knowledge import BankService, KnowledgeIndex
-from backend.llm import GeminiClient, LLMClientProtocol, LLMTransportError
+from backend.llm import LLMClientProtocol, LLMTransportError, build_llm_client
 from backend.schemas import (
     ActivityToggleRequest,
     ApiErrorResponse,
@@ -318,7 +318,7 @@ def create_app(
 
         # Startup Gate: validate bank metadata & minimum item counts before serving requests
         bank = BankService(cfg.BANK_DIR, validate_minimums=validate_bank_minimums)
-        llm: LLMClientProtocol = llm_client if llm_client is not None else GeminiClient(settings=cfg)
+        llm: LLMClientProtocol = llm_client if llm_client is not None else build_llm_client(cfg)
         knowledge = KnowledgeIndex(cfg.KNOWLEDGE_DIR, cfg.KNOWLEDGE_INDEX_PATH, embedder=llm)
         skills = SkillRegistry(cfg.SKILLS_DIR)
 

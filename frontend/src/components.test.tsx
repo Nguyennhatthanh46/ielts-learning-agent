@@ -16,9 +16,11 @@ import {
   ConfirmModal,
   DataTableViewer,
   EssaySpanHighlighter,
+  PageErrorBoundary,
   ScoreBadge,
   TimerBar,
   TopBar,
+  renderGapText,
 } from "./components";
 
 afterEach(() => {
@@ -314,5 +316,27 @@ describe("AgentProgressStepper, TopBar, AssistantPanel & apiFetch", () => {
     expect(apiErr.status).toBe(422);
     expect(apiErr.error_code).toBe("SCORING_FAILED");
     expect(apiErr.details.attempt_id).toBe("ATT-999");
+  });
+});
+
+describe("page helpers", () => {
+  it("PageErrorBoundary shows a Vietnamese fallback instead of a blank screen", () => {
+    const Boom = (): JSX.Element => {
+      throw new Error("boom");
+    };
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(
+      <PageErrorBoundary resetKey="a">
+        <Boom />
+      </PageErrorBoundary>,
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent("Trang này gặp lỗi hiển thị.");
+    spy.mockRestore();
+  });
+
+  it("renderGapText turns {{n}} markers into numbered blanks", () => {
+    render(<p>{renderGapText("Crystals called {{3}} and {{ 4 }} formed.")}</p>);
+    expect(screen.getAllByTestId("gap-marker").map((el) => el.textContent)).toEqual(["(3)", "(4)"]);
+    expect(document.body.textContent).not.toContain("{{");
   });
 });

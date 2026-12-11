@@ -1359,7 +1359,7 @@ export function TeacherPage({ activeAccount, onPendingCountChange }: TeacherPage
                         >
                           Điểm tổng tính lại:{" "}
                           {previewOverrideBand !== null ? `Band ${previewOverrideBand.toFixed(1)}` : "—"}{" "}
-                          ({DISCLAIMER_TEACHER})
+                          (xem trước, chưa lưu)
                         </div>
                       </div>
 

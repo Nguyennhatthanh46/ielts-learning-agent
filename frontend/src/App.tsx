@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, DemoAccount, PlanActivity, Skill, api, setCurrentDemoUser } from "./api";
-import { AssistantPanel, NavTab, TopBar } from "./components";
+import { AssistantPanel, NavTab, PageErrorBoundary, TopBar } from "./components";
 import { LandingPage } from "./LandingPage";
 import { PlacementPage } from "./PlacementPage";
 import { PlanProgressPage } from "./PlanProgressPage";
@@ -86,6 +86,11 @@ export function App() {
         const selected = await api.selectDemoAccount(userId);
         setCurrentDemoUser(selected.user_id);
         setActiveAccount(selected);
+        try {
+          window.localStorage.setItem("ila.demoUser", selected.user_id);
+        } catch {
+          /* storage disabled */
+        }
         setPlanActivity(null);
         if (selected.role === "teacher") {
           setActiveTab("teacher");
@@ -109,7 +114,16 @@ export function App() {
         const list = await api.listDemoAccounts();
         if (!active || list.length === 0) return;
         setAccounts(list);
-        const initial = list.find((acc) => acc.role === "learner") ?? list[0];
+        let saved: string | null = null;
+        try {
+          saved = window.localStorage.getItem("ila.demoUser");
+        } catch {
+          saved = null;
+        }
+        const initial =
+          list.find((acc) => acc.user_id === saved) ??
+          list.find((acc) => acc.role === "learner") ??
+          list[0];
         const selected = await api.selectDemoAccount(initial.user_id);
         if (!active) return;
         setCurrentDemoUser(selected.user_id);
@@ -146,7 +160,7 @@ export function App() {
         onToggleAssistant={() => setAssistantOpen((prev) => !prev)}
       />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-24 pt-6 sm:px-6 sm:py-8">
         {errorMessage && (
           <div
             role="alert"
@@ -177,6 +191,7 @@ export function App() {
 
         {/* Keyed by view so each tab fades in; every branch below already mounts its own page. */}
         <div key={legalDoc ?? activeTab} className="page-enter">
+        <PageErrorBoundary resetKey={`${legalDoc ?? "app"}-${activeTab}-${activeAccount?.user_id ?? ""}`}>
         {legalDoc ? (
           <LegalPage doc={legalDoc} onSwitch={openLegal} onBack={() => setLegalDoc(null)} />
         ) : activeTab === "home" ? (
@@ -213,6 +228,7 @@ export function App() {
             onPendingCountChange={setPendingReviewCount}
           />
         )}
+        </PageErrorBoundary>
         </div>
       </main>
 

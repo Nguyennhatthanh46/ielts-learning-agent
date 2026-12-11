@@ -668,6 +668,8 @@ export interface AudioPlayerProps {
   title?: string;
   transcript?: string | null;
   showTranscript: boolean;
+  /** Text shown while the transcript is hidden. */
+  hiddenTranscriptNote?: string;
 }
 
 export function AudioPlayer({
@@ -675,6 +677,7 @@ export function AudioPlayer({
   title = "Âm thanh Listening",
   transcript,
   showTranscript,
+  hiddenTranscriptNote = "Bản ghi lời thoại được ẩn trong lúc làm bài và sẽ mở sau khi bạn nộp bài.",
 }: AudioPlayerProps) {
   const src = audioPath ? mediaUrl("audio", audioPath) : null;
 
@@ -704,12 +707,96 @@ export function AudioPlayer({
           </details>
         ) : null
       ) : (
-        <p className="mt-2 text-xs text-muted">
-          Bản ghi lời thoại được ẩn trong lúc làm bài và sẽ mở sau khi bạn nộp bài.
-        </p>
+        <p className="mt-2 text-xs text-muted">{hiddenTranscriptNote}</p>
       )}
     </div>
   );
+}
+
+// ---------------------------------------------------------------------------
+// Gap markers
+// ---------------------------------------------------------------------------
+
+const GAP_MARKER_RE = /\{\{\s*(\d+)\s*\}\}/g;
+
+/** Render bank gap markers `{{n}}` as a visible numbered blank instead of raw braces. */
+export function renderGapText(text: string | null | undefined): React.ReactNode {
+  if (!text) return text ?? null;
+  const parts: React.ReactNode[] = [];
+  let last = 0;
+  for (const m of text.matchAll(GAP_MARKER_RE)) {
+    const start = m.index ?? 0;
+    if (start > last) parts.push(text.slice(last, start));
+    parts.push(
+      <span
+        key={`gap-${start}`}
+        data-testid="gap-marker"
+        className="mx-0.5 inline-block min-w-[3.25rem] border-b-2 border-ink/50 px-1 text-center font-mono text-xs font-bold text-accent"
+      >
+        ({m[1]})
+      </span>,
+    );
+    last = start + m[0].length;
+  }
+  if (last === 0) return text;
+  if (last < text.length) parts.push(text.slice(last));
+  return parts;
+}
+
+// ---------------------------------------------------------------------------
+// Shared question-group stimulus (notes / table / summary / prompt box)
+// ---------------------------------------------------------------------------
+
+export interface SharedStimulus {
+  format?: string | null;
+  title?: string | null;
+  body?: string | null;
+  table?: { headers?: string[]; rows?: string[][] } | null;
+}
+
+export function SharedStimulusView({ stimulus }: { stimulus: SharedStimulus | null }) {
+  if (!stimulus) return null;
+  const tbl = stimulus.table;
+  return (
+    <div data-testid="shared-stimulus" className="rounded-md border border-line bg-paper p-3.5 text-sm text-ink">
+      {stimulus.title && <div className="mb-1.5 font-semibold text-ink">{stimulus.title}</div>}
+      {stimulus.body && (
+        <p className="whitespace-pre-wrap leading-relaxed text-ink">{renderGapText(stimulus.body)}</p>
+      )}
+      {tbl && Array.isArray(tbl.headers) && tbl.headers.length > 0 && (
+        <div className="mt-2 overflow-x-auto rounded border border-line bg-surface">
+          <table className="min-w-full border-collapse text-left text-xs">
+            <thead className="bg-subtle text-ink">
+              <tr>
+                {tbl.headers.map((h, idx) => (
+                  <th key={idx} className="border-b border-line px-3 py-2 font-semibold">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {(tbl.rows ?? []).map((row, rIdx) => (
+                <tr key={rIdx}>
+                  {tbl.headers!.map((_, cIdx) => (
+                    <td key={cIdx} className="px-3 py-2 text-ink">
+                      {renderGapText(row[cIdx] ?? "")}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Human-readable topic label from a bank slug ("ice_harvesting_trade" -> "Ice harvesting trade"). */
+export function formatTopicLabel(topic: string): string {
+  const s = topic.replace(/_/g, " ").trim();
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : topic;
 }
 
 // ---------------------------------------------------------------------------
@@ -1045,4 +1132,55 @@ export function AssistantPanel({
       </form>
     </aside>
   );
+}
+
+// ---------------------------------------------------------------------------
+// PageErrorBoundary: one broken page must never blank the whole app
+// ---------------------------------------------------------------------------
+
+interface PageErrorBoundaryProps {
+  children: React.ReactNode;
+  /** Changing this key (e.g. tab + account) clears a previous error. */
+  resetKey?: string;
+}
+
+interface PageErrorBoundaryState {
+  error: Error | null;
+}
+
+export class PageErrorBoundary extends React.Component<PageErrorBoundaryProps, PageErrorBoundaryState> {
+  state: PageErrorBoundaryState = { error: null };
+
+  static getDerivedStateFromError(error: Error): PageErrorBoundaryState {
+    return { error };
+  }
+
+  componentDidCatch(error: Error): void {
+    console.error("PageErrorBoundary caught a render error:", error);
+  }
+
+  componentDidUpdate(prevProps: PageErrorBoundaryProps): void {
+    if (prevProps.resetKey !== this.props.resetKey && this.state.error) {
+      this.setState({ error: null });
+    }
+  }
+
+  render(): React.ReactNode {
+    if (this.state.error) {
+      return (
+        <div role="alert" className="rounded-lg border border-red-300 bg-red-50 px-4 py-4 text-sm text-red-900">
+          <p className="font-semibold">Trang này gặp lỗi hiển thị.</p>
+          <p className="mt-1">Dữ liệu của bạn không bị mất. Hãy bấm "Thử lại" hoặc chuyển sang tab khác.</p>
+          <button
+            type="button"
+            onClick={() => this.setState({ error: null })}
+            className="mt-3 rounded-md bg-red-700 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-red-800"
+          >
+            Thử lại
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
 }

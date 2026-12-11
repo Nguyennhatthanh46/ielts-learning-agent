@@ -205,8 +205,8 @@ const LEGAL_SECTIONS: Record<LegalDoc, Array<{ heading: string; body: string[] }
     {
       heading: "AI được dùng ở đâu",
       body: [
-        "Ứng dụng dùng các mô hình Google Gemini để chấm Writing và Speaking, sinh đề luyện, tạo âm thanh Listening và trả lời trong Trợ lý hội thoại.",
-        "Khi ứng dụng được cấu hình khóa API, nội dung bài làm cần chấm được gửi tới dịch vụ Gemini của Google để xử lý.",
+        "Ứng dụng dùng mô hình ngôn ngữ lớn của bên thứ ba (Google Gemini hoặc Groq, tùy cấu hình máy chủ) để chấm Writing và Speaking, sinh đề luyện, tạo âm thanh Listening và trả lời trong Trợ lý hội thoại.",
+        "Khi ứng dụng được cấu hình khóa API, nội dung bài làm cần chấm được gửi tới nhà cung cấp mô hình đã cấu hình (Google Gemini hoặc Groq) để xử lý.",
       ],
     },
     {

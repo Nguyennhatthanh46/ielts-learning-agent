@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
+import logging
 import threading
 from typing import Any, Literal, TypedDict
 from uuid import uuid4
@@ -99,6 +100,8 @@ EMPTY_WEEK_REMINDER_VI = (
 FALLBACK_RECOMMENDATION_VI = (
     "Hãy tiếp tục luyện tập đều đặn theo kế hoạch học tập và tập trung khắc phục các điểm yếu hiện tại."
 )
+
+logger = logging.getLogger(__name__)
 
 
 class _RecommendationsLLMOutput(BaseModel):
@@ -734,7 +737,15 @@ class ReportReviewService:
 
         # Trigger UC-05 weakness extraction & linked StudyPlan activity completion for Approve / Override only
         if req.decision in ("approve", "override") and self._memory_service is not None:
-            self._memory_service.extract_and_update_weaknesses(attempt_id, tracer=tracer)
+            extraction = self._memory_service.extract_and_update_weaknesses(attempt_id, tracer=tracer)
+            if isinstance(extraction, dict) and extraction.get("status") == "failed":
+                # No essay content here: only the attempt id and the failure reason.
+                logger.warning(
+                    "UC-05 weakness extraction failed after teacher %s on %s: %s",
+                    req.decision,
+                    attempt_id,
+                    extraction.get("reason"),
+                )
             self._memory_service.mark_activity_completed_for_attempt(attempt_id)
 
         # Resume paused LangGraph report ONLY if it exists in awaiting_teacher_review AND no pending left
@@ -1166,11 +1177,24 @@ class ReportReviewService:
 
         # Ensure every row has a normalized float32 embedding vector
         missing_texts = [r.weakness for r in rows if r.embedding_blob is None]
-        missing_vecs = (
-            np.asarray(self._llm.embed_texts(missing_texts), dtype=np.float32)
-            if missing_texts
-            else None
-        )
+        try:
+            missing_vecs = (
+                np.asarray(self._llm.embed_texts(missing_texts), dtype=np.float32)
+                if missing_texts
+                else None
+            )
+        except LLMTransportError:
+            # Degrade gracefully: group identical texts (case/space-insensitive) when embeddings are down.
+            grouped: dict[tuple[str, str], tuple[set[str], str]] = {}
+            for r in rows:
+                norm_key = (r.skill, " ".join(r.weakness.lower().split()))
+                learners, _text = grouped.setdefault(norm_key, (set(), r.weakness))
+                learners.add(r.learner_id)
+            ranked = sorted(
+                ((len(learners), skill, text) for (skill, _), (learners, text) in grouped.items()),
+                key=lambda c: (-c[0], c[1], c[2]),
+            )
+            return [f"[{skill}] {text}" for _, skill, text in ranked[:5]]
         miss_idx = 0
         items_by_skill: dict[str, list[tuple[LearnerWeakness, np.ndarray]]] = defaultdict(list)
         for r in rows:

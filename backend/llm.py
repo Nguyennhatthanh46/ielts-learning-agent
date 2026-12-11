@@ -1,4 +1,4 @@
-"""Gemini LLM/Embedding/TTS client and thread-safe offline FakeLLMClient (P1 - T06)."""
+"""Gemini/Groq LLM, embedding and TTS clients, provider routing and the offline FakeLLMClient."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 import hashlib
 import io
+import json
 import os
 from pathlib import Path
 import re
@@ -48,6 +49,14 @@ _WORD_TOKEN_RE = re.compile(r"[a-z0-9']+")
 
 class LLMTransportError(Exception):
     """Raised when an external LLM/Embedding/TTS transport request fails after retries."""
+
+
+class GroqAPIError(Exception):
+    """Non-2xx HTTP response from Groq; `code` mirrors google-genai APIError.code for retry routing."""
+
+    def __init__(self, code: int, message: str) -> None:
+        super().__init__(f"Groq HTTP {code}: {message}")
+        self.code = code
 
 
 @dataclass(frozen=True)
@@ -277,6 +286,8 @@ def _is_retryable_transport_error(exc: BaseException) -> bool:
     """Return True for transient 429/5xx/timeout/network failures."""
     if isinstance(exc, (TimeoutError, ConnectionError, httpx.TimeoutException, httpx.TransportError)):
         return True
+    if isinstance(exc, GroqAPIError):
+        return exc.code == 429 or exc.code >= 500
     try:
         from google.genai import errors as genai_errors
 
@@ -312,6 +323,8 @@ def _extract_retry_delay_seconds(exc: BaseException) -> float | None:
 
 def _is_non_retryable_api_error(exc: BaseException) -> bool:
     """Return True for 4xx APIError (other than 429) that should fail fast as LLMTransportError."""
+    if isinstance(exc, GroqAPIError):
+        return exc.code != 429 and exc.code < 500
     try:
         from google.genai import errors as genai_errors
 
@@ -658,6 +671,222 @@ class GeminiClient:
 
 
 # ---------------------------------------------------------------------------
+# GroqClient (OpenAI-compatible REST via httpx)
+# ---------------------------------------------------------------------------
+
+_GROQ_SCHEMA_NAME_RE = re.compile(r"[^A-Za-z0-9_-]")
+GROQ_TTS_MAX_CHUNK_WORDS = 300
+GROQ_TTS_MAX_CHARS = 3800
+
+
+def _groq_wav_to_pcm(audio_bytes: bytes) -> bytes:
+    """Return raw PCM frames from a Groq WAV payload, enforcing the app's 24kHz/16-bit/mono format."""
+    if not audio_bytes:
+        raise LLMTransportError("Groq TTS returned empty audio payload.")
+    try:
+        with wave.open(io.BytesIO(audio_bytes), "rb") as wf:
+            params = (wf.getnchannels(), wf.getsampwidth(), wf.getframerate())
+            frames = wf.readframes(wf.getnframes())
+    except (wave.Error, EOFError) as exc:
+        raise LLMTransportError(f"Groq TTS did not return a readable WAV file: {exc}") from exc
+    expected = (TTS_CHANNELS, TTS_SAMPLE_WIDTH, TTS_SAMPLE_RATE)
+    if params != expected:
+        raise LLMTransportError(
+            f"Groq TTS WAV format {params} differs from required {expected}; resampling is not implemented."
+        )
+    if not frames and len(audio_bytes) > 44:
+        frames = audio_bytes[44:]
+    return frames
+
+
+class GroqClient:
+    """Live client for Groq chat completions (structured JSON) and Orpheus TTS.
+
+    Groq has no embeddings endpoint: embed_texts raises LLMTransportError, so
+    build_llm_client() pairs GroqClient with GeminiClient or HashEmbeddingClient for vectors.
+    """
+
+    def __init__(
+        self,
+        settings: Settings | None = None,
+        http_client: httpx.Client | None = None,
+        *,
+        sleep_fn: Callable[[float], None] = time.sleep,
+        retry_base_delay_seconds: float = 1.0,
+    ) -> None:
+        self.settings = settings or get_settings()
+        self._http = http_client
+        self._sleep_fn = sleep_fn
+        self._retry_base_delay = retry_base_delay_seconds
+
+    # Same bounded retry policy as GeminiClient (it only touches settings/_sleep_fn/_retry_base_delay).
+    _call_with_retry = GeminiClient._call_with_retry
+
+    def _get_http(self) -> httpx.Client:
+        if self._http is not None:
+            return self._http
+        api_key = self.settings.GROQ_API_KEY.strip()
+        if not api_key:
+            raise LLMTransportError("GROQ_API_KEY is missing; configure .env before live calls.")
+        self._http = httpx.Client(
+            base_url=self.settings.GROQ_BASE_URL.rstrip("/"),
+            headers={"Authorization": f"Bearer {api_key}"},
+            timeout=httpx.Timeout(float(self.settings.LLM_TIMEOUT_SECONDS), connect=10.0),
+        )
+        return self._http
+
+    @staticmethod
+    def _raise_for_status(resp: httpx.Response) -> None:
+        if resp.status_code < 400:
+            return
+        try:
+            body = resp.json()
+            err = body.get("error") if isinstance(body, dict) else None
+        except ValueError:
+            err = None
+        err = err if isinstance(err, dict) else {}
+        code_name = str(err.get("code") or "")
+        message = str(err.get("message") or resp.text[:300])
+        if resp.status_code == 400 and code_name == "json_validate_failed":
+            # Output did not match the schema: BoundedSelfCorrection retries ValueError with feedback.
+            raise ValueError(f"Groq structured output failed validation: {message}")
+        retry_after = resp.headers.get("retry-after")
+        if retry_after:
+            # Parsed by _extract_retry_delay_seconds ("retry in Ns").
+            message = f"{message} (retry in {retry_after}s)"
+        raise GroqAPIError(resp.status_code, message)
+
+    def generate_structured(
+        self,
+        call_key: str,
+        system_prefix: str,
+        user_content: str,
+        response_schema: type[TModel],
+        temperature: float | None = None,
+    ) -> tuple[TModel, TokenUsage, int]:
+        """Generate JSON validated against response_schema via Groq chat completions."""
+        model_id, default_temp = self.settings.resolve_task_route(call_key)
+        effective_temp = default_temp if temperature is None else temperature
+        http = self._get_http()
+        schema = response_schema.model_json_schema()
+
+        if self.settings.GROQ_RESPONSE_FORMAT == "json_object":
+            system_text = (
+                f"{system_prefix}\n\nReturn exactly one JSON object that validates against this JSON Schema:\n"
+                f"{json.dumps(schema, ensure_ascii=False)}"
+            )
+            response_format: dict[str, Any] = {"type": "json_object"}
+        else:
+            system_text = system_prefix
+            response_format = {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": _GROQ_SCHEMA_NAME_RE.sub("_", response_schema.__name__)[:64] or "response",
+                    "strict": False,
+                    "schema": schema,
+                },
+            }
+
+        payload: dict[str, Any] = {
+            "model": model_id,
+            "messages": [
+                {"role": "system", "content": system_text},
+                {"role": "user", "content": user_content},
+            ],
+            "temperature": effective_temp,
+            "response_format": response_format,
+        }
+
+        def _post() -> dict[str, Any]:
+            resp = http.post("/chat/completions", json=payload)
+            self._raise_for_status(resp)
+            return resp.json()
+
+        t0 = time.perf_counter()
+        data = self._call_with_retry(_post, label=f"generate_structured({call_key})")
+        latency_ms = int((time.perf_counter() - t0) * 1000)
+
+        choices = data.get("choices") or []
+        message = (choices[0].get("message") or {}) if choices else {}
+        content = message.get("content")
+        if not isinstance(content, str) or not content.strip():
+            raise ValueError("LLM returned empty response for structured output.")
+        parsed = response_schema.model_validate_json(content)
+
+        usage_raw = data.get("usage") or {}
+        tokens_in = int(usage_raw.get("prompt_tokens") or 0)
+        tokens_out = int(usage_raw.get("completion_tokens") or 0)
+        cached_tokens = int((usage_raw.get("prompt_tokens_details") or {}).get("cached_tokens") or 0)
+        usage = TokenUsage(
+            tokens_in=tokens_in,
+            tokens_out=tokens_out,
+            cached_tokens=cached_tokens,
+            model_id=model_id,
+            estimated_cost_usd=self.settings.estimate_cost_usd(call_key, tokens_in, tokens_out),
+        )
+        return parsed, usage, latency_ms
+
+    def embed_texts(self, texts: Sequence[str]) -> np.ndarray:
+        raise LLMTransportError(
+            "Groq has no embeddings API; set EMBEDDING_PROVIDER=gemini or EMBEDDING_PROVIDER=hash."
+        )
+
+    def _call_tts(self, text: str, voice: str) -> bytes:
+        http = self._get_http()
+        payload = {
+            "model": self.settings.GROQ_TTS_MODEL_ID,
+            "voice": voice,
+            "input": text,
+            "response_format": "wav",
+        }
+
+        def _post() -> bytes:
+            resp = http.post("/audio/speech", json=payload, timeout=float(self.settings.TTS_TIMEOUT_SECONDS))
+            self._raise_for_status(resp)
+            return resp.content
+
+        return _groq_wav_to_pcm(self._call_with_retry(_post, label="synthesize_speech(groq)"))
+
+    def synthesize_speech(
+        self,
+        script_text: str,
+        speakers: Sequence[str] | None,
+        output_path: str | Path,
+    ) -> Path:
+        """Synthesize Listening audio per speaker turn (Groq has no multi-speaker request)."""
+        cleaned = canonicalize_text(script_text).strip()
+        if not cleaned:
+            raise ValueError("script_text must be non-empty.")
+        voices = [v.strip() for v in self.settings.GROQ_TTS_VOICES.split(",") if v.strip()] or ["troy"]
+        speaker_list = list(dict.fromkeys(s.strip() for s in (speakers or []) if s and s.strip()))
+
+        segments: list[tuple[str, str]] = []
+        if len(speaker_list) >= 2:
+            voice_map = {spk: voices[idx % len(voices)] for idx, spk in enumerate(speaker_list)}
+            for spk, body in _parse_speaker_turns(cleaned, speaker_list):
+                segments.append((voice_map.get(spk, voices[0]), body))
+        else:
+            only_speaker = speaker_list[0] if speaker_list else None
+            segments.append((voices[0], _strip_single_speaker_prefix(cleaned, only_speaker)))
+
+        pcm_segments: list[bytes] = []
+        for voice, body in segments:
+            for chunk in _split_long_text_by_words(body, max_words=GROQ_TTS_MAX_CHUNK_WORDS):
+                pieces = (
+                    [chunk]
+                    if len(chunk) <= GROQ_TTS_MAX_CHARS
+                    else _split_long_text_by_words(chunk, max_words=GROQ_TTS_MAX_CHUNK_WORDS // 3)
+                )
+                for piece in pieces:
+                    if piece.strip():
+                        pcm_segments.append(self._call_tts(piece, voice))
+
+        if not pcm_segments:
+            raise ValueError("No speakable content found in script_text.")
+        return _write_wav_atomic(_silence_pcm_bytes(TTS_SILENCE_MS).join(pcm_segments), output_path)
+
+
+# ---------------------------------------------------------------------------
 # FakeLLMClient (offline tests & evals --mock, Contract C)
 # ---------------------------------------------------------------------------
 
@@ -820,3 +1049,94 @@ class FakeLLMClient:
 
         pcm = _silence_pcm_bytes(500)
         return _write_wav_atomic(pcm, output_path)
+
+
+# ---------------------------------------------------------------------------
+# Provider routing: HashEmbeddingClient, CompositeLLMClient, build_llm_client
+# ---------------------------------------------------------------------------
+
+
+class HashEmbeddingClient:
+    """Offline deterministic lexical embeddings (no API key). Only embed_texts is supported.
+
+    Thresholds (plagiarism 0.80, dedup 0.90, weakness merge 0.82) were calibrated on Gemini
+    embeddings; hash vectors still catch near-verbatim copies but merge fewer paraphrases.
+    """
+
+    def __init__(self, settings: Settings | None = None) -> None:
+        self.settings = settings or get_settings()
+
+    def generate_structured(
+        self,
+        call_key: str,
+        system_prefix: str,
+        user_content: str,
+        response_schema: type[TModel],
+        temperature: float | None = None,
+    ) -> tuple[TModel, TokenUsage, int]:
+        raise LLMTransportError("HashEmbeddingClient cannot generate text; configure LLM_PROVIDER.")
+
+    def embed_texts(self, texts: Sequence[str]) -> np.ndarray:
+        dim = self.settings.EMBEDDING_DIM
+        if not texts:
+            return np.zeros((0, dim), dtype=np.float32)
+        return np.vstack([_hash_ngram_embedding(t, dim) for t in texts]).astype(np.float32, copy=False)
+
+    def synthesize_speech(
+        self,
+        script_text: str,
+        speakers: Sequence[str] | None,
+        output_path: str | Path,
+    ) -> Path:
+        raise LLMTransportError("HashEmbeddingClient cannot synthesize speech; configure TTS_PROVIDER.")
+
+
+class CompositeLLMClient:
+    """Routes each capability (text / embeddings / TTS) to its configured provider."""
+
+    def __init__(
+        self,
+        *,
+        text: LLMClientProtocol,
+        embed: LLMClientProtocol,
+        tts: LLMClientProtocol,
+    ) -> None:
+        self._text = text
+        self._embed = embed
+        self._tts = tts
+
+    def generate_structured(
+        self,
+        call_key: str,
+        system_prefix: str,
+        user_content: str,
+        response_schema: type[TModel],
+        temperature: float | None = None,
+    ) -> tuple[TModel, TokenUsage, int]:
+        return self._text.generate_structured(
+            call_key, system_prefix, user_content, response_schema, temperature
+        )
+
+    def embed_texts(self, texts: Sequence[str]) -> np.ndarray:
+        return self._embed.embed_texts(texts)
+
+    def synthesize_speech(
+        self,
+        script_text: str,
+        speakers: Sequence[str] | None,
+        output_path: str | Path,
+    ) -> Path:
+        return self._tts.synthesize_speech(script_text, speakers, output_path)
+
+
+def build_llm_client(settings: Settings | None = None) -> LLMClientProtocol:
+    """Build the live client from LLM_PROVIDER / EMBEDDING_PROVIDER / TTS_PROVIDER (keys checked lazily)."""
+    cfg = settings or get_settings()
+    if (cfg.LLM_PROVIDER, cfg.EMBEDDING_PROVIDER, cfg.TTS_PROVIDER) == ("gemini", "gemini", "gemini"):
+        return GeminiClient(settings=cfg)
+    gemini = GeminiClient(settings=cfg)
+    groq = GroqClient(settings=cfg)
+    text: LLMClientProtocol = groq if cfg.LLM_PROVIDER == "groq" else gemini
+    embed: LLMClientProtocol = HashEmbeddingClient(settings=cfg) if cfg.EMBEDDING_PROVIDER == "hash" else gemini
+    tts: LLMClientProtocol = groq if cfg.TTS_PROVIDER == "groq" else gemini
+    return CompositeLLMClient(text=text, embed=embed, tts=tts)
