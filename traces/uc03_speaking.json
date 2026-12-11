@@ -1,5 +1,5 @@
 {
-  "run_id": "RUN-67ce0925c15a",
+  "run_id": "RUN-988a8e5517f9",
   "uc_type": "uc03",
   "status": "completed",
   "steps": [
@@ -15,7 +15,7 @@
     {
       "step": "uc03_grade_attempt_0",
       "status": "completed",
-      "latency_ms": 1,
+      "latency_ms": 27037,
       "error_detail": null
     }
   ],
@@ -55,11 +55,11 @@
     "speaking:LR:B8",
     "speaking:LR:B9"
   ],
-  "tokens_in": 4114,
-  "tokens_out": 182,
-  "estimated_cost_usd": 0.001137,
-  "latency_ms": 55,
+  "tokens_in": 9612,
+  "tokens_out": 2633,
+  "estimated_cost_usd": 0.005996,
+  "latency_ms": 30524,
   "termination_reason": "completed",
-  "started_at": "2026-12-10T14:52:15.107738Z",
-  "finished_at": "2026-12-10T14:52:15.163721Z"
+  "started_at": "2026-12-11T06:06:23.419561Z",
+  "finished_at": "2026-12-11T06:06:53.941766Z"
 }

@@ -61,7 +61,8 @@ Công nghệ sử dụng:
 ├── evals/                    # datasets/, metrics.py, run_all.py, reports/ (gitignored)
 ├── tests/                    # unit/, contract/, integration/ (EC-*, SEC-01..07), fixtures/
 ├── traces/                   # Trace mẫu đã ẩn danh hóa cho từng UC
-└── docs/                     # architecture.md, data_sources.md, team_roles.md, testing_workflow.md
+├── docs/                     # architecture.md, data_sources.md, team_roles.md, testing_workflow.md
+└── AGENTS.md                 # Quy ước cấu trúc, lệnh kiểm thử và ranh giới SDD cho Coding Agents
 ```
 
 ## Cài đặt và chạy thử
@@ -153,4 +154,5 @@ Chi tiết phân công theo từng file và thứ tự công việc xem tại [d
 * [docs/architecture.md](docs/architecture.md): tài liệu kỹ thuật chi tiết và 12 lớp kiểm soát AI.
 * [docs/data_sources.md](docs/data_sources.md): danh sách nguồn gốc, giấy phép và lịch sử duyệt dữ liệu.
 * [docs/testing_workflow.md](docs/testing_workflow.md): quy trình viết kiểm thử theo từng đầu việc (TDD).
+* [AGENTS.md](AGENTS.md): hướng dẫn cấu trúc, bất biến Harness, lệnh kiểm thử và ranh giới SDD cho Coding Agents.
 * [constitution.md](constitution.md): nguyên tắc làm việc và phát triển dự án theo tài liệu đặc tả (SDD).

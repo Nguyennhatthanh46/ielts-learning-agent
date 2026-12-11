@@ -461,3 +461,31 @@ def test_failed_scoring_preserves_transcript_and_retry_scoring_succeeds(tmp_path
     assert retried["status"] == "scored"
     assert retried["overall_band"] == 6.5
     assert retried["assessment"] is not None
+
+
+def test_part3_seed_fallback_skips_semantically_similar_seed_question(tmp_path: Path) -> None:
+    """Ensure fallback seed selection also enforces semantic cosine < SPEAKING_REPEAT_THRESHOLD."""
+    near_dup_of_seed0 = "What kinds of skills are best learnt by trying them out today?"
+    llm = FakeLLMClient(
+        responses={
+            "uc03_next_question": lambda _k, _s, _u, _sc: Part3QuestionOutput(
+                question=near_dup_of_seed0,
+                references_candidate_point=False,
+            ),
+        }
+    )
+    service, _factory, _actor = _build_env(tmp_path, llm)
+    item = service._bank.get_internal_item("SPK-001")
+    seed0 = item["content"]["part3_seed_questions"][0]
+    seed1 = item["content"]["part3_seed_questions"][1]
+
+    state = {
+        "candidate_points": ["cycling repair"],
+        "part3_followup_count": 0,
+        "asked_questions": [near_dup_of_seed0],
+        "part3_main_asked": 1,
+        "part3_seed_index": 0,
+    }
+    chosen_q, _ref = service._generate_part3_question(state, item["content"])
+    assert chosen_q != seed0
+    assert chosen_q == seed1

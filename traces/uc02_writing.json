@@ -1,12 +1,12 @@
 {
-  "run_id": "RUN-ee944de5c0b4",
+  "run_id": "RUN-5eb75b926091",
   "uc_type": "uc02",
   "status": "completed",
   "steps": [
     {
       "step": "uc02_writing_grade_attempt_0",
       "status": "completed",
-      "latency_ms": 3,
+      "latency_ms": 0,
       "error_detail": null
     }
   ],
@@ -35,7 +35,7 @@
         "threshold": 0.8
       },
       "status": "SUCCESS",
-      "latency_ms": 13,
+      "latency_ms": 518,
       "error_code": null
     },
     {
@@ -55,7 +55,7 @@
           5.0,
           5.0,
           5.0,
-          5.0
+          4.5
         ]
       },
       "status": "SUCCESS",
@@ -108,11 +108,11 @@
     "writing_task1:TA:B8",
     "writing_task1:TA:B9"
   ],
-  "tokens_in": 4823,
-  "tokens_out": 91,
-  "estimated_cost_usd": 0.001674,
-  "latency_ms": 22,
+  "tokens_in": 9213,
+  "tokens_out": 1300,
+  "estimated_cost_usd": 0.006014,
+  "latency_ms": 521,
   "termination_reason": "completed",
-  "started_at": "2026-12-10T14:52:13.338679Z",
-  "finished_at": "2026-12-10T14:52:13.360768Z"
+  "started_at": "2026-12-11T06:05:51.842641Z",
+  "finished_at": "2026-12-11T06:05:52.365053Z"
 }

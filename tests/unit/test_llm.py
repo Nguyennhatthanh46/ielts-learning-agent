@@ -171,8 +171,33 @@ def test_gemini_generate_structured_routes_call_key_and_parses_writing_schema() 
     assert call["config"].system_instruction == "STATIC SYSTEM PREFIX"
     assert call["config"].temperature == 0.0
     assert call["config"].response_mime_type == "application/json"
-    assert call["config"].response_schema is WritingLLMOutput
+    assert call["config"].response_schema is None
+    assert call["config"].response_json_schema == WritingLLMOutput.model_json_schema()
     assert call["config"].http_options.timeout == cfg.LLM_TIMEOUT_SECONDS * 1000
+
+
+def test_gemini_generate_structured_supports_strict_and_exclusive_minimum_schemas() -> None:
+    """Verify StudyPlan (exclusiveMinimum) & StrictSchema (additionalProperties=False) serialize cleanly."""
+    from backend.schemas import StudyPlan
+    from backend.uc01_placement import SpeakingDiagLLMOutput
+
+    cfg = Settings(_env_file=None)
+    diag_json = (
+        '{"criteria":['
+        '{"criterion":"Fluency and Coherence","band":6.0,"evidence":[{"turn_index":1,"quote":"hi"}],'
+        '"descriptor_refs":["speaking:FC:B6"],"comment":"ok"},'
+        '{"criterion":"Lexical Resource","band":6.0,"evidence":[{"turn_index":1,"quote":"hi"}],'
+        '"descriptor_refs":["speaking:LR:B6"],"comment":"ok"},'
+        '{"criterion":"Grammatical Range and Accuracy","band":6.0,"evidence":[{"turn_index":1,"quote":"hi"}],'
+        '"descriptor_refs":["speaking:GRA:B6"],"comment":"ok"}],'
+        '"corrections":[],"injection_detected":false}'
+    )
+    sdk, models = _stub_sdk(generate_fn=lambda _c: _make_structured_response(text=diag_json))
+    client = GeminiClient(settings=cfg, client=sdk, sleep_fn=lambda _s: None)
+    parsed, _u, _ms = client.generate_structured("uc01_speaking_diag", "sys", "usr", SpeakingDiagLLMOutput)
+    assert len(parsed.criteria) == 3
+    assert models.generate_calls[0]["config"].response_json_schema == SpeakingDiagLLMOutput.model_json_schema()
+    assert "exclusiveMinimum" in str(StudyPlan.model_json_schema())
 
 
 def test_gemini_generate_structured_retries_429_then_succeeds() -> None:
@@ -194,6 +219,41 @@ def test_gemini_generate_structured_retries_429_then_succeeds() -> None:
     assert parsed == SimpleEcho(answer="ok", score=7)
     assert attempts == 2
     assert sleeps == [0.5]
+
+
+def test_gemini_honors_429_server_retry_delay_hint() -> None:
+    cfg = Settings(_env_file=None)
+    sleeps: list[float] = []
+    attempts = 0
+
+    def handler(_call: dict[str, Any]) -> Any:
+        nonlocal attempts
+        attempts += 1
+        if attempts == 1:
+            raise genai_errors.APIError(
+                429,
+                {
+                    "error": {
+                        "code": 429,
+                        "message": "Quota exceeded. Please retry in 29.2s.",
+                        "details": [
+                            {
+                                "@type": "type.googleapis.com/google.rpc.RetryInfo",
+                                "retryDelay": "29s",
+                            }
+                        ],
+                    }
+                },
+            )
+        return _make_structured_response(text='{"answer": "ok", "score": 8}')
+
+    sdk, _ = _stub_sdk(generate_fn=handler)
+    client = GeminiClient(settings=cfg, client=sdk, sleep_fn=sleeps.append, retry_base_delay_seconds=1.0)
+
+    parsed, _usage, _ms = client.generate_structured("assistant_chat", "sys", "hi", SimpleEcho)
+    assert parsed == SimpleEcho(answer="ok", score=8)
+    assert attempts == 2
+    assert len(sleeps) == 1 and sleeps[0] >= 29.2
 
 
 @pytest.mark.parametrize(

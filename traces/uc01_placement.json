@@ -1,5 +1,5 @@
 {
-  "run_id": "RUN-a990c8af2fef",
+  "run_id": "RUN-f053d7f5d9f8",
   "uc_type": "uc01",
   "status": "completed",
   "steps": [
@@ -48,7 +48,7 @@
     {
       "step": "uc01_writing_diag_attempt_0",
       "status": "completed",
-      "latency_ms": 4,
+      "latency_ms": 0,
       "error_detail": null
     },
     {
@@ -60,7 +60,7 @@
     {
       "step": "uc01_speaking_diag_attempt_0",
       "status": "completed",
-      "latency_ms": 1,
+      "latency_ms": 0,
       "error_detail": null
     },
     {
@@ -168,11 +168,11 @@
     "speaking:LR:B8",
     "speaking:LR:B9"
   ],
-  "tokens_in": 3932,
-  "tokens_out": 121,
-  "estimated_cost_usd": 0.000441,
-  "latency_ms": 214,
+  "tokens_in": 6324,
+  "tokens_out": 1332,
+  "estimated_cost_usd": 0.001165,
+  "latency_ms": 25245,
   "termination_reason": "completed",
-  "started_at": "2026-12-10T14:52:12.092705Z",
-  "finished_at": "2026-12-10T14:52:12.306615Z"
+  "started_at": "2026-12-11T06:00:14.205701Z",
+  "finished_at": "2026-12-11T06:00:39.452743Z"
 }

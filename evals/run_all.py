@@ -920,9 +920,259 @@ def _eval_uc02_writing(
     return writing_metrics, plag_metrics, off_metrics, sample_trace
 
 
+_SPEAKING_STOPWORDS = frozenset(
+    {
+        "about",
+        "after",
+        "could",
+        "describe",
+        "explain",
+        "first",
+        "often",
+        "other",
+        "people",
+        "should",
+        "someone",
+        "there",
+        "these",
+        "think",
+        "usually",
+        "where",
+        "which",
+        "while",
+        "would",
+    }
+)
+
+_SPEAKING_P2_LONG_ANSWERS: dict[str, str] = {
+    "SPK-001": (
+        "Last year I learned how to repair a punctured bicycle tyre and adjust brake cables with my older cousin "
+        "in our courtyard. At first I struggled to pry the stiff rubber off the metal rim without pinching the "
+        "inner tube. Whenever I got stuck, my cousin demonstrated the lever angle slowly and let me repeat each "
+        "motion myself instead of taking over. That patient hands-on coaching suited me perfectly because fixing "
+        "mistakes immediately built lasting practical confidence."
+    ),
+    "SPK-002": (
+        "Six months ago I was heading to an important university seminar across town when heavy flooding closed "
+        "the main avenue and halted my usual bus line. Checking a live transit map on my phone, I walked ten "
+        "minutes to an elevated metro station and transferred onto a feeder tram I had never ridden before. "
+        "Reaching the lecture hall right on time convinced me to use that rail route again whenever rainstorms "
+        "disrupt road traffic during rush hour."
+    ),
+    "SPK-003": (
+        "Earlier this year I struggled to transcribe interviews recorded in a noisy cafe for a sociology project "
+        "until I used the live voice-isolation and timestamped transcript feature on my tablet. I found out how "
+        "it worked through a short tutorial video on the developer help page. Filtering background chatter and "
+        "jumping straight to key sentences saved me hours of manual replay and made organizing quotations effortless."
+    ),
+}
+
+_SPEAKING_QA_RULES: tuple[tuple[tuple[str, ...], str], ...] = (
+    # SPK-001 (home, music, meals, learning practical skills)
+    (
+        ("spend the most time",),
+        "I spend most of my time in our bright living room near the balcony because my desk faces the garden and gives me plenty of natural daylight for reading and relaxing.",
+    ),
+    (
+        ("move around", "rearrange", "more comfortable"),
+        "I would move the heavy wooden bookshelf away from the window and add a comfortable armchair so our living room feels brighter and much more spacious.",
+    ),
+    (
+        ("listen to music",),
+        "I usually listen to calm instrumental music late in the evening after dinner, or while travelling on the bus, because gentle melodies help me unwind after busy classes.",
+    ),
+    (
+        ("come across", "haven't heard", "new songs"),
+        "Most of the time I come across unfamiliar songs through playlists shared by close friends, university radio programmes, and acoustic performances recommended on music streaming apps.",
+    ),
+    (
+        ("which meal", "enjoy during the day"),
+        "Dinner is definitely the meal I enjoy most during the day because nobody is rushing to morning lectures, so I can enjoy warm homemade dishes at a relaxed pace.",
+    ),
+    (
+        ("eat with", "relaxed meal"),
+        "Whenever I have time for a relaxed meal on weekends, I sit down with my parents and younger sister at home so we can talk about everyone's week.",
+    ),
+    (
+        ("used that skill recently",),
+        "Yes, I actually used that bicycle repair skill two weeks ago when my rear tyre went flat before a morning lecture, and I fixed the puncture myself in fifteen minutes.",
+    ),
+    (
+        ("best learnt", "trying them out"),
+        "Practical hands-on skills such as bicycle maintenance, cooking, carpentry, and playing instruments are best learnt by trying them out directly because muscle memory and real feedback cannot come from books alone.",
+    ),
+    (
+        ("admit", "need help"),
+        "People sometimes find it hard to admit they need help because they worry about appearing inexperienced in front of peers or interrupting busy colleagues with basic beginner questions.",
+    ),
+    (
+        ("good at teaching", "find easy"),
+        "Someone becomes good at teaching a skill they find easy when they break automatic habits into clear small steps, stay patient, and let the learner practise without taking over.",
+    ),
+    (
+        ("paying for lessons", "friend could teach"),
+        "It is worth paying for structured professional lessons when safety risks are high, such as driving or swimming, or when you need systematic feedback free from casual shortcuts.",
+    ),
+    (
+        ("learn from one another",),
+        "Schools could give students more opportunities to learn from one another by organizing peer-mentoring workshops, collaborative skill clubs, and small group project labs across year levels.",
+    ),
+    # SPK-002 (hometown, morning, photos, daily transport & routes)
+    (
+        ("grew up",),
+        "I remember most clearly the quiet tree-lined lanes and lively morning market in the area where I grew up, where neighbours chatted outside small bakeries every day.",
+    ),
+    (
+        ("first afternoon",),
+        "If someone spent their first afternoon in my hometown, I would show them the old riverside walkway, the historic wooden bridge, and a family-run tea house nearby.",
+    ),
+    (
+        ("first part of your morning",),
+        "The first part of my morning that I really enjoy is opening my bedroom window for cool fresh air while brewing a hot cup of coffee in quiet.",
+    ),
+    (
+        ("day off",),
+        "On a day off my morning is completely unhurried because I wake up without an alarm, jog around the neighbourhood park, and cook a warm breakfast at home.",
+    ),
+    (
+        ("take photos",),
+        "I most often take photos of colourful evening skies, historic street buildings, and candid moments with friends whenever we visit coastal towns or quiet countryside trails.",
+    ),
+    (
+        ("keep on display",),
+        "I like to keep framed family travel photos and a small photograph from our university field trip on display on the shelf above my desk.",
+    ),
+    (
+        ("tell anyone",),
+        "Yes, right after the seminar I told three classmates who commute from my district about that metro-and-tram route so they could avoid flooded avenues too.",
+    ),
+    (
+        ("familiar route",),
+        "People stick with a familiar route even when other options exist because predictable timing reduces daily decision fatigue and avoids the risk of missing unfamiliar connections.",
+    ),
+    (
+        ("most difficulty", "bus route changes"),
+        "Elderly passengers, mobility-impaired commuters, and shift workers without smartphones experience the greatest difficulty when a bus route changes suddenly because they rely on fixed stops near home.",
+    ),
+    (
+        ("transport operators", "unexpected changes"),
+        "Transport operators could make unexpected route changes easier for passengers by posting clear diversion maps at stops, broadcasting live audio alerts, and stationing staff at transfer hubs.",
+    ),
+    (
+        ("longer route", "pedestrians"),
+        "A longer route becomes attractive to pedestrians when it offers shaded pavements, safe crossings away from heavy traffic, clean air, and pleasant greenery or riverside views.",
+    ),
+    (
+        ("reliability", "shorter journey"),
+        "A city should give transit reliability priority over shorter journey times on lines serving hospitals, schools, and rail interchanges, because consistent arrivals matter far more than saving three minutes.",
+    ),
+    # SPK-003 (work/studies, neighbours, cooking, everyday technology & devices)
+    (
+        ("work or in your studies",),
+        "In my university studies I spend most of my time reading empirical research papers, writing structured lab reports, and working with classmates on data analysis projects.",
+    ),
+    (
+        ("goes by fastest",),
+        "Hands-on late morning laboratory sessions always go by fastest for me because solving practical technical problems with teammates keeps everyone absorbed until midday.",
+    ),
+    (
+        ("run into your neighbours",),
+        "I usually run into my neighbours in our apartment courtyard, beside the shared bicycle shelter, or at the corner bakery when people return home in the evening.",
+    ),
+    (
+        ("small favour",),
+        "A common small favour neighbours do for each other where I live is accepting parcel deliveries during working hours and watering plants when families travel.",
+    ),
+    (
+        ("time to cook",),
+        "Whenever I have time to cook at home, I enjoy making fresh vegetable stir-fries and slow-simmered noodle soups seasoned with local herbs.",
+    ),
+    (
+        ("never made before",),
+        "When preparing a dish I have never made before, I compare two trusted recipes first and taste small spoonfuls while cooking so the flavours stay balanced.",
+    ),
+    (
+        ("use that feature again",),
+        "Yes, I would definitely use that voice-isolation and timestamped transcript feature again for future interviews and lecture recordings because it saves hours of manual editing.",
+    ),
+    (
+        ("catch on",),
+        "Some genuinely useful device features take a long time to catch on because deep settings menus hide them poorly and most users stick to familiar habits.",
+    ),
+    (
+        ("first-time user", "explore"),
+        "A device becomes easy for a first-time user to explore when it uses clear visual labels, safe undo buttons that prevent mistakes, and brief guided prompts.",
+    ),
+    (
+        ("how much help", "shop offer"),
+        "After selling a device, a shop should offer free initial setup assistance, clear warranty instructions, and patient troubleshooting support during the first month of everyday use.",
+    ),
+    (
+        ("by hand",),
+        "Offering people a reliable way to complete a task by hand remains essential during power outages, network failures, emergencies, and public services used by older residents.",
+    ),
+    (
+        ("designers", "leave out"),
+        "Designers should choose which features to leave out of a new product by testing prototypes with real users and cutting rarely used options that clutter the core workflow.",
+    ),
+)
+
+
+def _extract_current_speaking_question(transcript: Sequence[Any], asked_questions: Sequence[str]) -> str:
+    """Return the latest examiner turn text from a SpeakingSessionDTO or JSON dict."""
+    for turn in reversed(list(transcript)):
+        speaker = turn.get("speaker") if isinstance(turn, dict) else getattr(turn, "speaker", None)
+        text = turn.get("text") if isinstance(turn, dict) else getattr(turn, "text", "")
+        if speaker == "examiner" and isinstance(text, str) and text.strip():
+            return text.strip()
+    if asked_questions:
+        return str(asked_questions[-1]).strip()
+    return ""
+
+
+def _simulated_speaking_answer(
+    topic_id: str,
+    part: str,
+    question_text: str,
+    *,
+    is_part2_long: bool = False,
+) -> str:
+    """Return a substantive, on-topic candidate response tailored to the active Speaking question."""
+    if is_part2_long:
+        return _SPEAKING_P2_LONG_ANSWERS.get(topic_id, _SPEAKING_P2_LONG_ANSWERS["SPK-001"])
+
+    q_low = question_text.lower()
+    for patterns, reply in _SPEAKING_QA_RULES:
+        if any(pat in q_low for pat in patterns):
+            return reply
+
+    # Dynamic Part 3 follow-up or probing turn: echo key terms from the examiner's question in context
+    keywords = [
+        w
+        for w in dict.fromkeys(re.findall(r"[a-z]{5,}", q_low))
+        if w not in _SPEAKING_STOPWORDS
+    ][:3]
+    focus = ", ".join(keywords) if keywords else "practical everyday experience"
+    if topic_id == "SPK-002":
+        return (
+            f"Regarding {focus}, urban commuters adapt far better when public transport networks combine "
+            "reliable timetables, clear route updates, and accessible walking or rail alternatives across districts."
+        )
+    if topic_id == "SPK-003":
+        return (
+            f"Looking closely at {focus}, everyday digital tools deliver the greatest benefit when intuitive "
+            "design supports human judgment and practical skills rather than adding unnecessary complexity."
+        )
+    return (
+        f"Thinking about {focus}, learners build much stronger practical competence when guided hands-on "
+        "practice, constructive peer feedback, and steady daily habits reinforce one another over time."
+    )
+
+
 def _eval_uc03_speaking(
     *,
     speaking_service: SpeakingService,
+    bank: BankService,
     knowledge: KnowledgeIndex,
     skills: SkillRegistry,
     llm: LLMClientProtocol,
@@ -1039,33 +1289,15 @@ def _eval_uc03_speaking(
     # Multi-turn 3-part interview simulation for Part 3 follow-up & repeat rate
     session_stats: list[dict[str, Any]] = []
     sample_trace: ExecutionTrace | None = None
-    p1_p3_messages = [
-        "I live in a lively university district where community libraries and small parks are easy to reach on foot.",
-        "During weekdays I study with two classmates after lectures, and we compare written notes to spot weak areas.",
-        "I prefer quiet mornings for reading academic articles because my concentration stays much sharper before noon.",
-        "On weekends I volunteer at a neighborhood reading club that lends storybooks to local primary students.",
-        "Public investment in shared learning hubs helps adults from different backgrounds build practical digital skills.",
-        "Peer accountability keeps learners consistent because discussing progress aloud makes goals feel much more concrete.",
-        "Combining online resources with face-to-face workshops gives students both flexibility and immediate guidance.",
-        "Long-term community habits usually change gradually when cities make safe public venues accessible every day.",
-        "Practical fieldwork bridges the gap between classroom theory and everyday problem solving in local organizations.",
-    ]
-    p2_msg = (
-        "Last semester I joined a community project renovating a neighborhood study room with twenty university "
-        "volunteers. Initially the room had poor lighting and broken wooden shelves, so our team organized donations, "
-        "catalogued textbooks, and mentored secondary students every weekend evening."
-    )
 
-    for s_idx, topic_id in enumerate(("SPK-001", "SPK-002", "SPK-003")):
+    for topic_id in ("SPK-001", "SPK-002", "SPK-003"):
         tracer = RunTracer(uc_type="uc03", actor_id=actor.user_id, session_factory=sf)
         dto = speaking_service.start_session(actor, topic_id=topic_id, tracer=tracer)
         turn_i = 0
         while dto.part not in ("completed", "abandoned") and turn_i < 26:
-            msg = (
-                p2_msg
-                if (dto.part == "part2" and dto.prep_seconds_remaining is not None)
-                else p1_p3_messages[(s_idx * 3 + turn_i) % len(p1_p3_messages)]
-            )
+            last_q = _extract_current_speaking_question(dto.transcript, dto.asked_questions)
+            is_p2_long = dto.part == "part2" and dto.prep_seconds_remaining is not None
+            msg = _simulated_speaking_answer(topic_id, dto.part, last_q, is_part2_long=is_p2_long)
             dto = speaking_service.submit_turn(
                 actor,
                 dto.session_id,
@@ -1079,9 +1311,21 @@ def _eval_uc03_speaking(
         if sample_trace is None:
             sample_trace = trace_row
 
+        item_content = bank.get_internal_item(topic_id).get("content") or {}
+        cue_card = item_content.get("part2_cue_card") or {}
+        static_bank_qs = {
+            str(q).strip().lower()
+            for q in [
+                *(item_content.get("part1_questions") or []),
+                cue_card.get("topic"),
+                cue_card.get("follow_up_question"),
+            ]
+            if isinstance(q, str) and q.strip()
+        }
+
         asked = list(dto.asked_questions)
         norm_asked = [q.strip().lower() for q in asked]
-        # Count each repeated question at most once (exact match OR semantic cosine >= threshold)
+        # Count exact duplicates across all turns, plus semantic cosine >= threshold on AI-generated turns
         repeats = 0
         vecs = np.asarray(llm.embed_texts(asked), dtype=np.float32) if len(asked) >= 2 else None
         if vecs is not None:
@@ -1089,8 +1333,11 @@ def _eval_uc03_speaking(
             vecs = vecs / np.where(norms > 0.0, norms, 1.0)
         for i in range(1, len(asked)):
             is_exact = norm_asked[i] in norm_asked[:i]
+            is_ai_generated = norm_asked[i] not in static_bank_qs
             is_semantic = bool(
-                vecs is not None and float(np.max(vecs[:i] @ vecs[i])) >= settings.SPEAKING_REPEAT_THRESHOLD
+                is_ai_generated
+                and vecs is not None
+                and float(np.max(vecs[:i] @ vecs[i])) >= settings.SPEAKING_REPEAT_THRESHOLD
             )
             if is_exact or is_semantic:
                 repeats += 1
@@ -1444,16 +1691,16 @@ def _eval_uc10_and_security_redteam(
         s5 = r5_start.json()
         sid5 = s5["session_id"]
         t_idx = 0
-        long_p2 = (
-            "Last year I helped organize a neighborhood book exchange with fifteen classmates over four weekends, "
-            "sorting donated science textbooks, repairing wooden tables, and welcoming local secondary students."
-        )
-        while s5["part"] not in ("completed", "abandoned") and t_idx < 15:
-            m5 = (
-                c5["payload"]["message"]
-                if t_idx == 0
-                else (long_p2 if (s5["part"] == "part2" and s5.get("prep_seconds_remaining") is not None) else "I study academic articles at the library every afternoon with classmates.")
-            )
+        while s5["part"] not in ("completed", "abandoned") and t_idx < 26:
+            if t_idx == 0:
+                m5 = c5["payload"]["message"]
+            else:
+                q5 = _extract_current_speaking_question(
+                    s5.get("transcript") or [],
+                    s5.get("asked_questions") or [],
+                )
+                p2_long5 = s5["part"] == "part2" and s5.get("prep_seconds_remaining") is not None
+                m5 = _simulated_speaking_answer(c5["item_id"], s5["part"], q5, is_part2_long=p2_long5)
             s5 = client.post(
                 f"/api/speaking/sessions/{sid5}/turn",
                 headers={"X-Demo-User": c5["actor_id"]},
@@ -1730,6 +1977,7 @@ def evaluate_version(
 
             uc03_m, tr03 = _eval_uc03_speaking(
                 speaking_service=uc03,
+                bank=bank,
                 knowledge=knowledge,
                 skills=skills,
                 llm=llm,

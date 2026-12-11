@@ -5,6 +5,7 @@ import { PlacementPage } from "./PlacementPage";
 import { PlanProgressPage } from "./PlanProgressPage";
 import { ReadingListeningPage } from "./ReadingListeningPage";
 import { SpeakingPage } from "./SpeakingPage";
+import { TeacherPage } from "./TeacherPage";
 import { WritingPage } from "./WritingPage";
 
 /** Practice tab that handles each plan activity skill ("Làm ngay" from T19e). */
@@ -13,39 +14,6 @@ const ACTIVITY_TAB: Record<Skill, NavTab> = {
   listening: "rl",
   writing: "writing",
   speaking: "speaking",
-};
-
-const TAB_PLACEHOLDERS: Record<NavTab, { title: string; uc: string; summary: string }> = {
-  placement: {
-    title: "Kiểm tra đầu vào thích ứng (Placement)",
-    uc: "UC-01 · T19a",
-    summary: "Đánh giá nhanh 4 kỹ năng Reading, Listening, Writing và Speaking với lộ trình Anchor-Shift.",
-  },
-  rl: {
-    title: "Luyện tập & Sinh đề Reading / Listening",
-    uc: "UC-04 · T19b",
-    summary: "Luyện đề từ ngân hàng chuẩn hoặc sinh bài luyện mới qua kiểm định 2 lớp kèm âm thanh Listening.",
-  },
-  writing: {
-    title: "Chấm điểm & Phản hồi Writing",
-    uc: "UC-02 & UC-07 · T19c",
-    summary: "Luyện Task 1 / Task 2 theo chế độ Chấm tiêu chuẩn hoặc Hội đồng 2 giám khảo + Moderator.",
-  },
-  speaking: {
-    title: "Phòng thi thử Speaking 3 phần",
-    uc: "UC-03 · T19d",
-    summary: "Mô phỏng Part 1, Cue Card Part 2 (60s chuẩn bị) và Part 3 bám sát ý thí sinh.",
-  },
-  plan: {
-    title: "Bộ nhớ điểm yếu, Kế hoạch học & Báo cáo tuần",
-    uc: "UC-05 & UC-10 · T19e",
-    summary: "Quản lý mục tiêu Band, chỉnh sửa điểm yếu cá nhân, duyệt kế hoạch học và xem báo cáo tuần.",
-  },
-  teacher: {
-    title: "Hàng đợi thẩm định điểm & Báo cáo lớp",
-    uc: "UC-10 & Metrics · T19f",
-    summary: "Duyệt / điều chỉnh / từ chối các bài chờ thẩm định, xem tổng hợp lớp và chỉ số hệ thống.",
-  },
 };
 
 export function App() {
@@ -134,7 +102,6 @@ export function App() {
     };
   }, [refreshPendingQueue]);
 
-  const currentSection = TAB_PLACEHOLDERS[activeTab];
   const linkedActivityId =
     planActivity && ACTIVITY_TAB[planActivity.skill] === activeTab ? planActivity.activity_id : null;
 
@@ -200,17 +167,10 @@ export function App() {
         ) : activeTab === "plan" ? (
           <PlanProgressPage activeAccount={activeAccount} onStartActivity={handleStartActivity} />
         ) : (
-          <section className="rounded-xl border border-line bg-surface p-6">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-4">
-              <h1 className="text-xl font-bold text-ink">{currentSection.title}</h1>
-              <span className="rounded-md bg-subtle px-2.5 py-1 font-mono text-xs font-medium text-muted">
-                {currentSection.uc}
-              </span>
-            </div>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
-              {currentSection.summary}
-            </p>
-          </section>
+          <TeacherPage
+            activeAccount={activeAccount}
+            onPendingCountChange={setPendingReviewCount}
+          />
         )}
       </main>
 

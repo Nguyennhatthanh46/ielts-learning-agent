@@ -846,9 +846,11 @@ class SpeakingService:
                 break
 
         if chosen_q is None:
-            # Deterministic fallback from unused seed question
+            # Deterministic fallback from unused seed question (enforcing semantic repeat guard)
             idx = int(state.get("part3_seed_index", 0))
-            while idx < len(seeds) and seeds[idx] in asked:
+            while idx < len(seeds) and (
+                seeds[idx] in asked or _cosine_max(seeds[idx], asked, self._llm) >= repeat_thresh
+            ):
                 idx += 1
             if idx < len(seeds):
                 chosen_q = seeds[idx]

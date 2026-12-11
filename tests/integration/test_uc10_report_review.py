@@ -547,3 +547,159 @@ def test_class_weekly_report_clustering_and_tool_gateway(tmp_path: Path):
     )
     assert res.status == "SUCCESS"
     assert res.data["class_id"] == "CLASS-A"
+
+
+def test_task1_subtype_override_and_linked_plan_activity_completion(tmp_path: Path):
+    """Task 1 attempts storing subtype question_type ('line_graph') accept Task Achievement overrides
+    and mark linked StudyPlan activities completed on Approve/Override (never on Reject)."""
+    factory, _llm, _gw, uc10 = _setup_env(
+        tmp_path,
+        llm_responses={
+            "uc05_extract_weaknesses": [{"weaknesses": []}, {"weaknesses": []}],
+        },
+    )
+    teacher_ha = _actor(factory, "teacher_ha")
+
+    # 1. UC-07 escalated Task 1 attempt where question_type is 'line_graph' and both examiners failed
+    with session_scope(factory) as s:
+        s.add(
+            Attempt(
+                attempt_id="ATT-WT1-COUNCIL-ESC",
+                learner_id="learner_a1",
+                class_id="CLASS-A",
+                uc_type="uc07",
+                skill="writing",
+                item_id="WT1-001",
+                question_type="line_graph",
+                status="pending_review",
+                score_source=None,
+                overall_band=None,
+                activity_id="ACT-A1-W2-1",
+                submission_json=dumps_json({"essay_text": "The line graph illustrates monthly bike trips."}),
+                assessment_json=dumps_json(
+                    {
+                        "attempt_id": "ATT-WT1-COUNCIL-ESC",
+                        "item_id": "WT1-001",
+                        "examiner_a": None,
+                        "examiner_b": None,
+                        "arbitration_metrics": None,
+                        "resolution_status": "escalated_to_teacher",
+                        "moderator_decision": None,
+                        "escalation_reason": "examiner_failure",
+                        "final_criteria": None,
+                        "final_band": None,
+                        "disclaimer": DISCLAIMER_AI,
+                    }
+                ),
+                flags_json="[]",
+                pending_reasons_json=dumps_json(["escalated_to_teacher"]),
+                submitted_at=datetime(2026, 12, 15, 9, 0, 0),
+                created_at=datetime(2026, 12, 15, 9, 0, 0),
+                updated_at=datetime(2026, 12, 15, 9, 0, 0),
+            )
+        )
+        # 2. Rejected attempt linked to ACT-A1-W2-2 must NOT mark activity completed
+        s.add(
+            Attempt(
+                attempt_id="ATT-WT1-REJECT",
+                learner_id="learner_a1",
+                class_id="CLASS-A",
+                uc_type="uc02",
+                skill="writing",
+                item_id="WT1-003",
+                question_type="bar_chart",
+                status="pending_review",
+                score_source="ai_estimated",
+                overall_band=6.0,
+                activity_id="ACT-A1-W2-2",
+                submission_json=dumps_json({"essay_text": "Copied bar chart essay."}),
+                assessment_json=dumps_json(
+                    {
+                        "attempt_id": "ATT-WT1-REJECT",
+                        "item_id": "WT1-003",
+                        "task_type": "task1",
+                        "word_count": 4,
+                        "criteria": [
+                            {"criterion": "Task Achievement", "band": 6.0, "comment": "ok", "evidence": []},
+                            {"criterion": "Coherence and Cohesion", "band": 6.0, "comment": "ok", "evidence": []},
+                            {"criterion": "Lexical Resource", "band": 6.0, "comment": "ok", "evidence": []},
+                            {"criterion": "Grammatical Range and Accuracy", "band": 6.0, "comment": "ok", "evidence": []},
+                        ],
+                        "overall_band": 6.0,
+                        "corrections": [],
+                        "flags": ["possible_plagiarism"],
+                        "disclaimer": DISCLAIMER_AI,
+                    }
+                ),
+                flags_json=dumps_json(["possible_plagiarism"]),
+                pending_reasons_json=dumps_json(["possible_plagiarism"]),
+                submitted_at=datetime(2026, 12, 15, 10, 0, 0),
+                created_at=datetime(2026, 12, 15, 10, 0, 0),
+                updated_at=datetime(2026, 12, 15, 10, 0, 0),
+            )
+        )
+
+    # Sending Task 2's 'Task Response' for a Task 1 essay must fail with 400 INVALID_INPUT
+    with pytest.raises(SecurityError) as exc_bad:
+        uc10.review_attempt(
+            teacher_ha,
+            "ATT-WT1-COUNCIL-ESC",
+            TeacherReviewRequest(
+                decision="override",
+                confirmed=True,
+                reason="Wrong criterion set.",
+                criteria_overrides={
+                    "Task Response": 6.5,
+                    "Coherence and Cohesion": 6.0,
+                    "Lexical Resource": 6.0,
+                    "Grammatical Range and Accuracy": 6.5,
+                },
+            ),
+        )
+    assert exc_bad.value.status_code == 400
+
+    # Overriding with Task 1's 'Task Achievement' succeeds and updates final_criteria & StudyPlan activity
+    overridden = uc10.review_attempt(
+        teacher_ha,
+        "ATT-WT1-COUNCIL-ESC",
+        TeacherReviewRequest(
+            decision="override",
+            confirmed=True,
+            reason="Verified figures against Task 1 line graph.",
+            criteria_overrides={
+                "Task Achievement": 6.5,
+                "Coherence and Cohesion": 6.0,
+                "Lexical Resource": 6.0,
+                "Grammatical Range and Accuracy": 6.5,
+            },
+        ),
+    )
+    assert overridden.status == "scored"
+    assert overridden.overall_band == 6.5
+    assert overridden.assessment is not None
+    assert overridden.assessment["final_band"] == 6.5
+    assert [c["criterion"] for c in overridden.assessment["final_criteria"]] == [
+        "Task Achievement",
+        "Coherence and Cohesion",
+        "Lexical Resource",
+        "Grammatical Range and Accuracy",
+    ]
+
+    # Rejecting ATT-WT1-REJECT leaves ACT-A1-W2-2 uncompleted
+    uc10.review_attempt(
+        teacher_ha,
+        "ATT-WT1-REJECT",
+        TeacherReviewRequest(
+            decision="reject",
+            confirmed=True,
+            reason="Plagiarised Task 1 response.",
+        ),
+    )
+
+    with session_scope(factory) as s:
+        plan_row = s.get(StudyPlanRow, "PLAN-A1-001")
+        assert plan_row is not None
+        weeks = loads_json(plan_row.weeks_json)
+        acts = {a["activity_id"]: a["completed"] for w in weeks for a in w["activities"]}
+        assert acts["ACT-A1-W2-1"] is True
+        assert acts["ACT-A1-W2-2"] is False

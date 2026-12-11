@@ -1,24 +1,24 @@
 {
-  "run_id": "RUN-127220655f9d",
+  "run_id": "RUN-47e75f3dc352",
   "uc_type": "uc07",
   "status": "completed",
   "steps": [
     {
       "step": "uc07_examiner_a_attempt_0",
       "status": "completed",
-      "latency_ms": 4,
+      "latency_ms": 0,
       "error_detail": null
     },
     {
       "step": "uc07_examiner_b_attempt_0",
       "status": "completed",
-      "latency_ms": 4,
+      "latency_ms": 1,
       "error_detail": null
     },
     {
-      "step": "uc07_moderator_attempt_0",
+      "step": "uc07_consensus",
       "status": "completed",
-      "latency_ms": 2,
+      "latency_ms": null,
       "error_detail": null
     }
   ],
@@ -47,7 +47,7 @@
         "threshold": 0.8
       },
       "status": "SUCCESS",
-      "latency_ms": 13,
+      "latency_ms": 458,
       "error_code": null
     },
     {
@@ -93,7 +93,7 @@
           5.0,
           5.0,
           5.0,
-          5.0
+          4.5
         ]
       },
       "status": "SUCCESS",
@@ -104,10 +104,10 @@
       "name": "compute_band",
       "args": {
         "scores": [
-          4.0,
-          4.0,
-          4.0,
-          4.0
+          5.0,
+          5.0,
+          5.0,
+          4.5
         ]
       },
       "status": "SUCCESS",
@@ -160,11 +160,11 @@
     "writing_task1:TA:B8",
     "writing_task1:TA:B9"
   ],
-  "tokens_in": 12717,
-  "tokens_out": 217,
-  "estimated_cost_usd": 0.004357,
-  "latency_ms": 34,
+  "tokens_in": 18503,
+  "tokens_out": 2988,
+  "estimated_cost_usd": 0.013021,
+  "latency_ms": 469,
   "termination_reason": "completed",
-  "started_at": "2026-12-10T14:52:15.329065Z",
-  "finished_at": "2026-12-10T14:52:15.363027Z"
+  "started_at": "2026-12-11T06:08:40.802613Z",
+  "finished_at": "2026-12-11T06:08:41.269911Z"
 }

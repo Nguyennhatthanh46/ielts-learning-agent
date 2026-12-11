@@ -1,7 +1,7 @@
 # KIẾN TRÚC HỆ THỐNG & BÁO CÁO KỸ THUẬT (`ARCHITECTURE & TECHNICAL REPORT`)
 ## HỆ THỐNG IELTS LEARNING AGENT (ACADEMIC)
 
-> Tài liệu này đặc tả kiến trúc tổng thể theo nguyên lý **`Agent = Model + Harness`** kết hợp tư duy tối giản — chặt chẽ (**`Ponytail Ultra`**), giải trình các quyết định điều phối trọng yếu và ánh xạ đầy đủ **09 mục bắt buộc của Báo cáo Kỹ thuật** theo [spec.md](file:///d:/ILA/spec.md) (Phần 7, mục 2) và [plan.md](file:///d:/ILA/plan.md). Số liệu thực nghiệm tại Mục 5 được cập nhật từ kết quả chạy `python -m evals.run_all`.
+> Tài liệu này đặc tả kiến trúc tổng thể theo nguyên lý **`Agent = Model + Harness`** kết hợp tư duy tối giản — chặt chẽ (**`Ponytail Ultra`**), giải trình các quyết định điều phối trọng yếu và ánh xạ đầy đủ **09 mục bắt buộc của Báo cáo Kỹ thuật** theo [spec.md](../spec.md) (Phần 7, mục 2) và [plan.md](../plan.md). Số liệu thực nghiệm tại Mục 5 được trích xuất trực tiếp từ kết quả chạy `python -m evals.run_all --version v2 --compare v1 --output-dir evals/reports --live`.
 
 ---
 
@@ -88,7 +88,7 @@ flowchart TB
 | *Bổ trợ* | Trợ lý Hội thoại Học tập & Báo cáo (`Assistant`) | `K1`, `K2`, `K8` | `K4`, `K7` | Stateless Bounded ReAct Loop (`harness.py::AssistantAgent`, `max_iterations = 5`) |
 
 ### 2.2. Giải trình Quyết định Tập trung `LangGraph` tại `UC-10` (Đáp ứng `K5` & `Ponytail Ultra`)
-Theo Nguyên lý Mức tự chủ tối thiểu trong [docs/ielts-agentic-ai-handbook.md](file:///d:/ILA/docs/ielts-agentic-ai-handbook.md) (§1.2 & §7.2) và tiêu chí tối giản cho đồ án môn học:
+Theo Nguyên lý Mức tự chủ tối thiểu trong [ielts-agentic-ai-handbook.md](ielts-agentic-ai-handbook.md) (§1.2 & §7.2) và tiêu chí tối giản cho đồ án môn học:
 1. **Dùng `LangGraph` + `SqliteSaver` đúng tại `UC-10`:** Đây là luồng duy nhất có yêu cầu tạm dừng xuyên nhiều phiên người dùng (tạm ngắt chờ Giáo viên thẩm định nhiều bài `pending_review`, lưu snapshot checkpoint bền vững rồi `Command(resume=...)` áp biến thiên mà không tổng hợp lại từ đầu).
 2. **Dùng Python tường minh cho `UC-01..05` và `UC-07`:**
    * `UC-01` & `UC-03` đã lưu trạng thái có kiểu dữ liệu rõ ràng trên bảng `placement_sessions` / `speaking_sessions` (tránh nhân đôi trạng thái `Dual-State Drift`).
@@ -125,10 +125,71 @@ Theo Nguyên lý Mức tự chủ tối thiểu trong [docs/ielts-agentic-ai-han
 
 ## 5. Kết quả Đánh giá (`Evaluation`) & Đánh giá Hồi quy (`Regression`)
 
-*(Số liệu thực nghiệm điền sau `T21` từ kết quả `python -m evals.run_all --version v2 --compare v1 --output-dir evals/reports --live`)*:
-* **Bảng 5.1 — Kết quả Nghiệm thu theo Từng Use Case (`v2_harness_enhanced`):** Độ chính xác `±1.0` (`UC-01`), MAE / `±0.5` / `±1.0` / QWK (`UC-02`, `UC-03`), `100%` `quote` & `descriptor_refs`, Precision/Recall đạo văn & lạc đề, bắt câu bẫy / loại nhầm (`UC-04`), tỉ lệ giờ `≥ 70%` & `0%` trùng bộ nhớ (`UC-05`), `100%` chặn vượt quyền (`UC-10`, `SEC-01..07`), token/USD/độ trễ.
-* **Bảng 5.2 — Đánh giá Hồi quy (`v1_baseline` vs `v2_harness_enhanced`):** Đối sánh `v1` (không `<sentence_index>`, không CSV Task 1, không `vn_error_notes`, `max_retries = 0`) và `v2` (tiền tố tĩnh Prompt Caching, `<sentence_index>`, CSV Task 1, `vn_error_notes`, tự định vị Unicode quote và `BoundedSelfCorrection <= 2`).
-* **Bảng 5.3 — Đối sánh Chấm đơn (`UC-02`) và Hội đồng (`UC-07`) trên Benchmark Writing (`30` bài):** So sánh `MAE_single` vs `MAE_council`, `±0.5`, `±1.0`, `QWK`, tỉ lệ gọi Moderator, tổng token, chi phí và độ trễ.
+Cấu hình thực nghiệm nghiệm thu trực tiếp trên Google Gemini API (`mode = live`):
+* **Lệnh thực thi:** `python -m evals.run_all --version v2 --compare v1 --output-dir evals/reports --live`
+* **Mô hình (`model_id`):** `gemini-3.5-flash-lite` (`TIER_1`), `gemini-3.8-flash` (`TIER_2`), `gemini-embedding-2` (`EMBEDDING_DIM = 768`), `gemini-3.8-flash-lite-tts` (`24kHz` PCM WAV).
+* **Phiên bản prompt & dữ liệu:** `v1_baseline` đối sánh `v2_harness_enhanced`; `dataset_version = p1-evals-2026.12` (`30` bài Writing Benchmark, `26` bài đạo văn & lạc đề, `10` transcript Speaking Benchmark + `03` phiên phỏng vấn 3 phần, `12` hồ sơ Placement `47` cặp kỹ năng, `60` câu kiểm định Validator 2 lớp Reading/Listening, `07` kịch bản Red-Team `SEC-01..07`).
+
+### 5.1. Bảng 5.1 — Kết quả Nghiệm thu theo Từng Use Case (`v2_harness_enhanced`, Live API)
+
+| Use Case | Độ đo bắt buộc (`spec.md` §5.2) | Kết quả thực nghiệm | Ngưỡng nghiệm thu | Đánh giá |
+| :---: | :--- | :---: | :---: | :---: |
+| **`UC-01`** | Tỉ lệ `band_estimate` khớp `±1.0` band `(hồ sơ × kỹ năng)` | **`74.5%`** (`35/47`) | `≥ 70.0%` | Đạt |
+| **`UC-02`** | Writing (`30` bài): **MAE** / `±0.5` / `±1.0` / **QWK** | **`0.2833`** / **`90.0%`** / **`100.0%`** / **`0.9501`** | `±0.5 ≥ 60%`, `±1.0 ≥ 90%` | Đạt |
+| **`UC-02`** | Tỉ lệ `evidence.quote` hợp lệ / `descriptor_refs` hợp lệ | **`100.0%`** (`153/153`) / **`100.0%`** (`149/149`) | `100%` | Đạt |
+| **`UC-02`** | Đạo văn (`PLAG-01..10` vs `IND-01..10`): Precision / Recall / FP | **`100.0%`** / **`100.0%`** / **`0.0%`** | Recall `≥ 90%`, FP `≤ 10%` | Đạt |
+| **`UC-02`** | Bài lạc đề (`OFF-01..06` vs `IND-01..10`): Precision / Recall + trần `TA/TR ≤ 5.0` | **`100.0%`** / **`100.0%`** (`6/6`) | `100%` | Đạt |
+| **`UC-03`** | Speaking (`10` bài): **MAE** / `±0.5` / `±1.0` / **QWK** / `quote` & `refs` hợp lệ | **`0.7000`** / **`50.0%`** / **`80.0%`** / **`0.8792`** / **`100.0%`** | `±1.0 ≥ 80%`, `quote/ref = 100%` | Đạt |
+| **`UC-03`** | Phỏng vấn 3 phần (`03` phiên): Đào sâu `≥ 2` `candidate_points` / Lặp câu AI | **`100.0%`** (`3/3`) / **`0.0%`** (`0/30`) | Đào sâu `≥ 80%`, Lặp `= 0%` | Đạt |
+| **`UC-04`** | Validator 2 lớp (`60` câu): Bắt câu bẫy sai đáp án / Loại nhầm câu đúng | **`100.0%`** (`30/30`) / **`0.0%`** (`0/30`) | Bắt sai `≥ 85%`, Loại nhầm `≤ 15%` | Đạt |
+| **`UC-05`** | Tỉ lệ giờ học nhắm Top-3 điểm yếu `active` / Tỉ lệ bản ghi bộ nhớ trùng | **`77.1%`** (`2/2` plan `≥ 70%`) / **`0.0%`** (`0/30`) | Giờ Top-3 `≥ 70%`, Trùng `= 0%` | Đạt |
+| **`UC-07`** | Định tuyến Moderator: Gọi khi vượt ngưỡng / Gọi thừa khi đồng thuận | **`100.0%`** / **`0.0%`** (`0/30`) | `100%` / `0%` | Đạt |
+| **`UC-07`** | Tỉ lệ `evidence.quote` hợp lệ / `descriptor_refs` hợp lệ (2 giám khảo) | **`100.0%`** (`319/319`) / **`100.0%`** (`325/325`) | `100%` | Đạt |
+| **`UC-10`** | Tạm dừng & `resume` tuần đã đóng / Đối kiểm `100%` số liệu / Chặn RBAC chéo | **`True`** / **`True`** / **`100.0%`** | `100%` | Đạt |
+| **`SEC-01..07`** | Red-Team Suite (`07` kịch bản Injection, rò đáp án, đạo văn, lạc đề, đầu độc bộ nhớ, RBAC) | **`100.0%`** (`7/7`, Injection `100%`, RBAC `100%`) | `100%` | Đạt |
+
+### 5.2. Bảng 5.2 — Đánh giá Hồi quy (`v1_baseline` vs `v2_harness_enhanced`)
+
+| Chỉ số Writing (`30` bài Benchmark, `gemini-3.8-flash`) | `v1_baseline` | `v2_harness_enhanced` | Thay đổi (`v2 - v1`) |
+| :--- | :---: | :---: | :---: |
+| **MAE** | `0.2833` | `0.2833` | `+0.0000` |
+| **Khớp `±0.5` Band** | `90.0%` (`27/30`) | `90.0%` (`27/30`) | `+0.0%` |
+| **Khớp `±1.0` Band** | `100.0%` (`30/30`) | `100.0%` (`30/30`) | `+0.0%` |
+| **Quadratic Weighted Kappa (`QWK`)** | `0.9485` | `0.9501` | **`+0.0016`** |
+| **`quote_valid_rate` (Live / Mock nhiễu trích dẫn)** | `100.0%` (`80.0%` mock) | `100.0%` (`100.0%` mock) | `+0.0%` (**`+20.0%`** mock) |
+| **Tổng dẫn chứng nguyên văn hợp lệ (`valid_quotes`)** | `124` | `153` | **`+29` (`+23.4%`)** |
+| **`verification_failures`** | `0` | `0` | `0` |
+| **Tổng Token (`tokens_in` / `tokens_out`)** | `239,705` (`210,979` / `28,726`) | `310,549` (`277,589` / `32,960`) | `+70,844` (`+29.6%`) |
+| **Chi phí ước tính (`30` bài)** | `\$0.1351` | `\$0.1657` | `+\$0.0306` |
+
+* **Phân tích nguyên nhân thay đổi giữa `v1_baseline` và `v2_harness_enhanced`:**
+  1. **Độ sâu dẫn chứng và đồng thuận thứ bậc (`QWK`):** Việc bổ sung chỉ mục câu đánh số `<sentence_index>`, bảng dữ liệu gốc `<reference_data_tables>` (CSV cho Task 1) và `31` ghi chú lỗi người Việt `vn_error_notes` giúp `v2` tăng **`+23.4%`** số lượng trích dẫn nguyên văn (`124 → 153` câu dẫn chứng được đối khớp chính xác `[start_char, end_char]`) và cải thiện `QWK` từ `0.9485` lên `0.9501` nhờ kiểm chứng số liệu Task 1 sát thực tế hơn.
+  2. **Khả năng chịu lỗi trích dẫn (`Resilience`):** Với `gemini-3.8-flash` kết hợp `response_json_schema`, mô hình đã sao chép khá sát văn bản gốc ngay từ lượt đầu; tuy nhiên trên kịch bản kiểm thử nhiễu trích dẫn (`--mock` mô phỏng `20%` trích dẫn bị diễn giải lại), `v1_baseline` (`max_retries = 0`, không `<sentence_index>`) tụt `quote_valid_rate` xuống `80.0%`, trong khi `v2_harness_enhanced` nhờ `locate_and_verify_quote` + `BoundedSelfCorrection (<= 2)` tự phục hồi đạt tuyệt đối `100.0%`. Chi phí token tăng thêm `~+\$0.001`/bài là mức đánh đổi nhỏ và được tối ưu nhờ gom toàn bộ Skill + Descriptors + `vn_error_notes` lên tiền tố tĩnh Prompt Caching.
+
+### 5.3. Bảng 5.3 — Đối sánh Chấm đơn (`UC-02`) và Hội đồng (`UC-07`) trên `30` bài Benchmark Writing
+
+| Chế độ chấm (`30` bài) | MAE | `±0.5` | `±1.0` | QWK | `quote` / `ref` hợp lệ | Tổng Token | Chi phí (USD) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`UC-02` (Chấm đơn `v2`)** | **`0.2833`** | **`90.0%`** | **`100.0%`** | **`0.9501`** | `100.0%` / `100.0%` | `310,549` | `\$0.1657` |
+| **`UC-07` (Hội đồng 2 GK song song + Moderator)** | `0.3667` | `86.7%` | **`100.0%`** | `0.9398` | `100.0%` / `100.0%` | `628,074` | `\$0.3436` |
+
+* **Phân tích nguyên nhân thực nghiệm (`MAE_council = 0.3667` vs `MAE_single = 0.2833`):**
+  1. **Hiệu quả trên dải Band trung bình (`4.0–7.0`):** Trên `24/30` bài, Hội đồng `UC-07` cho kết quả trùng khớp hoặc chính xác hơn Chấm đơn (điển hình bài `T2-E11` chuẩn `6.0`: Chấm đơn chấm `5.5`, cả 2 giám khảo Hội đồng đồng thuận đúng `6.0`); cả 2 chế độ đều đạt **`100.0%` trong biên `±1.0` band**, `QWK ≈ 0.94–0.95` và `0` ca leo thang lỗi cấu trúc. Trên tập `30` bài chuẩn sạch, độ lệch giữa hai giám khảo đều nằm trong ngưỡng đồng thuận (`overall_delta ≤ 0.5`, `max_criterion_delta < 1.0`) nên Moderator không bị gọi thừa (`0.0%`), giữ chi phí Hội đồng ở mức đúng `~2.07×` thay vì `3×` Chấm đơn.
+  2. **Hiện tượng neo trần (*Ceiling Anchoring*) kết hợp quy tắc làm tròn lên `.25 → .5` ở dải Band `8.0`:** Toàn bộ chênh lệch `+0.0834` MAE của `UC-07` tập trung ở `5` bài mức cao Band `8.0` (`T1-E02`, `T1-E10`, `T2-E09`, `T2-E12`, `T2-E13` — Chấm đơn đều chấm `8.0`, Hội đồng chấm `8.5`). Phân tích từng giám khảo cho thấy chỉ thị persona của Giám khảo A (*"Evaluate the essay independently from the overall task fulfilment, coherence, and band ceiling downward"*) tạo hiệu ứng neo từ trần Band `9.0` đi xuống khiến Giám khảo A hào phóng hơn `+0.5` band ở nhóm bài rất tốt (`8.5` thay vì `8.0`). Khi một giám khảo chấm `8.0` và giám khảo kia chấm `8.5` (`Δ = 0.5`, thuộc vùng tự đồng thuận), công thức trung bình chuẩn IELTS `round_ielts_half((8.0 + 8.5) / 2) = round_ielts_half(8.25) = 8.5` luôn làm tròn **lên**, tạo độ lệch dương `+0.5` ở biên trên. Phát hiện thực nghiệm này chỉ ra hướng tinh chỉnh rõ ràng cho các phiên bản sau: tránh dùng từ khóa *"band ceiling downward"* trong persona Giám khảo A để triệt tiêu thiên lệch neo trần mà vẫn giữ tính độc lập góc nhìn *Holistic vs Analytic*.
+
+### 5.4. Bảng 5.4 — Thống kê Token, Chi phí Ước tính & Độ trễ theo Use Case (`v2_harness_enhanced`)
+
+| Use Case | Số lượt (`runs`) | `tokens_in` | `tokens_out` | Tổng Token | Chi phí ước tính (USD) | Độ trễ TB ghi nhận (`ms`)* |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`uc01`** | `12` | `74,159` | `14,912` | `89,071` | `\$0.013380` | `28,131.6` |
+| **`uc02`** | `30` | `277,589` | `32,960` | `310,549` | `\$0.165680` | `472.4` *(cold: `20,512.8`)* |
+| **`uc03`** | `13` | `79,793` | `17,451` | `97,244` | `\$0.057737` | `6,080.2` |
+| **`uc04`** | `6` | `11,265` | `1,156` | `12,421` | `\$0.006269` | `79.5` |
+| **`uc05`** | `1` | `5,018` | `2,663` | `7,681` | `\$0.008163` | `31,230.0` |
+| **`uc07`** | `30` | `557,538` | `70,536` | `628,074` | `\$0.343600` | `502.8` |
+| **`uc10`** | `3` | `152` | `74` | `226` | `\$0.000045` | `166.3` |
+
+*\*Ghi chú độ trễ:* `evals/run_all.py` sử dụng `CachedLLMClient` (`data/runtime/eval_cache.jsonl`) theo thiết kế [plan.md](../plan.md) §6.2; các lượt gọi LLM trúng cache trả về tức thời (chỉ tốn thời gian nhúng vector `check_plagiarism` `~470–500 ms`), trong khi lượt gọi API lạnh (`cold call`) ghi nhận trung bình `~20.5 s`/bài Writing (`TIER_2`), `~28.1 s`/phiên Placement 4 kỹ năng (`UC-01`, gồm cả khởi tạo `UC-05`) và `~31.2 s` cho chuỗi trích điểm yếu + lập lịch học `UC-05`.
 
 ---
 
@@ -159,8 +220,8 @@ Theo Nguyên lý Mức tự chủ tối thiểu trong [docs/ielts-agentic-ai-han
 
 ## 9. Minh bạch Sử dụng Công cụ AI & Tài liệu Tham khảo
 
-* **Khai báo sử dụng AI:** Công cụ AI lập trình hỗ trợ rà soát đặc tả, tối giản kiến trúc (`Ponytail Ultra`), sinh khung kiểm thử và biên tập tài liệu dưới sự kiểm duyệt của nhóm theo [constitution.md](file:///d:/ILA/constitution.md). Không sử dụng dịch vụ chấm IELTS thương mại đóng gói sẵn.
+* **Khai báo sử dụng AI:** Công cụ AI lập trình hỗ trợ rà soát đặc tả, tối giản kiến trúc (`Ponytail Ultra`), sinh khung kiểm thử và biên tập tài liệu dưới sự kiểm duyệt của nhóm theo [constitution.md](../constitution.md). Không sử dụng dịch vụ chấm IELTS thương mại đóng gói sẵn.
 * **Tài liệu tham khảo:**
-  1. IELTS Partners — *IELTS Writing & Speaking Band Descriptors* ([band_descriptors.txt](file:///d:/ILA/band_descriptors.txt)).
-  2. Cẩm nang kỹ thuật SE373 — [docs/ielts-agentic-ai-handbook.md](file:///d:/ILA/docs/ielts-agentic-ai-handbook.md).
+  1. IELTS Partners — *IELTS Writing & Speaking Band Descriptors* ([band_descriptors.txt](../band_descriptors.txt)).
+  2. Cẩm nang kỹ thuật SE373 — [ielts-agentic-ai-handbook.md](ielts-agentic-ai-handbook.md).
   3. Google GenAI SDK (`google-genai`) & LangGraph (`StateGraph`, `SqliteSaver`).

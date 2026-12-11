@@ -290,6 +290,26 @@ def _is_retryable_transport_error(exc: BaseException) -> bool:
     return False
 
 
+_RETRY_IN_SECONDS_RE = re.compile(r"retry in\s+(\d+(?:\.\d+)?)s", re.IGNORECASE)
+_RETRY_DELAY_FIELD_RE = re.compile(r"['\"]retryDelay['\"]\s*:\s*['\"](\d+(?:\.\d+)?)s['\"]")
+
+
+def _extract_retry_delay_seconds(exc: BaseException) -> float | None:
+    """Parse server-advised retry delay (seconds) from Gemini 429 RetryInfo payload/message."""
+    text = f"{exc} {getattr(exc, 'details', '')}"
+    candidates: list[float] = []
+    for regex in (_RETRY_IN_SECONDS_RE, _RETRY_DELAY_FIELD_RE):
+        for match in regex.finditer(text):
+            try:
+                candidates.append(float(match.group(1)))
+            except ValueError:
+                continue
+    if not candidates:
+        return None
+    # Add 1.5s cushion for sliding RPM windows and cap at 90s to bound worst-case wait.
+    return min(max(candidates) + 1.5, 90.0)
+
+
 def _is_non_retryable_api_error(exc: BaseException) -> bool:
     """Return True for 4xx APIError (other than 429) that should fail fast as LLMTransportError."""
     try:
@@ -347,7 +367,11 @@ class GeminiClient:
                 if _is_retryable_transport_error(exc):
                     last_exc = exc
                     if attempt < max_retries:
-                        self._sleep_fn(self._retry_base_delay * (2**attempt))
+                        delay = self._retry_base_delay * (2**attempt)
+                        hinted = _extract_retry_delay_seconds(exc)
+                        if hinted is not None and hinted > delay:
+                            delay = hinted
+                        self._sleep_fn(delay)
                         continue
                     raise LLMTransportError(
                         f"{label} failed after {max_retries + 1} attempts: {exc}"
@@ -376,7 +400,7 @@ class GeminiClient:
             system_instruction=system_prefix,
             temperature=effective_temp,
             response_mime_type="application/json",
-            response_schema=response_schema,
+            response_json_schema=response_schema.model_json_schema(),
             http_options=types.HttpOptions(timeout=self.settings.LLM_TIMEOUT_SECONDS * 1000),
         )
 

@@ -48,10 +48,10 @@
     {
       "name": "publish_report",
       "args": {
-        "report_id": "RPT-7e7e83f193b9",
+        "report_id": "RPT-852947734aec",
         "pending_attempt_ids": [],
         "report": {
-          "report_id": "RPT-7e7e83f193b9",
+          "report_id": "RPT-852947734aec",
           "learner_id": "learner_a1",
           "class_id": "CLASS-A",
           "period_start": "2026-11-30",
@@ -75,30 +75,31 @@
               "skill": "writing",
               "band": 7.0,
               "score_source": "teacher_verified",
-              "recorded_at": "2026-12-10T14:52:17.020699Z"
+              "recorded_at": "2026-12-11T06:08:57.643728Z"
             }
           ],
           "top_weaknesses": [
             "[reading] Confuses FALSE and NOT GIVEN in True/False/Not Given questions"
           ],
           "next_week_recommendations": [
-            "Ưu tiên hoàn thành các bài luyện Writing và Speaking bám sát điểm yếu trọng tâm tuần tới."
+            "Bạn đã hoàn thành 2 lần làm bài, hãy tiếp tục duy trì tần suất này trong tuần tới.",
+            "Tập trung khắc phục điểm yếu đọc hiểu, đặc biệt là việc phân biệt giữa FALSE và NOT GIVEN trong các câu hỏi True/False/Not Given."
           ],
           "disclaimer": "Điểm ước lượng do AI chấm, chỉ dùng để luyện tập, không thay thế điểm thi chính thức"
         }
       },
       "status": "SUCCESS",
-      "latency_ms": 3,
+      "latency_ms": 4,
       "error_code": null
     }
   ],
   "skills_activated": [],
   "descriptor_refs": [],
-  "tokens_in": 71,
-  "tokens_out": 18,
-  "estimated_cost_usd": 1.4e-05,
-  "latency_ms": 30,
+  "tokens_in": 152,
+  "tokens_out": 74,
+  "estimated_cost_usd": 4.5e-05,
+  "latency_ms": 444,
   "termination_reason": "completed",
-  "started_at": "2026-12-10T14:52:17.020699Z",
-  "finished_at": "2026-12-10T14:52:17.051681Z"
+  "started_at": "2026-12-11T06:08:57.643728Z",
+  "finished_at": "2026-12-11T06:08:58.088514Z"
 }

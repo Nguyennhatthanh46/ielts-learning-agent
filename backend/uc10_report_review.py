@@ -56,27 +56,39 @@ from backend.uc05_memory_plan import MemoryPlanService
 
 PRACTICE_UC_TYPES: frozenset[str] = frozenset({"uc02", "uc03", "uc04", "uc07"})
 
-WRITING_TASK1_CRITERIA: frozenset[str] = frozenset(
-    {
-        "Task Achievement",
-        "Coherence and Cohesion",
-        "Lexical Resource",
-        "Grammatical Range and Accuracy",
-    }
+WRITING_TASK1_ORDER: tuple[str, ...] = (
+    "Task Achievement",
+    "Coherence and Cohesion",
+    "Lexical Resource",
+    "Grammatical Range and Accuracy",
 )
-WRITING_TASK2_CRITERIA: frozenset[str] = frozenset(
-    {
-        "Task Response",
-        "Coherence and Cohesion",
-        "Lexical Resource",
-        "Grammatical Range and Accuracy",
-    }
+WRITING_TASK2_ORDER: tuple[str, ...] = (
+    "Task Response",
+    "Coherence and Cohesion",
+    "Lexical Resource",
+    "Grammatical Range and Accuracy",
 )
-SPEAKING_TEXT_CRITERIA: frozenset[str] = frozenset(
+SPEAKING_TEXT_ORDER: tuple[str, ...] = (
+    "Fluency and Coherence",
+    "Lexical Resource",
+    "Grammatical Range and Accuracy",
+)
+WRITING_TASK1_CRITERIA: frozenset[str] = frozenset(WRITING_TASK1_ORDER)
+WRITING_TASK2_CRITERIA: frozenset[str] = frozenset(WRITING_TASK2_ORDER)
+SPEAKING_TEXT_CRITERIA: frozenset[str] = frozenset(SPEAKING_TEXT_ORDER)
+
+TASK1_QUESTION_SUBTYPES: frozenset[str] = frozenset(
     {
-        "Fluency and Coherence",
-        "Lexical Resource",
-        "Grammatical Range and Accuracy",
+        "task1",
+        "line_graph",
+        "bar_chart",
+        "pie_chart",
+        "table",
+        "bar_chart_and_table",
+        "process",
+        "map",
+        "diagram",
+        "mixed_charts",
     }
 )
 
@@ -661,7 +673,11 @@ class ReportReviewService:
                 audit_action: Literal["approve_score", "override_score", "reject_score"] = "approve_score"
 
             elif req.decision == "override":
-                overrides = self._validate_criteria_overrides(attempt, req.criteria_overrides or {})
+                overrides = self._validate_criteria_overrides(
+                    attempt,
+                    req.criteria_overrides or {},
+                    assessment if isinstance(assessment, dict) else None,
+                )
                 new_band = compute_band(list(overrides.values()))
                 attempt.overall_band = new_band
                 attempt.status = "scored"
@@ -716,9 +732,10 @@ class ReportReviewService:
                 metadata={"attempt_id": attempt_id, "decision": req.decision},
             )
 
-        # Trigger UC-05 weakness extraction for Approve / Override only
+        # Trigger UC-05 weakness extraction & linked StudyPlan activity completion for Approve / Override only
         if req.decision in ("approve", "override") and self._memory_service is not None:
             self._memory_service.extract_and_update_weaknesses(attempt_id, tracer=tracer)
+            self._memory_service.mark_activity_completed_for_attempt(attempt_id)
 
         # Resume paused LangGraph report ONLY if it exists in awaiting_teacher_review AND no pending left
         if submitted_at is not None:
@@ -731,16 +748,52 @@ class ReportReviewService:
 
         return detail
 
+    @staticmethod
+    def _infer_writing_task_type(
+        attempt: Attempt,
+        assessment: dict[str, Any] | None = None,
+    ) -> Literal["task1", "task2"]:
+        if isinstance(assessment, dict):
+            for source in (
+                assessment,
+                assessment.get("examiner_a") or {},
+                assessment.get("examiner_b") or {},
+            ):
+                if isinstance(source, dict):
+                    tt = source.get("task_type")
+                    if tt in ("task1", "task2"):
+                        return tt  # type: ignore[return-value]
+            for crit_list in (
+                assessment.get("criteria"),
+                assessment.get("final_criteria"),
+                (assessment.get("examiner_a") or {}).get("criteria") if isinstance(assessment.get("examiner_a"), dict) else None,
+                (assessment.get("examiner_b") or {}).get("criteria") if isinstance(assessment.get("examiner_b"), dict) else None,
+            ):
+                if isinstance(crit_list, list):
+                    names = {c.get("criterion") for c in crit_list if isinstance(c, dict)}
+                    if "Task Achievement" in names:
+                        return "task1"
+                    if "Task Response" in names:
+                        return "task2"
+        qtype = (attempt.question_type or "").strip().lower()
+        if qtype in TASK1_QUESTION_SUBTYPES:
+            return "task1"
+        if qtype == "task2":
+            return "task2"
+        return "task1" if attempt.item_id.upper().startswith("WT1") else "task2"
+
     def _validate_criteria_overrides(
-        self, attempt: Attempt, overrides: dict[str, float]
+        self,
+        attempt: Attempt,
+        overrides: dict[str, float],
+        assessment: dict[str, Any] | None = None,
     ) -> dict[str, float]:
         if attempt.skill == "writing":
-            expected = (
-                WRITING_TASK1_CRITERIA
-                if attempt.question_type == "task1"
-                else WRITING_TASK2_CRITERIA
-            )
+            task_type = self._infer_writing_task_type(attempt, assessment)
+            order = WRITING_TASK1_ORDER if task_type == "task1" else WRITING_TASK2_ORDER
+            expected = WRITING_TASK1_CRITERIA if task_type == "task1" else WRITING_TASK2_CRITERIA
         elif attempt.skill == "speaking":
+            order = SPEAKING_TEXT_ORDER
             expected = SPEAKING_TEXT_CRITERIA
         else:
             raise SecurityError(400, "INVALID_INPUT", "Kỹ năng này không hỗ trợ sửa điểm theo tiêu chí.")
@@ -751,7 +804,7 @@ class ReportReviewService:
                 "INVALID_INPUT",
                 f"Cần cung cấp đúng {len(expected)} tiêu chí chấm điểm hợp lệ.",
             )
-        return overrides
+        return {k: float(overrides[k]) for k in order}
 
     @staticmethod
     def _apply_overrides_to_assessment(

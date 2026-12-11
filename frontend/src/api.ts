@@ -708,10 +708,12 @@ export const api = {
       reason?: string | null;
       criteria_overrides?: Record<string, number> | null;
     },
+    runId?: string,
   ) =>
     apiFetch<AttemptDetail>(`/api/teacher/reviews/${encodeURIComponent(attemptId)}`, {
       method: "POST",
       body,
+      runId,
     }),
   getTeacherClassReport: (params?: { class_id?: string; period_start?: string }) =>
     apiFetch<ClassWeeklyReport>(`/api/teacher/class-report${buildQuery(params)}`),
