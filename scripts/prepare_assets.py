@@ -385,20 +385,21 @@ def prepare_index(
         knowledge_dir=knowledge_dir or settings.KNOWLEDGE_DIR,
         index_path=index_path or settings.KNOWLEDGE_INDEX_PATH,
         embedder=client,
+        embedding_model_id=settings.embedding_space_id,
+        embedding_dim=settings.EMBEDDING_DIM,
     )
     rl_texts = bank.get_rl_texts()
     saved_path = k_index.build_index(bank_items=rl_texts, embedder=client)
 
-    # Backfill empty embedding_blob on LearnerWeakness rows
+    # Re-embed EVERY LearnerWeakness row (not only NULL blobs): stored vectors may come from a previous
+    # EMBEDDING_PROVIDER (gemini <-> hash, both 768-dim) and must live in the same space as the new index.
     backfilled = 0
     db_url = database_url or settings.DATABASE_URL
     engine = create_db_engine(db_url)
     init_db(engine)
     factory = make_session_factory(engine)
     with session_scope(factory) as s:
-        missing = s.scalars(
-            select(LearnerWeakness).where(LearnerWeakness.embedding_blob.is_(None))
-        ).all()
+        missing = s.scalars(select(LearnerWeakness)).all()
         if missing:
             vecs = client.embed_texts([w.weakness for w in missing])
             for row, vec in zip(missing, vecs):

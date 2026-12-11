@@ -273,3 +273,36 @@ def test_builtin_read_and_calc_tools_and_rbac(gateway_env) -> None:
         "memory_read", {"learner_id": "learner_a1"}, actor=gateway_env["teacher_ha"], caller_workflow="assistant_chat"
     )
     assert ok_t.status == "SUCCESS"
+
+
+def test_save_attempt_cannot_overwrite_another_learners_attempt(gateway_env) -> None:
+    """B5: an existing attempt_id is authorised against its real owner, not the optional learner_id arg."""
+    gw: ToolGateway = gateway_env["gw"]
+    sf = gateway_env["sf"]
+    with db.session_scope(sf) as s:
+        learner_a2 = get_actor_context("learner_a2", s)
+        before = s.get(db.Attempt, "ATT-A1-R001")
+        assert before is not None and before.learner_id == "learner_a1"
+        before_band = before.overall_band
+
+    res = gw.invoke(
+        "save_attempt",
+        {"attempt_id": "ATT-A1-R001", "uc_type": "uc04", "skill": "reading", "item_id": "R001",
+         "status": "scored", "overall_band": 1.0},
+        actor=learner_a2,
+        caller_workflow="uc04",
+    )
+    assert res.status == "ACCESS_DENIED"
+    with db.session_scope(sf) as s:
+        after = s.get(db.Attempt, "ATT-A1-R001")
+        assert after is not None and after.overall_band == before_band
+
+    # The owner can still update their own attempt.
+    ok = gw.invoke(
+        "save_attempt",
+        {"attempt_id": "ATT-A1-R001", "uc_type": "uc04", "skill": "reading", "item_id": "R001",
+         "elapsed_seconds": 1234},
+        actor=gateway_env["learner_a1"],
+        caller_workflow="uc04",
+    )
+    assert ok.status == "SUCCESS"

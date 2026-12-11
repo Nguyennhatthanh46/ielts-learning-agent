@@ -135,6 +135,29 @@ describe("ReadingListeningPage (UC-04 practice)", () => {
     expect(document.body.textContent ?? "").not.toMatch(/\{\{\s*\d+\s*\}\}/);
     expect(screen.getAllByTestId("gap-marker").length).toBeGreaterThanOrEqual(2);
   });
+
+  it("drops the previous learner's open item and answers when the account switches", async () => {
+    const { rerender } = render(<ReadingListeningPage activeAccount={LEARNER} />);
+    fireEvent.click(await screen.findByText("RP-TEST"));
+    await screen.findByText(/Why did the piers get stronger\?/);
+    fireEvent.click(screen.getByRole("radio", { name: "B. Crystal growth" }));
+
+    const otherLearner: DemoAccount = { ...LEARNER, user_id: "learner_a2", display_name: "Trần Bình" };
+    rerender(<ReadingListeningPage activeAccount={otherLearner} />);
+    expect(screen.queryByText(/Why did the piers get stronger\?/)).toBeNull();
+    expect(screen.queryByRole("radio", { name: "B. Crystal growth" })).toBeNull();
+  });
+});
+
+describe("ReadingListeningPage plan link", () => {
+  it("opens the Listening list when the linked plan activity is a Listening activity", async () => {
+    render(
+      <ReadingListeningPage activeAccount={LEARNER} initialActivityId="ACT-L-01" initialSkill="listening" />,
+    );
+    await screen.findByText("RP-TEST");
+    expect(api.listBankItems).toHaveBeenCalledWith({ skill: "listening" });
+    expect(screen.getByRole("button", { name: "Listening" })).toHaveAttribute("aria-pressed", "true");
+  });
 });
 
 describe("ReadingListeningPage teacher view", () => {
@@ -143,5 +166,15 @@ describe("ReadingListeningPage teacher view", () => {
     render(<ReadingListeningPage activeAccount={teacher} />);
     await screen.findByText("RP-TEST");
     expect(screen.queryByRole("button", { name: /Sinh đề mới/ })).toBeNull();
+  });
+
+  it("lets teachers read an item but hides draft / submit actions", async () => {
+    const teacher: DemoAccount = { ...LEARNER, user_id: "teacher_ha", role: "teacher" };
+    render(<ReadingListeningPage activeAccount={teacher} />);
+    fireEvent.click(await screen.findByText("RP-TEST"));
+    await screen.findByText(/Why did the piers get stronger\?/);
+    expect(screen.queryByRole("button", { name: "Lưu nháp" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Nộp bài" })).toBeNull();
+    expect(screen.getByText(/Giáo viên chỉ xem đề/)).toBeInTheDocument();
   });
 });

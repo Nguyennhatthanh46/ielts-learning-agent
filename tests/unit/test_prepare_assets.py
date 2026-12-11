@@ -245,6 +245,20 @@ def test_prepare_index_builds_npz_and_backfills_weakness_embeddings(tmp_path: Pa
                 embedding_blob=None,
             )
         )
+        # Stale vector left over from a previous EMBEDDING_PROVIDER: must be re-embedded too (B4).
+        s.add(
+            LearnerWeakness(
+                weakness_id="WK-002",
+                learner_id="learner_a1",
+                skill="writing",
+                scope_key="writing:lexical",
+                weakness="Repeats the same linking words in every paragraph.",
+                evidence_list_json="[]",
+                first_seen=date(2026, 12, 1),
+                last_seen=date(2026, 12, 1),
+                embedding_blob=np.ones(768, dtype=np.float32).tobytes(),
+            )
+        )
 
     index_path = tmp_path / "runtime" / "knowledge_index.npz"
     embedder = FakeLLMClient()
@@ -258,11 +272,15 @@ def test_prepare_index_builds_npz_and_backfills_weakness_embeddings(tmp_path: Pa
     )
     assert index_path.is_file()
     assert res["rl_items_indexed"] == 1
-    assert res["weaknesses_backfilled"] == 1
+    assert res["weaknesses_backfilled"] == 2
 
     with session_scope(factory) as s:
         wk = s.get(LearnerWeakness, "WK-001")
         assert wk is not None and wk.embedding_blob is not None
+        wk2 = s.get(LearnerWeakness, "WK-002")
+        assert wk2 is not None
+        expected = embedder.embed_texts([wk2.weakness])[0].astype(np.float32).tobytes()
+        assert wk2.embedding_blob == expected
         vec = np.frombuffer(wk.embedding_blob, dtype=np.float32)
         assert vec.shape == (768,)
 

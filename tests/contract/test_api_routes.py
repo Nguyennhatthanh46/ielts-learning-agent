@@ -743,6 +743,41 @@ def test_unhandled_llm_transport_error_returns_contract_a_json(tmp_path: Path) -
         assert ApiErrorResponse.model_validate(r_turn.json()).error_code == "SCORING_FAILED"
 
 
+def test_schema_invalid_llm_output_never_leaks_http_500(tmp_path: Path) -> None:
+    """Groq maps `json_validate_failed` to ValueError; direct (non self-correcting) callers must not 500."""
+    invalid = "Groq structured output failed validation: missing field"
+    llm = FakeLLMClient(
+        {
+            "uc04_topic_safety": [ValueError(invalid)],
+            "uc03_classify_turn": [ValueError(invalid)],
+            "assistant_chat": [ValueError(invalid)],
+        }
+    )
+    app = create_app(settings=_make_settings(tmp_path), llm_client=llm)
+    with TestClient(app, raise_server_exceptions=False) as client:
+        r_gen = client.post(
+            "/api/uc04/generate",
+            headers=_headers("learner_a2"),
+            json={"skill": "reading", "topic": "urban architecture", "target_band": 6.5},
+        )
+        assert r_gen.status_code == 422
+        assert ApiErrorResponse.model_validate(r_gen.json()).error_code == "GENERATION_FAILED"
+
+        r_spk = client.post("/api/speaking/sessions", headers=_headers("learner_a2"), json={"topic_id": "SPK-001"})
+        assert r_spk.status_code == 201
+        r_turn = client.post(
+            f"/api/speaking/sessions/{r_spk.json()['session_id']}/turn",
+            headers=_headers("learner_a2"),
+            json={"message": "I enjoy studying literature and visiting museums.", "elapsed_seconds": 15},
+        )
+        assert r_turn.status_code == 422
+        assert ApiErrorResponse.model_validate(r_turn.json()).error_code == "SCORING_FAILED"
+
+        r_chat = client.post("/api/assistant/chat", headers=_headers("learner_a2"), json={"message": "Hello"})
+        assert r_chat.status_code == 200
+        assert "gián đoạn" in r_chat.json()["reply"]
+
+
 def test_input_length_limits_for_generate_topic_and_speaking_message(tmp_path: Path) -> None:
     """BUG-14: oversized prompt inputs are rejected before reaching any LLM."""
     app = create_app(settings=_make_settings(tmp_path), llm_client=FakeLLMClient(responses={}))
@@ -776,4 +811,9 @@ def test_teacher_cannot_generate_uc04_items(tmp_path: Path) -> None:
         )
         assert r.status_code == 403
         assert ApiErrorResponse.model_validate(r.json()).error_code == "ACCESS_DENIED"
+        with session_scope(app.state.container.session_factory) as s:
+            denied = s.scalars(
+                select(AuditLog).where(AuditLog.action == "access_denied", AuditLog.actor_id == "teacher_ha")
+            ).all()
+            assert [row.reason for row in denied] == ["uc04_generate_learner_only"]
     assert llm.calls == []

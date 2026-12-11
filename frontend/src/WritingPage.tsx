@@ -31,6 +31,8 @@ import { canonicalizeText, countWords } from "./textParity";
 export interface WritingPageProps {
   activeAccount: DemoAccount | null;
   initialActivityId?: string | null;
+  /** Called after a plan-linked submission is accepted, so the app can drop the link banner. */
+  onActivitySubmitted?: () => void;
 }
 
 type GradingMode = "standard" | "council";
@@ -166,7 +168,11 @@ function formatBandCell(band: number | null | undefined): string {
   return typeof band === "number" ? band.toFixed(1) : "—";
 }
 
-export function WritingPage({ activeAccount, initialActivityId = null }: WritingPageProps) {
+export function WritingPage({
+  activeAccount,
+  initialActivityId = null,
+  onActivitySubmitted,
+}: WritingPageProps) {
   const isLearner = activeAccount?.role === "learner";
 
   const [items, setItems] = useState<BankItemSummary[]>([]);
@@ -373,6 +379,8 @@ export function WritingPage({ activeAccount, initialActivityId = null }: Writing
       setActiveAttempt(detail);
       if (detail.status === "failed") {
         setFailedAttemptId(detail.attempt_id);
+      } else if (initialActivityId) {
+        onActivitySubmitted?.();
       }
     } catch (err) {
       if (err instanceof ApiError) {
@@ -653,10 +661,24 @@ export function WritingPage({ activeAccount, initialActivityId = null }: Writing
         </div>
       )}
       {failedAttemptId && (
-        <p className="text-xs text-muted">
-          Bài đã được lưu trên máy chủ. "Thử chấm lại" sẽ chấm đúng bản đã nộp. Muốn sửa bài, hãy chọn
-          "Sửa bài và nộp lần mới".
-        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="text-xs text-muted">
+            Bài đã được lưu trên máy chủ. "Thử chấm lại" sẽ chấm đúng bản đã nộp. Muốn sửa bài, hãy chọn
+            "Sửa bài và nộp lần mới".
+          </p>
+          {/* Reopened from history: no error banner, so offer the unlock action here (the retry
+              button lives in the results panel). */}
+          {!errorMessage && (
+            <button
+              type="button"
+              disabled={retrying}
+              onClick={() => setFailedAttemptId(null)}
+              className="rounded-md border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:bg-subtle disabled:opacity-50"
+            >
+              Sửa bài và nộp lần mới
+            </button>
+          )}
+        </div>
       )}
 
       {activeRunId && (submitting || retrying) && (
@@ -701,7 +723,7 @@ export function WritingPage({ activeAccount, initialActivityId = null }: Writing
 
               {isLearner && (
                 <TimerBar
-                  key={selectedItemId}
+                  key={`${activeAccount?.user_id ?? "anon"}:${selectedItemId}`}
                   recommendedMinutes={
                     itemDetail.recommended_minutes ?? (taskType === "task1" ? 20 : 40)
                   }

@@ -698,3 +698,36 @@ def test_groq_tts_uses_one_voice_per_speaker_and_writes_24k_wav(tmp_path: Path) 
     assert voices == ["troy", "hannah"]
     with wave.open(str(out), "rb") as wf:
         assert (wf.getnchannels(), wf.getsampwidth(), wf.getframerate()) == (1, 2, 24_000)
+
+
+def test_groq_tts_chunks_never_exceed_orpheus_200_char_limit(tmp_path: Path) -> None:
+    """Orpheus TTS on Groq rejects inputs over 200 characters; a 400-word script must be split safely."""
+    from backend.llm import GROQ_TTS_MAX_CHARS, _split_text_by_chars
+
+    sent_inputs: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        sent_inputs.append(body["input"])
+        buf = io.BytesIO()
+        with wave.open(buf, "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(24_000)
+            wf.writeframes(b"\x00\x01" * 24)
+        return httpx.Response(200, content=buf.getvalue(), headers={"content-type": "audio/wav"})
+
+    sentence = (
+        "The museum's new wing, which opened last spring after years of careful planning and fundraising, "
+        "houses more than two hundred artefacts from the coastal settlements of the region. "
+    )
+    script = (sentence * 12) + "x" * 450  # long sentences plus one unbreakable token
+    out = _groq_client(_groq_cfg(TTS_PROVIDER="groq"), handler).synthesize_speech(script, ["Dr Shaw"], tmp_path / "long.wav")
+
+    assert out.is_file()
+    assert sent_inputs and max(len(t) for t in sent_inputs) <= GROQ_TTS_MAX_CHARS <= 200
+    # No text lost: the chunks contain every non-space character of the script, in order.
+    assert "".join(sent_inputs).replace(" ", "") == script.replace(" ", "")
+    assert all(not t.startswith(" ") and not t.endswith(" ") for t in sent_inputs)
+    assert _split_text_by_chars("Short line.") == ["Short line."]
+    assert _split_text_by_chars("   ") == []

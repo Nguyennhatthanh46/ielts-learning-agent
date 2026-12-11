@@ -51,6 +51,21 @@ class LLMTransportError(Exception):
     """Raised when an external LLM/Embedding/TTS transport request fails after retries."""
 
 
+def generate_structured_strict(llm: Any, call_key: str, *args: Any, **kwargs: Any) -> Any:
+    """Call `llm.generate_structured` outside BoundedSelfCorrection.
+
+    Providers signal a schema-invalid output with ValueError / pydantic ValidationError (Groq
+    `json_validate_failed`, malformed JSON). Callers that have no self-correction loop convert it
+    to LLMTransportError so the API maps it to 422 instead of leaking an HTTP 500.
+    """
+    try:
+        return llm.generate_structured(call_key, *args, **kwargs)
+    except LLMTransportError:
+        raise
+    except ValueError as exc:  # pydantic.ValidationError subclasses ValueError
+        raise LLMTransportError(f"{call_key}: structured output failed validation: {exc}") from exc
+
+
 class GroqAPIError(Exception):
     """Non-2xx HTTP response from Groq; `code` mirrors google-genai APIError.code for retry routing."""
 
@@ -675,8 +690,49 @@ class GeminiClient:
 # ---------------------------------------------------------------------------
 
 _GROQ_SCHEMA_NAME_RE = re.compile(r"[^A-Za-z0-9_-]")
-GROQ_TTS_MAX_CHUNK_WORDS = 300
-GROQ_TTS_MAX_CHARS = 3800
+# Groq's Orpheus TTS (`canopylabs/orpheus-v1-english`) accepts at most 200 characters per request;
+# keep a safety margin for whitespace normalisation on the provider side.
+GROQ_TTS_MAX_CHARS = 190
+_CLAUSE_BREAK_RE = re.compile(r"(?<=[,;:])\s+")
+
+
+def _split_text_by_chars(text: str, max_chars: int = GROQ_TTS_MAX_CHARS) -> list[str]:
+    """Split text into chunks of <= max_chars, preferring sentence, then clause, then word boundaries."""
+    cleaned = " ".join(canonicalize_text(text).split())
+    if not cleaned:
+        return []
+    if len(cleaned) <= max_chars:
+        return [cleaned]
+
+    units: list[str] = []
+    for sent in (x.strip() for x in _SENTENCE_BREAK_RE.split(cleaned)):
+        if not sent:
+            continue
+        if len(sent) <= max_chars:
+            units.append(sent)
+            continue
+        for clause in (c.strip() for c in _CLAUSE_BREAK_RE.split(sent)):
+            if not clause:
+                continue
+            if len(clause) <= max_chars:
+                units.append(clause)
+                continue
+            for word in clause.split():
+                # A single token longer than the limit (e.g. a URL) is hard-cut.
+                units.extend(word[i : i + max_chars] for i in range(0, len(word), max_chars))
+
+    chunks: list[str] = []
+    current = ""
+    for unit in units:
+        candidate = f"{current} {unit}" if current else unit
+        if len(candidate) <= max_chars:
+            current = candidate
+        else:
+            chunks.append(current)
+            current = unit
+    if current:
+        chunks.append(current)
+    return chunks
 
 
 def _groq_wav_to_pcm(audio_bytes: bytes) -> bytes:
@@ -871,15 +927,8 @@ class GroqClient:
 
         pcm_segments: list[bytes] = []
         for voice, body in segments:
-            for chunk in _split_long_text_by_words(body, max_words=GROQ_TTS_MAX_CHUNK_WORDS):
-                pieces = (
-                    [chunk]
-                    if len(chunk) <= GROQ_TTS_MAX_CHARS
-                    else _split_long_text_by_words(chunk, max_words=GROQ_TTS_MAX_CHUNK_WORDS // 3)
-                )
-                for piece in pieces:
-                    if piece.strip():
-                        pcm_segments.append(self._call_tts(piece, voice))
+            for piece in _split_text_by_chars(body, max_chars=GROQ_TTS_MAX_CHARS):
+                pcm_segments.append(self._call_tts(piece, voice))
 
         if not pcm_segments:
             raise ValueError("No speakable content found in script_text.")

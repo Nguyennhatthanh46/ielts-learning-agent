@@ -508,6 +508,10 @@ export function TimerBar({
   const [paused, setPaused] = useState(false);
   const elapsedRef = useRef(elapsedSeconds);
   elapsedRef.current = elapsedSeconds;
+  // Keep the latest callback in a ref: callers pass inline arrows that change on every render
+  // (every keystroke), and restarting the interval on each render would freeze the clock.
+  const onTickRef = useRef(onTick);
+  onTickRef.current = onTick;
 
   useEffect(() => {
     setElapsedSeconds(initialElapsedSeconds);
@@ -516,14 +520,13 @@ export function TimerBar({
   useEffect(() => {
     if (paused) return;
     const id = window.setInterval(() => {
-      setElapsedSeconds((prev) => {
-        const next = prev + 1;
-        onTick?.(next);
-        return next;
-      });
+      const next = elapsedRef.current + 1;
+      elapsedRef.current = next;
+      setElapsedSeconds(next);
+      onTickRef.current?.(next);
     }, 1000);
     return () => window.clearInterval(id);
-  }, [paused, onTick]);
+  }, [paused]);
 
   const useCountdown = !countUp && recommendedMinutes !== null && recommendedMinutes > 0;
   const totalBudget = useCountdown ? recommendedMinutes * 60 : 0;
@@ -1031,9 +1034,14 @@ export function AssistantPanel({
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
 
+  // Which account the panel currently belongs to; replies for a previous account are dropped.
+  const ownerRef = useRef<string | null>(activeAccount?.user_id ?? null);
+  ownerRef.current = activeAccount?.user_id ?? null;
+
   // Reset conversation transcript when switching demo accounts so RBAC context stays clean.
   useEffect(() => {
     setMessages([]);
+    setSending(false);
   }, [activeAccount?.user_id]);
 
   if (!open) return null;
@@ -1043,24 +1051,27 @@ export function AssistantPanel({
     const trimmed = input.trim();
     if (!trimmed || sending) return;
 
+    const owner = ownerRef.current;
     setMessages((prev) => [...prev, { role: "user", text: trimmed }]);
     setInput("");
     setSending(true);
     try {
       const res = await sendMessage(trimmed, createRunId());
+      if (ownerRef.current !== owner) return; // account switched while waiting: never leak the reply
       const reply =
         (typeof res.reply_vi === "string" && res.reply_vi) ||
         (typeof res.reply === "string" && res.reply) ||
         JSON.stringify(res);
       setMessages((prev) => [...prev, { role: "assistant", text: reply }]);
     } catch (err) {
+      if (ownerRef.current !== owner) return;
       const text =
         err instanceof ApiError
           ? `${err.message_vi} (${err.error_code})`
           : "Không thể kết nối Trợ lý AI. Vui lòng thử lại.";
       setMessages((prev) => [...prev, { role: "error", text }]);
     } finally {
-      setSending(false);
+      if (ownerRef.current === owner) setSending(false);
     }
   };
 

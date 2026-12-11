@@ -41,7 +41,7 @@ from backend.deterministic import (
 )
 from backend.harness import RunTracer, SkillRegistry
 from backend.knowledge import BankService, KnowledgeIndex
-from backend.llm import LLMClientProtocol, LLMTransportError
+from backend.llm import LLMClientProtocol, LLMTransportError, generate_structured_strict
 from backend.schemas import (
     AnswerKeyEntry,
     BankItemDetail,
@@ -138,7 +138,8 @@ def run_two_layer_validation(
         f"Questions (answer each strictly following its instruction and word_limit):\n"
         f"{json.dumps(blind_questions, ensure_ascii=False)}"
     )
-    solver_out, usage, _latency = llm.generate_structured(
+    solver_out, usage, _latency = generate_structured_strict(
+        llm,
         "uc04_blind_solver",
         system_prefix=(
             "You are an independent IELTS Blind Solver. Solve every question solely from the "
@@ -301,12 +302,18 @@ class ReadingListeningService:
                 f"Target Band: {target_band}\n"
                 f"Attempt: {attempt_idx + 1}/3{feedback_hint}"
             )
-            draft_llm, usage, _latency = self._llm.generate_structured(
-                "uc04_generate_item",
-                system_prefix=skill_body,
-                user_content=gen_prompt,
-                response_schema=GeneratedDraftLLMOutput,
-            )
+            try:
+                draft_llm, usage, _latency = self._llm.generate_structured(
+                    "uc04_generate_item",
+                    system_prefix=skill_body,
+                    user_content=gen_prompt,
+                    response_schema=GeneratedDraftLLMOutput,
+                )
+            except LLMTransportError:
+                raise
+            except ValueError as exc:  # schema-invalid draft counts as a failed attempt -> regenerate
+                last_errors = [f"Output did not match the required JSON schema: {str(exc)[:300]}"]
+                continue
             if tracer is not None:
                 tracer.record_llm_usage(usage)
 
@@ -477,7 +484,8 @@ class ReadingListeningService:
 
     def _check_topic_safety(self, topic: str, *, tracer: RunTracer | None = None) -> TopicSafetyOutput:
         wrapped = wrap_untrusted(topic.strip())
-        out, usage, _latency = self._llm.generate_structured(
+        out, usage, _latency = generate_structured_strict(
+            self._llm,
             "uc04_topic_safety",
             system_prefix=(
                 "You are an IELTS Academic topic safety moderator. Reject sensitive, violent, hateful, "

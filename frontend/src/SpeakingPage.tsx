@@ -20,6 +20,8 @@ import { countWords } from "./textParity";
 export interface SpeakingPageProps {
   activeAccount: DemoAccount | null;
   initialActivityId?: string | null;
+  /** Called once a plan-linked session has been submitted for scoring, so the app can drop the link banner. */
+  onActivitySubmitted?: () => void;
 }
 
 interface SpeakingCriterionView {
@@ -70,7 +72,9 @@ const PART_LABELS: Record<string, string> = {
 export function SpeakingPage({
   activeAccount,
   initialActivityId = null,
+  onActivitySubmitted,
 }: SpeakingPageProps) {
+  const isTeacher = activeAccount?.role === "teacher";
   const [topics, setTopics] = useState<BankItemSummary[]>([]);
   const [selectedTopicId, setSelectedTopicId] = useState<string>("");
   const [session, setSession] = useState<SpeakingSessionDTO | null>(null);
@@ -137,6 +141,14 @@ export function SpeakingPage({
       active = false;
     };
   }, [activeAccount?.user_id, syncFromSession]);
+
+  // A plan-linked session that reached scoring (scored or awaiting teacher review) completes the link.
+  const sessionDone =
+    session?.part === "completed" &&
+    (session.attempt_status === "scored" || session.attempt_status === "pending_review");
+  useEffect(() => {
+    if (sessionDone && initialActivityId) onActivitySubmitted?.();
+  }, [sessionDone, initialActivityId, onActivitySubmitted]);
 
   // Tick Part 2 prep countdown locally while > 0 (server remains source of truth on reload)
   useEffect(() => {
@@ -345,14 +357,20 @@ export function SpeakingPage({
             </select>
           </div>
 
-          <button
-            type="button"
-            disabled={submitting || topics.length === 0}
-            onClick={() => void handleStartSession()}
-            className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover disabled:opacity-50"
-          >
-            {submitting ? "Đang mở phiên..." : "Bắt đầu thi thử Speaking"}
-          </button>
+          {isTeacher ? (
+            <p className="text-sm text-muted">
+              Giáo viên không làm bài thi thử. Bài Speaking của học viên được xem và duyệt ở trang Giáo viên.
+            </p>
+          ) : (
+            <button
+              type="button"
+              disabled={submitting || topics.length === 0}
+              onClick={() => void handleStartSession()}
+              className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover disabled:opacity-50"
+            >
+              {submitting ? "Đang mở phiên..." : "Bắt đầu thi thử Speaking"}
+            </button>
+          )}
         </section>
       ) : (
         <div className="space-y-5">
@@ -380,6 +398,7 @@ export function SpeakingPage({
 
           {isOpenSession && (
             <TimerBar
+              key={session.session_id}
               countUp
               initialElapsedSeconds={session.elapsed_seconds}
               label="Thời gian phiên thi"
@@ -558,7 +577,7 @@ export function SpeakingPage({
                           </span>
                         ) : (
                           <span className="rounded bg-accent/10 px-2 py-0.5 font-mono text-xs font-bold text-accent">
-                            Band {c.band?.toFixed(1)}
+                            {typeof c.band === "number" ? `Band ${c.band.toFixed(1)}` : "Chờ giáo viên duyệt"}
                           </span>
                         )}
                       </div>

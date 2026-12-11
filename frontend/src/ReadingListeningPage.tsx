@@ -26,6 +26,10 @@ import type { SharedStimulus } from "./components";
 export interface ReadingListeningPageProps {
   activeAccount: DemoAccount | null;
   initialActivityId?: string | null;
+  /** Skill of the linked plan activity, so "Làm ngay" on a Listening activity opens Listening. */
+  initialSkill?: RLSkill | null;
+  /** Called after a plan-linked submission is accepted, so the app can drop the link banner. */
+  onActivitySubmitted?: () => void;
 }
 
 interface RLOption {
@@ -187,9 +191,21 @@ const FIXED_CHOICES: Record<string, string[]> = {
 export function ReadingListeningPage({
   activeAccount,
   initialActivityId = null,
+  initialSkill = null,
+  onActivitySubmitted,
 }: ReadingListeningPageProps) {
   const [subTab, setSubTab] = useState<"practice" | "generate">("practice");
-  const [skillFilter, setSkillFilter] = useState<RLSkill>("reading");
+  const [skillFilter, setSkillFilter] = useState<RLSkill>(initialSkill ?? "reading");
+  // Follow a newly linked plan activity's skill without remounting (which would drop typed answers).
+  const linkKey = initialActivityId && initialSkill ? `${initialActivityId}:${initialSkill}` : null;
+  const [appliedLinkKey, setAppliedLinkKey] = useState<string | null>(linkKey);
+  if (linkKey !== appliedLinkKey) {
+    setAppliedLinkKey(linkKey);
+    if (linkKey && initialSkill) {
+      setSkillFilter(initialSkill);
+      setSubTab("practice");
+    }
+  }
   const [items, setItems] = useState<BankItemSummary[]>([]);
   const [loadingList, setLoadingList] = useState(false);
 
@@ -214,6 +230,27 @@ export function ReadingListeningPage({
   const [genRunId, setGenRunId] = useState<string | null>(null);
   const [genError, setGenError] = useState<string | null>(null);
   const [suggestedTopics, setSuggestedTopics] = useState<string[]>([]);
+
+  const isLearner = activeAccount?.role === "learner";
+  // Switching the demo account must never carry over the previous learner's open item, answers or
+  // unlocked Listening transcript/answer key. Reset during render so no stale frame is painted.
+  const currentUserId = activeAccount?.user_id ?? null;
+  const [stateOwnerId, setStateOwnerId] = useState<string | null>(currentUserId);
+  if (stateOwnerId !== currentUserId) {
+    setStateOwnerId(currentUserId);
+    setActiveItem(null);
+    setSubmittedDetail(null);
+    setAnswers({});
+    setInitialElapsed(0);
+    setDraftSavedNotice(null);
+    setConfirmOpen(false);
+    setPageError(null);
+    setGenRunId(null);
+    setGenError(null);
+    setSuggestedTopics([]);
+  }
+  const ownerRef = useRef(currentUserId);
+  ownerRef.current = currentUserId;
 
   const loadBankList = useCallback(async (skill: RLSkill) => {
     setLoadingList(true);
@@ -240,9 +277,11 @@ export function ReadingListeningPage({
     setAnswers({});
     setInitialElapsed(0);
     elapsedRef.current = 0;
+    const owner = ownerRef.current;
 
     try {
       const detail = await api.getBankItem(itemId);
+      if (ownerRef.current !== owner) return; // account switched while loading
       setActiveItem(detail);
       setSubTab("practice");
 
@@ -251,6 +290,7 @@ export function ReadingListeningPage({
         const drafts = await api.listAttempts({ item_id: itemId, status: "draft" });
         if (drafts.length > 0) {
           const fullDraft = await api.getAttemptDetail(drafts[0].attempt_id);
+          if (ownerRef.current !== owner) return;
           const subAnswers = (fullDraft.submission?.answers as Record<string, string>) ?? {};
           setAnswers(subAnswers);
           const savedSecs = Number(fullDraft.elapsed_seconds ?? 0);
@@ -290,6 +330,7 @@ export function ReadingListeningPage({
 
   const handleConfirmSubmit = useCallback(async () => {
     if (!activeItem) return;
+    const owner = ownerRef.current;
     setSubmitting(true);
     setPageError(null);
     try {
@@ -300,13 +341,16 @@ export function ReadingListeningPage({
         activity_id: initialActivityId,
         answers,
       });
+      if (ownerRef.current !== owner) return; // never show a result to the next account
       setSubmittedDetail(result);
       setConfirmOpen(false);
+      if (initialActivityId) onActivitySubmitted?.();
 
       // Re-fetch item with attempt_id so Listening script unlocks post-submit
       if (activeItem.skill === "listening") {
         try {
           const unlocked = await api.getBankItem(activeItem.item_id, result.attempt_id);
+          if (ownerRef.current !== owner) return;
           setActiveItem(unlocked);
         } catch {
           // Keep current item if unlock refresh fails
@@ -318,7 +362,7 @@ export function ReadingListeningPage({
     } finally {
       setSubmitting(false);
     }
-  }, [activeItem, answers, initialActivityId]);
+  }, [activeItem, answers, initialActivityId, onActivitySubmitted]);
 
   const handleGenerateItem = useCallback(
     async (topicOverride?: string) => {
@@ -544,6 +588,7 @@ export function ReadingListeningPage({
                 <button
                   key={sk}
                   type="button"
+                  aria-pressed={skillFilter === sk}
                   onClick={() => setSkillFilter(sk)}
                   className={`flex-1 rounded-lg px-3 py-1.5 text-xs font-semibold uppercase ${
                     skillFilter === sk
@@ -615,7 +660,7 @@ export function ReadingListeningPage({
                       {String(activeItem.content?.title ?? activeItem.topic)}
                     </h2>
                   </div>
-                  {!isSubmitted && (
+                  {!isSubmitted && isLearner && (
                     <div className="flex gap-2">
                       <button
                         type="button"
@@ -642,8 +687,15 @@ export function ReadingListeningPage({
                   </div>
                 )}
 
-                {!isSubmitted && (
+                {!isSubmitted && !isLearner && (
+                  <div className="rounded-lg border border-line bg-paper px-3 py-2 text-xs text-muted">
+                    Giáo viên chỉ xem đề, không lưu nháp hay nộp bài thay học viên.
+                  </div>
+                )}
+
+                {!isSubmitted && isLearner && (
                   <TimerBar
+                    key={`${activeAccount?.user_id ?? "anon"}:${activeItem.item_id}`}
                     recommendedMinutes={activeItem.recommended_minutes}
                     initialElapsedSeconds={initialElapsed}
                     onTick={(sec) => {

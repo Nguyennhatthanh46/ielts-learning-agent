@@ -15,6 +15,7 @@ from collections.abc import Iterator
 from contextlib import asynccontextmanager, contextmanager
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
+import logging
 from typing import Any, get_args
 from zoneinfo import ZoneInfo
 
@@ -23,7 +24,7 @@ from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
-from sqlalchemy import desc, select
+from sqlalchemy import desc, select, update
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -31,6 +32,7 @@ from backend.config import Settings, get_settings
 from backend.db import (
     Attempt,
     ExecutionTrace,
+    LearnerWeakness,
     StudyPlanRow,
     TeacherClass,
     User,
@@ -299,6 +301,29 @@ def _audit_denied(container: _AppContainer, actor: ActorContext, target_id: str,
 # ---------------------------------------------------------------------------
 
 
+logger = logging.getLogger(__name__)
+
+
+def _reset_embedding_space(
+    sf: Any,
+    knowledge: KnowledgeIndex,
+    bank: BankService,
+    llm: LLMClientProtocol,
+) -> None:
+    """EMBEDDING_PROVIDER changed since the index was built: drop vectors from the old space.
+
+    Stored weakness vectors are cleared (UC-05/UC-10 re-embed rows whose blob is NULL on demand) and
+    the .npz index is rebuilt in the current space. If the embedder is unreachable, the stale vectors
+    stay ignored in memory and dedup/plagiarism fall back to lexical + on-the-fly embedding.
+    """
+    with session_scope(sf) as s:
+        s.execute(update(LearnerWeakness).values(embedding_blob=None))
+    try:
+        knowledge.build_index(bank_items=bank.get_rl_texts(), embedder=llm)
+    except LLMTransportError as exc:
+        logger.warning("Could not rebuild knowledge index for the new embedding space: %s", exc)
+
+
 def create_app(
     settings: Settings | None = None,
     llm_client: LLMClientProtocol | None = None,
@@ -319,7 +344,13 @@ def create_app(
         # Startup Gate: validate bank metadata & minimum item counts before serving requests
         bank = BankService(cfg.BANK_DIR, validate_minimums=validate_bank_minimums)
         llm: LLMClientProtocol = llm_client if llm_client is not None else build_llm_client(cfg)
-        knowledge = KnowledgeIndex(cfg.KNOWLEDGE_DIR, cfg.KNOWLEDGE_INDEX_PATH, embedder=llm)
+        knowledge = KnowledgeIndex(
+            cfg.KNOWLEDGE_DIR,
+            cfg.KNOWLEDGE_INDEX_PATH,
+            embedder=llm,
+            embedding_model_id=cfg.embedding_space_id,
+            embedding_dim=cfg.EMBEDDING_DIM,
+        )
         skills = SkillRegistry(cfg.SKILLS_DIR)
 
         if run_seed:
@@ -327,6 +358,9 @@ def create_app(
             if seed_path.is_file():
                 with session_scope(sf) as s:
                     seed_database(s, seed_path=seed_path)
+
+        if knowledge.index_model_mismatch:
+            _reset_embedding_space(sf, knowledge, bank, llm)
 
         if run_retention:
             with session_scope(sf) as s:
@@ -775,6 +809,9 @@ def create_app(
         x_run_id: str | None = Header(default=None, alias="X-Run-Id"),
         c: _AppContainer = Depends(_get_container),
     ) -> BankItemDetail:
+        if actor.role != "learner":
+            _audit_denied(c, actor, f"uc04_generate:{req.skill}", "uc04_generate_learner_only")
+            raise SecurityError(403, "ACCESS_DENIED", "Chỉ học viên được sinh bài luyện.")
         with _run_scope(c, uc_type="uc04", actor=actor, run_id=x_run_id) as tracer:
             return c.uc04.generate_item(
                 actor,

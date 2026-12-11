@@ -119,6 +119,23 @@ def _make_grade_callback(
     return _cb
 
 
+class _CommittedAttemptSpy:
+    """UC-05 stand-in that, like the real service, opens its OWN session to read the attempt."""
+
+    def __init__(self, factory: sessionmaker[Session]) -> None:
+        self._factory = factory
+        self.extracted: list[tuple[str, str | None]] = []
+        self.completed: list[str] = []
+
+    def extract_and_update_weaknesses(self, attempt_id: str, tracer: Any = None) -> None:
+        with session_scope(self._factory) as s:
+            att = s.get(Attempt, attempt_id)
+            self.extracted.append((attempt_id, att.status if att is not None else None))
+
+    def mark_activity_completed_for_attempt(self, attempt_id: str) -> None:
+        self.completed.append(attempt_id)
+
+
 def _long_p1_answer(idx: int) -> str:
     return (
         f"In my daily routine number {idx}, I spend most mornings reading quietly in the kitchen "
@@ -205,7 +222,9 @@ def test_ec03_1_full_three_part_session_followups_norepeat_and_grading(tmp_path:
             "uc03_speaking_grade": _make_grade_callback(fc_band=6.5, lr_band=6.0, gra_band=6.0),
         }
     )
-    service, _factory, actor = _build_env(tmp_path, llm)
+    service, factory, actor = _build_env(tmp_path, llm)
+    memory_spy = _CommittedAttemptSpy(factory)
+    service._memory_service = memory_spy
 
     # Start session (SPK-001) + enforce max 1 open session
     dto = service.start_session(actor, topic_id="SPK-001")
@@ -249,6 +268,9 @@ def test_ec03_1_full_three_part_session_followups_norepeat_and_grading(tmp_path:
     assert pron["status"] == "not_assessed"
     assert pron["band"] is None
     assert "short_responses" not in dto.assessment["flags"]
+    # UC-05 handoff runs after commit, so its own session sees the scored attempt (regression: B1)
+    assert memory_spy.extracted == [(dto.attempt_id, "scored")]
+    assert memory_spy.completed == [dto.attempt_id]
 
 
 # ---------------------------------------------------------------------------

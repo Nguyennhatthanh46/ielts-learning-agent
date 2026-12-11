@@ -49,7 +49,7 @@ from backend.deterministic import (
     count_words,
 )
 from backend.knowledge import BankService, KnowledgeIndex
-from backend.llm import LLMClientProtocol, LLMTransportError, TokenUsage
+from backend.llm import LLMClientProtocol, LLMTransportError, TokenUsage, generate_structured_strict
 from backend.schemas import (
     AttemptDetail,
     EscalationPayload,
@@ -970,6 +970,13 @@ class ToolGateway:
             assert_can_access_learner(actor, learner_id, args.get("class_id"), s)
             attempt_id = str(args.get("attempt_id") or f"ATT-{uuid4().hex[:12]}")
             existing = s.get(Attempt, attempt_id)
+            if existing is not None:
+                # The attempt's real owner decides access, not the (optional) learner_id argument.
+                assert_can_access_learner(actor, existing.learner_id, existing.class_id, s)
+                if existing.learner_id != learner_id:
+                    raise SecurityError(
+                        403, "ACCESS_DENIED", "Bài làm không thuộc học viên được chỉ định."
+                    )
             now = utc_now()
             if existing is None:
                 row = Attempt(
@@ -1366,7 +1373,8 @@ class AssistantAgent:
                     untrusted_label="user_message",
                     extra_sections=extra,
                 )
-                step_out, usage, latency_ms = self._llm.generate_structured(
+                step_out, usage, latency_ms = generate_structured_strict(
+                    self._llm,
                     "assistant_chat",
                     _ASSISTANT_SYSTEM_PROMPT,
                     user_content,

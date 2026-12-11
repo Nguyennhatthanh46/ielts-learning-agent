@@ -609,6 +609,13 @@ def test_three_way_isolation_and_audit_logging(tmp_path: Path) -> None:
                     current_phase="listening",
                     state_json=json.dumps({"active_item_id": "PLC-L-MID-01"}),
                 ),
+                PlacementSession(
+                    session_id="PLC-SESS-DONE",
+                    learner_id="learner_a1",
+                    status="completed",
+                    current_phase="done",
+                    state_json=json.dumps({"used_cluster_ids": ["PLC-L-MID-01"]}),
+                ),
             ]
         )
 
@@ -643,6 +650,8 @@ def test_three_way_isolation_and_audit_logging(tmp_path: Path) -> None:
             {"item_id": "LP-001", "actor": learner_a1, "attempt_id": "ATT-DRAFT"},
             {"item_id": "LP-002", "actor": learner_a1, "attempt_id": "ATT-SCORED"},
             {"item_id": "LP-001", "actor": learner_b1, "attempt_id": "ATT-SCORED"},
+            # B5: a completed placement session only unlocks keys of items served in that session
+            {"item_id": "LP-001", "actor": learner_a1, "placement_session_id": "PLC-SESS-DONE"},
         ):
             with pytest.raises(SecurityError) as exc_info:
                 bank.get_answer_key(db=s, session_factory=factory, **kwargs)
@@ -657,10 +666,14 @@ def test_three_way_isolation_and_audit_logging(tmp_path: Path) -> None:
         )
         assert key_owner[0]["accepted_answers"] == ["fresh water"]
         assert key_teacher[0]["accepted_answers"] == ["fresh water"]
+        key_placement = bank.get_answer_key(
+            "PLC-L-MID-01", actor=learner_a1, db=s, session_factory=factory, placement_session_id="PLC-SESS-DONE"
+        )
+        assert isinstance(key_placement, list)
 
     with session_scope(factory) as s:
         audit_rows = s.scalars(select(AuditLog).where(AuditLog.action == "access_denied")).all()
-        assert len(audit_rows) == 3
+        assert len(audit_rows) == 4
 
 
 def test_register_generated_item_hot_updates_ram_and_disk(tmp_path: Path) -> None:
@@ -790,6 +803,19 @@ def test_knowledge_npz_roundtrip_and_incremental_update(tmp_path: Path) -> None:
         embedding_model_id="different-model",
     )
     assert idx_mismatch._index_model_mismatch is True
+    assert idx_mismatch.index_model_mismatch is True
+    # Vectors from another embedding space are never compared against fresh queries (B4)
+    assert idx_mismatch._plag_vectors.shape[0] == 0
+    assert idx_mismatch._bank_vectors.shape[0] == 0
+
+
+def test_embedding_space_id_differs_between_gemini_and_hash() -> None:
+    from backend.config import Settings
+
+    gemini = Settings(_env_file=None, EMBEDDING_PROVIDER="gemini")
+    hashed = Settings(_env_file=None, EMBEDDING_PROVIDER="hash")
+    assert gemini.embedding_space_id == gemini.EMBEDDING_MODEL_ID
+    assert hashed.embedding_space_id != gemini.embedding_space_id
 
 
 def test_check_plagiarism_separates_verbatim_vs_independent(tmp_path: Path) -> None:

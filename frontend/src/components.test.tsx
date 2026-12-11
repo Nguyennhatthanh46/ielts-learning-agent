@@ -118,6 +118,25 @@ describe("TimerBar", () => {
     expect(onPause).toHaveBeenCalledWith(62);
     expect(screen.getByRole("button", { name: "Tiếp tục" })).toBeInTheDocument();
   });
+
+  it("keeps ticking while the parent re-renders with a new inline onTick (typing)", () => {
+    vi.useFakeTimers();
+    const ticks: number[] = [];
+    const renderWith = () => (
+      <TimerBar countUp initialElapsedSeconds={0} onTick={(sec) => ticks.push(sec)} />
+    );
+    const { rerender } = render(renderWith());
+    // Simulate a keystroke every 400ms for 5s: each re-render passes a brand-new onTick arrow.
+    for (let i = 0; i < 12; i += 1) {
+      act(() => {
+        vi.advanceTimersByTime(400);
+      });
+      rerender(renderWith());
+    }
+    expect(screen.getByTestId("timer-clock")).toHaveTextContent("00:04");
+    expect(ticks).toEqual([1, 2, 3, 4]);
+    vi.useRealTimers();
+  });
 });
 
 describe("ConfirmModal", () => {
@@ -185,6 +204,35 @@ describe("AudioPlayer & DataTableViewer", () => {
     expect(screen.queryByRole("img")).toBeNull();
     expect(screen.getByText("An Loc")).toBeInTheDocument();
     expect(screen.getByText("60")).toBeInTheDocument();
+  });
+});
+
+describe("AssistantPanel account switch", () => {
+  it("drops a reply that arrives after the demo account changed", async () => {
+    const a1: DemoAccount = {
+      user_id: "learner_a1", display_name: "A1", role: "learner", class_id: "CLASS-A",
+      allowed_class_ids: ["CLASS-A"], last_login_at: null,
+    };
+    const b1: DemoAccount = { ...a1, user_id: "learner_b1", display_name: "B1", class_id: "CLASS-B" };
+    let resolveReply: (v: { reply: string; run_id: string; tools_used: string[] }) => void = () => {};
+    const sendMessage = vi.fn().mockReturnValue(
+      new Promise((resolve) => {
+        resolveReply = resolve;
+      }),
+    );
+    const { rerender } = render(
+      <AssistantPanel open={true} onClose={vi.fn()} activeAccount={a1} sendMessage={sendMessage} />,
+    );
+    fireEvent.change(screen.getByPlaceholderText(/Nhập câu hỏi/i), { target: { value: "Điểm của tôi?" } });
+    fireEvent.click(screen.getByRole("button", { name: "Gửi" }));
+
+    rerender(<AssistantPanel open={true} onClose={vi.fn()} activeAccount={b1} sendMessage={sendMessage} />);
+    await act(async () => {
+      resolveReply({ reply: "Band Writing của A1 là 6.5", run_id: "r1", tools_used: [] });
+      await Promise.resolve();
+    });
+    expect(screen.getByTestId("assistant-panel")).not.toHaveTextContent("Band Writing của A1");
+    expect(screen.getByRole("button", { name: "Gửi" })).toBeInTheDocument();
   });
 });
 

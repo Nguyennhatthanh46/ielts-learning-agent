@@ -93,4 +93,58 @@ describe("App - 'Làm ngay' from the study plan (T19e)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Writing" }));
     await waitFor(() => expect(screen.queryByTestId("plan-activity-banner")).toBeNull());
   });
+
+  it("keeps the essay when the learner detaches the plan link ('Bỏ liên kết')", async () => {
+    const writingPlan: StudyPlan = {
+      ...APPROVED,
+      weeks: [
+        {
+          ...APPROVED.weeks[0],
+          activities: [
+            {
+              activity_id: "ACT-W1-02",
+              skill: "writing",
+              title: "Viết 1 bài Task 1",
+              duration_hours: 1,
+              targeted_weakness_id: null,
+              completed: false,
+            },
+          ],
+        },
+      ],
+    };
+    vi.spyOn(api, "listDemoAccounts").mockResolvedValue([LEARNER]);
+    vi.spyOn(api, "selectDemoAccount").mockResolvedValue(LEARNER);
+    vi.spyOn(api, "getProfileGoals").mockResolvedValue({
+      user_id: "learner_a1", target_band: 6.5, exam_date: "2027-02-15", weekly_hours_limit: 6,
+    });
+    vi.spyOn(api, "listWeaknesses").mockResolvedValue([]);
+    vi.spyOn(api, "listStudyPlans").mockResolvedValue([writingPlan]);
+    vi.spyOn(api, "listAttempts").mockResolvedValue([]);
+    const writingItem = {
+      item_id: "WT2-001", bank_partition: "practice", skill: "writing", question_type: "opinion",
+      topic: "remote_work", target_band: 6.5, difficulty: null, recommended_minutes: 40,
+    } as const;
+    vi.spyOn(api, "listBankItems").mockResolvedValue([writingItem]);
+    vi.spyOn(api, "getBankItem").mockResolvedValue({
+      ...writingItem,
+      content: { title: "Remote work", prompt: "Some people think remote work is better.", min_words: 250 },
+    });
+    vi.spyOn(api, "getWeeklyReport").mockRejectedValue(new Error("offline"));
+
+    render(<App />);
+    await waitFor(() => expect(api.selectDemoAccount).toHaveBeenCalled());
+    fireEvent.click(screen.getByRole("button", { name: "Kế hoạch & Tiến độ" }));
+    const row = await screen.findByTestId("activity-ACT-W1-02");
+    fireEvent.click(within(row).getByRole("button", { name: "Làm ngay" }));
+    await screen.findByTestId("plan-activity-banner");
+
+    const textarea = await screen.findByLabelText(/Bài viết của bạn/i);
+    await waitFor(() => expect(textarea).toBeEnabled());
+    fireEvent.change(textarea, { target: { value: "My half-written introduction." } });
+
+    fireEvent.click(screen.getByRole("button", { name: "Bỏ liên kết" }));
+    await waitFor(() => expect(screen.queryByTestId("plan-activity-banner")).toBeNull());
+    expect(screen.getByLabelText(/Bài viết của bạn/i)).toHaveValue("My half-written introduction.");
+  });
 });

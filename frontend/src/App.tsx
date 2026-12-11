@@ -46,7 +46,8 @@ export function App() {
     setActiveTab(tab);
   }, []);
 
-  const navigateFromFooter = useCallback(
+  // Footer links and Landing CTAs sit at the bottom of a long page: land at the top of the new view.
+  const navigateAndScrollTop = useCallback(
     (tab: NavTab) => {
       navigateTab(tab);
       scrollToTop();
@@ -58,6 +59,9 @@ export function App() {
     setLegalDoc(doc);
     scrollToTop();
   }, []);
+
+  // A plan-linked submission was accepted: the activity is recorded server-side, drop the banner.
+  const handleActivitySubmitted = useCallback(() => setPlanActivity(null), []);
 
   const handleStartActivity = useCallback((activity: PlanActivity) => {
     setLegalDoc(null);
@@ -92,6 +96,7 @@ export function App() {
           /* storage disabled */
         }
         setPlanActivity(null);
+        setLegalDoc(null);
         if (selected.role === "teacher") {
           setActiveTab("teacher");
         } else if (activeTab === "teacher") {
@@ -146,6 +151,10 @@ export function App() {
 
   const linkedActivityId =
     planActivity && ACTIVITY_TAB[planActivity.skill] === activeTab ? planActivity.activity_id : null;
+  const linkedRlSkill =
+    linkedActivityId && planActivity && (planActivity.skill === "reading" || planActivity.skill === "listening")
+      ? planActivity.skill
+      : null;
 
   return (
     <div className="app-ground flex min-h-screen flex-col text-ink">
@@ -197,28 +206,29 @@ export function App() {
         ) : activeTab === "home" ? (
           <LandingPage
             activeAccount={activeAccount}
-            onNavigate={navigateTab}
+            onNavigate={navigateAndScrollTop}
             onOpenAssistant={() => setAssistantOpen(true)}
           />
         ) : activeTab === "placement" ? (
           <PlacementPage activeAccount={activeAccount} onNavigateTab={navigateTab} />
         ) : activeTab === "rl" ? (
           <ReadingListeningPage
-            key={`rl-${linkedActivityId ?? "free"}`}
             activeAccount={activeAccount}
             initialActivityId={linkedActivityId}
+            initialSkill={linkedRlSkill}
+            onActivitySubmitted={handleActivitySubmitted}
           />
         ) : activeTab === "writing" ? (
           <WritingPage
-            key={`writing-${linkedActivityId ?? "free"}`}
             activeAccount={activeAccount}
             initialActivityId={linkedActivityId}
+            onActivitySubmitted={handleActivitySubmitted}
           />
         ) : activeTab === "speaking" ? (
           <SpeakingPage
-            key={`speaking-${linkedActivityId ?? "free"}`}
             activeAccount={activeAccount}
             initialActivityId={linkedActivityId}
+            onActivitySubmitted={handleActivitySubmitted}
           />
         ) : activeTab === "plan" ? (
           <PlanProgressPage activeAccount={activeAccount} onStartActivity={handleStartActivity} />
@@ -233,7 +243,7 @@ export function App() {
       </main>
 
       <SiteFooter
-        onNavigate={navigateFromFooter}
+        onNavigate={navigateAndScrollTop}
         onOpenLegal={openLegal}
         onToggleAssistant={() => setAssistantOpen((prev) => !prev)}
       />

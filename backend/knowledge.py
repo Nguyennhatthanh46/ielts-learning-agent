@@ -26,7 +26,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
 from backend.config import get_settings
-from backend.db import Attempt, PlacementSession
+from backend.db import Attempt, PlacementSession, loads_json
 from backend.llm import LLMClientProtocol
 from backend.schemas import (
     BankItemDetail,
@@ -771,6 +771,10 @@ class BankService:
                 _deny(placement_session_id, "rbac_denied")
             if session.status != "completed":
                 _deny(placement_session_id, f"placement_not_completed:{session.status}")
+            state = loads_json(session.state_json) or {}
+            served = {str(x) for x in (state.get("used_cluster_ids") or [])}
+            if item_id not in served:
+                _deny(placement_session_id, f"item_not_in_placement_session:{item_id}")
             return answer_key or []
 
         _deny(item_id, "missing_attempt_or_session_id")
@@ -884,7 +888,7 @@ class KnowledgeIndex:
             index_path if index_path is not None else settings.KNOWLEDGE_INDEX_PATH
         ).resolve()
         self._embedder = embedder
-        self.embedding_model_id: str = embedding_model_id or settings.EMBEDDING_MODEL_ID
+        self.embedding_model_id: str = embedding_model_id or settings.embedding_space_id
         self.embedding_dim: int = int(embedding_dim or settings.EMBEDDING_DIM)
         self._lock = threading.RLock()
 
@@ -1076,13 +1080,24 @@ class KnowledgeIndex:
             saved_dim = int(data["meta_dim"].item()) if "meta_dim" in data else 0
             mismatch = (saved_model != self.embedding_model_id) or (saved_dim != self.embedding_dim)
             if mismatch:
+                # Vectors from another embedding space (e.g. gemini vs hash, both 768-dim) must never be
+                # compared with fresh query vectors: drop them and fall back to lexical / on-the-fly embedding.
                 logger.warning(
-                    "knowledge_index.npz metadata mismatch (saved=%s/%s, expected=%s/%s); re-index recommended.",
+                    "knowledge_index.npz metadata mismatch (saved=%s/%s, expected=%s/%s); "
+                    "stale vectors ignored, run `python scripts/prepare_assets.py --index`.",
                     saved_model,
                     saved_dim,
                     self.embedding_model_id,
                     self.embedding_dim,
                 )
+                with self._lock:
+                    self._plag_ids = []
+                    self._plag_vectors = np.zeros((0, self.embedding_dim), dtype=np.float32)
+                    self._bank_ids = []
+                    self._bank_skills = []
+                    self._bank_vectors = np.zeros((0, self.embedding_dim), dtype=np.float32)
+                    self._index_model_mismatch = True
+                return True
 
             plag_ids = [str(x) for x in data["plag_ids"].tolist()] if "plag_ids" in data else []
             plag_vecs = (
@@ -1106,6 +1121,11 @@ class KnowledgeIndex:
             self._bank_vectors = bank_vecs
             self._index_model_mismatch = mismatch
         return True
+
+    @property
+    def index_model_mismatch(self) -> bool:
+        """True when the .npz on disk was built with a different embedding space than the current config."""
+        return self._index_model_mismatch
 
     def add_bank_item_vector(
         self,

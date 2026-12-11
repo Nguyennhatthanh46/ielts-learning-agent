@@ -160,6 +160,17 @@ class Settings(BaseSettings):
                 origins.append(cleaned)
         return origins
 
+    @property
+    def embedding_space_id(self) -> str:
+        """Identifier of the vector space produced by the active embedding provider.
+
+        Stored in knowledge_index.npz so that switching EMBEDDING_PROVIDER (gemini <-> hash) is
+        detected: both produce 768-dim vectors, but they are not comparable with each other.
+        """
+        if self.EMBEDDING_PROVIDER == "hash":
+            return f"hash-ngram-v1/{self.EMBEDDING_DIM}"
+        return self.EMBEDDING_MODEL_ID
+
     def resolve_task_route(self, call_key: str) -> tuple[str, float]:
         """Return (model_id, temperature) for one of the 16 registered call_keys."""
         route = TASK_ROUTING[call_key]

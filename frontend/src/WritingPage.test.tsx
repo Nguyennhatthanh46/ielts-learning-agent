@@ -409,4 +409,55 @@ describe("WritingPage (T19c - UC-02 & UC-07)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Sửa bài và nộp lần mới" }));
     expect(textarea()).not.toHaveAttribute("readonly");
   });
+
+  it("reopening a failed attempt from history shows retry and edit actions instead of a dead lock", async () => {
+    vi.spyOn(api, "listAttempts").mockResolvedValue([
+      {
+        attempt_id: "ATT-OLD-FAIL",
+        learner_id: "learner_a1",
+        uc_type: "uc02",
+        skill: "writing",
+        item_id: "WT1-001",
+        question_type: "line_graph",
+        status: "failed",
+        score_source: "ai_estimated",
+        overall_band: null,
+        submitted_at: "2026-12-09T09:00:00",
+        scored_at: null,
+      } as unknown as AttemptSummary,
+    ]);
+    vi.spyOn(api, "getAttemptDetail").mockResolvedValue({
+      attempt_id: "ATT-OLD-FAIL",
+      learner_id: "learner_a1",
+      uc_type: "uc02",
+      skill: "writing",
+      item_id: "WT1-001",
+      question_type: "line_graph",
+      status: "failed",
+      score_source: "ai_estimated",
+      overall_band: null,
+      submitted_at: "2026-12-09T09:00:00Z",
+      submission: { essay_text: "Old essay that failed scoring.", word_count: 5 },
+      assessment: null,
+      flags: [],
+      pending_reasons: [],
+      escalation_payload: null,
+      review_decision: null,
+      review_reason: null,
+      reviewed_by: null,
+      reviewed_at: null,
+      elapsed_seconds: 30,
+      scored_at: null,
+    } as AttemptDetail);
+
+    render(<WritingPage activeAccount={LEARNER} />);
+    const textarea = () => screen.getByLabelText(/Bài viết của bạn/i);
+    await waitFor(() => expect(screen.getByRole("button", { name: "Xem" })).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: "Xem" }));
+
+    await waitFor(() => expect(textarea()).toHaveAttribute("readonly"));
+    expect(screen.getAllByRole("button", { name: "Thử chấm lại" })).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "Sửa bài và nộp lần mới" }));
+    expect(textarea()).not.toHaveAttribute("readonly");
+  });
 });
