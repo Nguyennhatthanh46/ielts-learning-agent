@@ -371,20 +371,28 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
   const pageTopRef = useRef<HTMLDivElement | null>(null);
   const lastStepKeyRef = useRef<string | null>(null);
 
-  // Reset per-step inputs whenever active item or phase changes, and bring the new step into view
-  useEffect(() => {
+  const stepKey = session
+    ? `${session.session_id}:${session.current_phase}:${session.current_item?.item_id ?? ""}`
+    : null;
+
+  // Reset per-step inputs during render when the step changes, so the new questions and the
+  // cleared inputs appear together. A useEffect reset ran one tick later and could wipe an
+  // answer picked right after the step rendered.
+  const [inputsStepKey, setInputsStepKey] = useState<string | null>(stepKey);
+  if (inputsStepKey !== stepKey) {
+    setInputsStepKey(stepKey);
     setAnswers({});
     setEssayText("");
     setSpeakingInput("");
-    const stepKey = session
-      ? `${session.session_id}:${session.current_phase}:${session.current_item?.item_id ?? ""}`
-      : null;
+  }
+
+  // Bring a newly opened step into view (not on first load).
+  useEffect(() => {
     if (lastStepKeyRef.current !== null && stepKey !== null && stepKey !== lastStepKeyRef.current) {
       pageTopRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
     }
     lastStepKeyRef.current = stepKey;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [session?.session_id, session?.current_phase, session?.current_item?.item_id]);
+  }, [stepKey]);
 
   // Load or recover active placement session when learner account changes
   useEffect(() => {
