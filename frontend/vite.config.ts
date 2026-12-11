@@ -12,6 +12,10 @@ export default defineConfig({
       },
     },
   },
+  preview: {
+    // Allow sharing the preview through a Cloudflare quick tunnel.
+    allowedHosts: [".trycloudflare.com"],
+  },
   test: {
     environment: "jsdom",
     globals: true,

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   ApiError,
   ArbitrationMetrics,
@@ -15,14 +15,21 @@ import {
   mediaUrl,
 } from "./api";
 import { canonicalizeText } from "./textParity";
+import { AgentBot } from "./AgentBots";
 
 // ---------------------------------------------------------------------------
 // 1. TopBar
 // ---------------------------------------------------------------------------
 
-export type NavTab = "placement" | "rl" | "writing" | "speaking" | "plan" | "teacher";
+/** Display label for a demo account: the seed's "(giả lập)" suffix is hidden in the UI only. */
+export function displayName(account: Pick<DemoAccount, "display_name">): string {
+  return account.display_name.replace(/\s*\(giả lập\)/gi, "").trim();
+}
+
+export type NavTab = "home" | "placement" | "rl" | "writing" | "speaking" | "plan" | "teacher";
 
 const NAV_ITEMS: Array<{ id: NavTab; label: string; teacherOnly?: boolean }> = [
+  { id: "home", label: "Trang chủ" },
   { id: "placement", label: "Đầu vào" },
   { id: "rl", label: "Reading & Listening" },
   { id: "writing", label: "Writing" },
@@ -42,6 +49,34 @@ export interface TopBarProps {
   onToggleAssistant?: () => void;
 }
 
+/** Stroke icons (24px grid, decorative: every nav button keeps its text label). */
+const NAV_ICON_PATHS: Record<NavTab, string> = {
+  home: "M4 10.5L12 4l8 6.5V20h-5.5v-6h-5v6H4v-9.5Z",
+  placement: "M12 3v4M12 17v4M3 12h4M17 12h4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z",
+  rl: "M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5V5.5ZM12 6v13.5",
+  writing: "M15.5 4.5l4 4L9 19H5v-4L15.5 4.5ZM13.5 6.5l4 4",
+  speaking: "M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21",
+  plan: "M4 19h16M7 15l3-4 3 2 4-6M17 7h2v2",
+  teacher: "M3 9l9-5 9 5-9 5-9-5ZM7 11.5V16c1.5 1.5 3 2 5 2s3.5-.5 5-2v-4.5",
+};
+
+function NavIcon({ tab }: { tab: NavTab }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4 shrink-0"
+    >
+      <path d={NAV_ICON_PATHS[tab]} />
+    </svg>
+  );
+}
+
 export function TopBar({
   accounts,
   activeAccount,
@@ -54,84 +89,138 @@ export function TopBar({
 }: TopBarProps) {
   const isTeacher = activeAccount?.role === "teacher";
 
+  // Sliding indicator: one navy pill glides from the previous tab to the selected one.
+  // Measured before paint; if measuring fails (e.g. no layout in tests) the selected tab paints its own background.
+  const navRef = useRef<HTMLElement | null>(null);
+  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    let alive = true;
+    const measure = () => {
+      if (!alive) return;
+      const selectedButton = nav.querySelector<HTMLElement>('[aria-current="page"]');
+      setPill(
+        selectedButton && selectedButton.offsetWidth > 0
+          ? { x: selectedButton.offsetLeft, w: selectedButton.offsetWidth }
+          : null,
+      );
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    observer?.observe(nav);
+    document.fonts?.ready.then(measure).catch(() => undefined);
+    return () => {
+      alive = false;
+      window.removeEventListener("resize", measure);
+      observer?.disconnect();
+    };
+  }, [activeTab, isTeacher, pendingReviewCount]);
+
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-md bg-accent text-sm font-bold text-white">
-            IL
+    <>
+      {/* One white header row on wide screens: brand | tabs | account; tabs wrap to a second row below xl. */}
+      <header className="relative z-30 border-b border-line bg-white text-ink shadow-[0_4px_12px_-8px_rgba(15,37,87,0.18)] lg:sticky lg:top-0">
+        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6 xl:flex-nowrap">
+          <div className="flex shrink-0 items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sun text-[15px] font-extrabold tracking-tight text-navy">
+              IL
+            </div>
+            <div>
+              <div className="text-[15px] font-bold tracking-tight text-ink">IELTS Learning Agent</div>
+              <div className="text-xs font-medium text-muted">Academic P1 Workbench</div>
+            </div>
           </div>
-          <div>
-            <div className="text-sm font-bold tracking-tight text-ink">IELTS Learning Agent</div>
-            <div className="text-xs text-muted">Academic P1 Workbench</div>
-          </div>
-        </div>
 
-        <nav aria-label="Điều hướng chính" className="flex flex-wrap items-center gap-1">
-          {NAV_ITEMS.filter((item) => !item.teacherOnly || isTeacher).map((item) => {
-            const selected = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onSelectTab(item.id)}
-                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-                  selected
-                    ? "bg-accent text-white"
-                    : "text-muted hover:bg-subtle hover:text-ink"
-                }`}
-              >
-                <span>{item.label}</span>
-                {item.id === "teacher" && pendingReviewCount > 0 && (
-                  <span
-                    data-testid="teacher-pending-badge"
-                    className={`inline-flex min-w-[1.25rem] items-center justify-center rounded-full px-1.5 py-0.5 text-xs font-semibold tabular-nums ${
-                      selected ? "bg-white text-accent" : "bg-amber-700 text-white"
-                    }`}
-                  >
-                    {pendingReviewCount}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <label className="sr-only" htmlFor="demo-account-switcher">
-            Chọn tài khoản demo
-          </label>
-          <select
-            id="demo-account-switcher"
-            value={activeAccount?.user_id ?? ""}
-            onChange={(e) => onSelectAccount(e.target.value)}
-            disabled={accounts.length === 0}
-            className="rounded-md border border-line bg-paper px-2.5 py-1.5 text-sm font-medium text-ink focus:border-accent focus:outline-none"
-          >
-            {accounts.length === 0 && <option value="">Đang tải tài khoản...</option>}
-            {accounts.map((acc) => (
-              <option key={acc.user_id} value={acc.user_id}>
-                {acc.display_name} ({acc.role === "teacher" ? "Giáo viên" : "Học viên"})
-              </option>
-            ))}
-          </select>
-
-          {onToggleAssistant && (
-            <button
-              type="button"
-              onClick={onToggleAssistant}
-              className={`rounded-md border px-3 py-1.5 text-sm font-medium transition-colors ${
-                assistantOpen
-                  ? "border-accent bg-accent-soft text-accent"
-                  : "border-line bg-surface text-ink hover:bg-subtle"
-              }`}
+          <div className="flex w-full items-center gap-2 sm:w-auto xl:order-3">
+            <label className="sr-only" htmlFor="demo-account-switcher">
+              Chọn tài khoản demo
+            </label>
+            <select
+              id="demo-account-switcher"
+              value={activeAccount?.user_id ?? ""}
+              onChange={(e) => onSelectAccount(e.target.value)}
+              disabled={accounts.length === 0}
+              className="min-h-[44px] min-w-0 flex-1 rounded-xl border border-line xl:max-w-[15rem] bg-white px-3 py-2 text-sm font-semibold text-ink focus:border-accent focus:outline-none"
             >
-              Trợ lý AI
-            </button>
-          )}
+              {accounts.length === 0 && <option value="">Đang tải tài khoản...</option>}
+              {accounts.map((acc) => (
+                <option key={acc.user_id} value={acc.user_id}>
+                  {displayName(acc)} ({acc.role === "teacher" ? "Giáo viên" : "Học viên"})
+                </option>
+              ))}
+            </select>
+
+          </div>
+          <nav
+            ref={navRef}
+            aria-label="Điều hướng chính"
+            className="relative -mx-1 flex w-full items-center gap-1 overflow-x-auto px-1 [scrollbar-width:none] xl:order-2 xl:w-auto xl:justify-center [&::-webkit-scrollbar]:hidden"
+          >
+            {pill && (
+              <span
+                aria-hidden="true"
+                className="nav-pill pointer-events-none absolute left-0 top-1/2 h-[44px] rounded-xl bg-navy shadow-[0_8px_18px_-10px_rgba(15,37,87,0.7)]"
+                style={{ width: pill.w, transform: `translate(${pill.x}px, -50%)` }}
+              />
+            )}
+            {NAV_ITEMS.filter((item) => !item.teacherOnly || isTeacher).map((item) => {
+              const selected = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-current={selected ? "page" : undefined}
+                  onClick={() => onSelectTab(item.id)}
+                  className={`relative z-10 inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-semibold ${
+                    selected
+                      ? `text-white ${pill ? "" : "bg-navy"}`
+                      : "text-muted hover:bg-accent-soft hover:text-accent"
+                  }`}
+                >
+                  <span className="xl:hidden 2xl:inline">
+                    <NavIcon tab={item.id} />
+                  </span>
+                  <span>{item.label}</span>
+                  {item.id === "teacher" && pendingReviewCount > 0 && (
+                    <span
+                      data-testid="teacher-pending-badge"
+                      className={`inline-flex min-w-[1.25rem] items-center justify-center rounded-full px-1.5 py-0.5 text-xs font-bold tabular-nums ${
+                        selected ? "bg-white text-navy" : "bg-sun text-navy"
+                      }`}
+                    >
+                      {pendingReviewCount}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </nav>
         </div>
-      </div>
-    </header>
+      </header>
+
+      {/* Floating assistant button: fixed bottom-right, stays put while the page scrolls.
+          Hidden while the panel is open (the panel has its own close button). */}
+      {onToggleAssistant && !assistantOpen && (
+        <button
+          type="button"
+          aria-pressed={assistantOpen}
+          onClick={onToggleAssistant}
+          className="assistant-fab group fixed bottom-5 right-5 z-50 inline-flex min-h-[56px] items-center gap-2.5 whitespace-nowrap rounded-full bg-navy py-1.5 pl-1.5 pr-5 text-sm font-semibold text-white shadow-[0_14px_34px_-10px_rgba(15,37,87,0.65)] ring-1 ring-white/10 hover:-translate-y-0.5 hover:bg-[#16306b] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/40 sm:bottom-6 sm:right-6"
+        >
+          {/* Chatbot mascot (same assistant robot as the landing page) with an online dot. */}
+          <span aria-hidden="true" className="assistant-fab-bot relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white">
+            <AgentBot role="assistant" size={36} />
+            <span className="absolute right-0 top-0 flex h-3 w-3">
+              <span className="assistant-fab-ping absolute inline-flex h-full w-full rounded-full bg-[#22c55e] opacity-70" />
+              <span className="relative inline-flex h-3 w-3 rounded-full bg-[#22c55e] ring-2 ring-navy" />
+            </span>
+          </span>
+          Trợ lý AI
+        </button>
+      )}
+    </>
   );
 }
 
@@ -149,6 +238,44 @@ export interface ScoreBadgeProps {
   compact?: boolean;
 }
 
+const LADDER_MIN = 4;
+const LADDER_MAX = 9;
+
+/**
+ * Signature element: the IELTS band ladder (4.0 -> 9.0). The fill runs coral -> sun -> teal so
+ * each colour stays pinned to its band position; it fills once when a score appears.
+ * Labels live in CSS (attr()) and aria-label so the badge's text content stays unchanged.
+ */
+function BandLadder({ band }: { band: number }) {
+  const ratio = Math.min(1, Math.max(0, (band - LADDER_MIN) / (LADDER_MAX - LADDER_MIN)));
+  const pct = Math.round(ratio * 1000) / 10;
+  return (
+    <div
+      role="img"
+      aria-label={`Thang Band ${LADDER_MIN}.0 đến ${LADDER_MAX}.0, đạt ${band.toFixed(1)}`}
+      data-low={`${LADDER_MIN}.0`}
+      data-high={`${LADDER_MAX}.0`}
+      className="mt-3 flex items-center gap-2 text-[11px] font-semibold text-muted tabular-nums before:content-[attr(data-low)] after:content-[attr(data-high)]"
+    >
+      <div className="relative h-2 flex-1 overflow-hidden rounded-full bg-subtle">
+        {pct > 0 && (
+          <div
+            className="band-ladder-fill h-full rounded-full [background-image:var(--gradient-band)]"
+            style={{ width: `${pct}%`, backgroundSize: `${10000 / pct}% 100%` }}
+          />
+        )}
+        {[5, 6, 7, 8].map((tick) => (
+          <span
+            key={tick}
+            className="absolute top-0 h-full w-px bg-white/80"
+            style={{ left: `${((tick - LADDER_MIN) / (LADDER_MAX - LADDER_MIN)) * 100}%` }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function ScoreBadge({
   status,
   band,
@@ -163,10 +290,10 @@ export function ScoreBadge({
     return (
       <div
         data-testid="score-badge-pending"
-        className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-amber-950"
+        className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-amber-950"
       >
         <div className="flex items-center gap-2 text-sm font-semibold">
-          <span className="inline-block h-2.5 w-2.5 rounded-full bg-amber-600" />
+          <span className="inline-block h-2.5 w-2.5 animate-pulse rounded-full bg-amber-600" />
           <span>Đang chờ giáo viên thẩm định điểm</span>
         </div>
         <p className="mt-1 text-xs text-amber-900">
@@ -188,12 +315,14 @@ export function ScoreBadge({
   return (
     <div
       data-testid="score-badge"
-      className={`rounded-lg border border-line bg-surface ${compact ? "p-3" : "p-4"}`}
+      className={`rounded-xl border border-line bg-surface ${compact ? "p-3" : "p-4"}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <div className="text-xs font-medium uppercase tracking-wide text-muted">{label}</div>
-          <div className="mt-0.5 text-2xl font-bold text-ink tabular-nums">
+          <div
+            className={`mt-0.5 font-bold tracking-tight text-ink tabular-nums ${compact ? "text-2xl" : "text-[2rem] leading-tight"}`}
+          >
             {band !== null && band !== undefined ? `Band ${band.toFixed(1)}` : "Chưa có điểm"}
           </div>
         </div>
@@ -207,6 +336,8 @@ export function ScoreBadge({
           {isTeacherVerified ? "Giáo viên đã duyệt" : "AI ước lượng"}
         </span>
       </div>
+
+      {band !== null && band !== undefined && <BandLadder band={band} />}
 
       <p className="mt-2 text-xs leading-relaxed text-muted">{resolvedDisclaimer}</p>
 
@@ -414,7 +545,7 @@ export function TimerBar({
   return (
     <div
       data-testid="timer-bar"
-      className={`flex flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-2.5 ${
+      className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-2.5 ${
         isOvertime
           ? "border-amber-400 bg-amber-50 text-amber-950"
           : "border-line bg-surface text-ink"
@@ -422,7 +553,7 @@ export function TimerBar({
     >
       <div className="flex flex-wrap items-center gap-3">
         <span className="text-xs font-medium uppercase tracking-wide text-muted">{label}</span>
-        <span data-testid="timer-clock" className="font-mono text-lg font-semibold tabular-nums">
+        <span data-testid="timer-clock" className="font-mono text-xl font-semibold tabular-nums tracking-tight">
           {displayClock}
         </span>
         {isOvertime && (
@@ -495,10 +626,10 @@ export function ConfirmModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-navy/45 p-4 backdrop-blur-sm"
     >
-      <div className="w-full max-w-md rounded-xl border border-line bg-surface p-5 shadow-lg">
-        <h2 id="confirm-modal-title" className="text-base font-bold text-ink">
+      <div className="w-full max-w-md animate-scale-in rounded-2xl border border-line bg-surface p-6 shadow-lift">
+        <h2 id="confirm-modal-title" className="text-lg font-bold tracking-tight text-ink">
           {title}
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">{description}</p>
@@ -508,7 +639,7 @@ export function ConfirmModal({
             type="button"
             disabled={busy}
             onClick={onCancel}
-            className="rounded-md border border-line bg-paper px-3.5 py-1.5 text-sm font-medium text-ink hover:bg-subtle disabled:opacity-50"
+            className="min-h-[44px] rounded-xl border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink hover:bg-subtle disabled:opacity-50"
           >
             {cancelLabel}
           </button>
@@ -516,7 +647,7 @@ export function ConfirmModal({
             type="button"
             disabled={busy}
             onClick={onConfirm}
-            className={`rounded-md px-3.5 py-1.5 text-sm font-semibold text-white disabled:opacity-50 ${
+            className={`min-h-[44px] rounded-xl px-4 py-2 text-sm font-semibold text-white disabled:opacity-50 ${
               danger ? "bg-red-700 hover:bg-red-800" : "bg-accent hover:bg-accent-hover"
             }`}
           >
@@ -548,7 +679,7 @@ export function AudioPlayer({
   const src = audioPath ? mediaUrl("audio", audioPath) : null;
 
   return (
-    <div data-testid="audio-player" className="rounded-lg border border-line bg-surface p-4">
+    <div data-testid="audio-player" className="rounded-xl border border-line bg-surface p-4">
       <div className="text-sm font-semibold text-ink">{title}</div>
       {src ? (
         <audio controls preload="metadata" src={src} className="mt-2 w-full">
@@ -634,11 +765,11 @@ export function DataTableViewer({
   }
 
   return (
-    <div data-testid="data-table-viewer" className="space-y-4 rounded-lg border border-line bg-surface p-4">
+    <div data-testid="data-table-viewer" className="space-y-4 rounded-xl border border-line bg-surface p-4">
       <div className="text-sm font-semibold text-ink">{title}</div>
 
       {chartImage && (
-        <div className="overflow-hidden rounded-md border border-line bg-paper p-2">
+        <div className="overflow-hidden rounded-xl border border-line bg-white p-2">
           <img
             src={mediaUrl("chart", chartImage)}
             alt={title}
@@ -660,7 +791,7 @@ export function DataTableViewer({
         return (
           <div key={tbl.path ?? tbl.label ?? idx} className="space-y-1.5">
             {tbl.label && <div className="text-xs font-semibold text-muted">{tbl.label}</div>}
-            <div className="overflow-x-auto rounded-md border border-line">
+            <div className="overflow-x-auto rounded-xl border border-line">
               <table className="min-w-full border-collapse text-left text-xs">
                 <thead className="bg-subtle text-ink">
                   <tr>
@@ -751,7 +882,7 @@ export function AgentProgressStepper({
   return (
     <div
       data-testid="agent-progress-stepper"
-      className="rounded-lg border border-line bg-surface p-3.5 text-xs"
+      className="rounded-xl border border-accent/20 bg-accent-soft/60 p-4 text-xs"
     >
       <div className="flex items-center justify-between gap-2">
         <span className="font-semibold text-ink">Tiến trình xử lý Agent</span>
@@ -771,7 +902,7 @@ export function AgentProgressStepper({
                       ? "bg-red-600"
                       : step.status === "completed" || step.status === "ok"
                         ? "bg-emerald-600"
-                        : "bg-accent"
+                        : "animate-pulse bg-accent"
                   }`}
                 />
                 <span className="font-medium text-ink">{step.step}</span>
@@ -850,21 +981,21 @@ export function AssistantPanel({
     <aside
       aria-label="Trợ lý AI"
       data-testid="assistant-panel"
-      className="fixed bottom-0 right-0 top-[61px] z-40 flex w-full max-w-sm flex-col border-l border-line bg-surface shadow-xl"
+      className="fixed bottom-0 right-0 top-0 z-40 flex w-full max-w-sm animate-slide-in-right flex-col border-l border-line bg-surface shadow-lift"
     >
-      <div className="flex items-center justify-between border-b border-line px-4 py-3">
+      <div className="flex items-center justify-between px-4 py-4 text-white [background-image:var(--gradient-shell)]">
         <div>
-          <div className="text-sm font-bold text-ink">Trợ lý Hội thoại IELTS</div>
-          <div className="text-xs text-muted">
+          <div className="text-sm font-bold">Trợ lý Hội thoại IELTS</div>
+          <div className="text-xs text-[#cfe0ec]">
             {activeAccount
-              ? `${activeAccount.display_name} · ${activeAccount.role === "teacher" ? "Giáo viên" : "Học viên"}`
+              ? `${displayName(activeAccount)} · ${activeAccount.role === "teacher" ? "Giáo viên" : "Học viên"}`
               : "Chưa chọn tài khoản"}
           </div>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="rounded-md border border-line px-2.5 py-1 text-xs font-medium text-muted hover:bg-subtle hover:text-ink"
+          className="min-h-[36px] rounded-lg border border-white/30 px-3 py-1.5 text-xs font-semibold text-white hover:border-white/60 hover:bg-white/10"
         >
           Đóng
         </button>
@@ -872,7 +1003,7 @@ export function AssistantPanel({
 
       <div className="flex-1 space-y-3 overflow-y-auto p-4">
         {messages.length === 0 && (
-          <div className="rounded-lg border border-dashed border-line bg-paper p-3 text-xs leading-relaxed text-muted">
+          <div className="rounded-xl border border-dashed border-line bg-paper p-3.5 text-xs leading-relaxed text-muted">
             Hỏi về lịch sử luyện tập, điểm yếu hiện tại, tiến độ kế hoạch học tập hoặc tra cứu bài
             tập trong phạm vi quyền tài khoản hiện tại.
           </div>
@@ -880,12 +1011,12 @@ export function AssistantPanel({
         {messages.map((msg, idx) => (
           <div
             key={idx}
-            className={`rounded-lg px-3 py-2 text-sm leading-relaxed ${
+            className={`animate-fade-up rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
               msg.role === "user"
-                ? "ml-6 bg-accent text-white"
+                ? "ml-6 rounded-br-md bg-accent text-white"
                 : msg.role === "error"
                   ? "border border-red-300 bg-red-50 text-red-900"
-                  : "mr-4 border border-line bg-paper text-ink"
+                  : "mr-4 rounded-bl-md border border-line bg-paper text-ink"
             }`}
           >
             {msg.text}
@@ -901,12 +1032,12 @@ export function AssistantPanel({
             onChange={(e) => setInput(e.target.value)}
             placeholder="Nhập câu hỏi tiếng Việt hoặc tiếng Anh..."
             disabled={sending || !activeAccount}
-            className="flex-1 rounded-md border border-line bg-paper px-3 py-2 text-sm text-ink placeholder:text-muted focus:border-accent focus:outline-none disabled:opacity-50"
+            className="min-h-[44px] flex-1 rounded-xl border border-line bg-paper px-3 py-2 text-sm text-ink placeholder:text-muted focus:border-accent focus:outline-none disabled:opacity-50"
           />
           <button
             type="submit"
             disabled={sending || !activeAccount || input.trim().length === 0}
-            className="rounded-md bg-accent px-3.5 py-2 text-sm font-semibold text-white hover:bg-accent-hover disabled:opacity-50"
+            className="min-h-[44px] rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-hover disabled:opacity-50"
           >
             Gửi
           </button>

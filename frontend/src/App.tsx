@@ -1,12 +1,23 @@
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, DemoAccount, PlanActivity, Skill, api, setCurrentDemoUser } from "./api";
 import { AssistantPanel, NavTab, TopBar } from "./components";
+import { LandingPage } from "./LandingPage";
 import { PlacementPage } from "./PlacementPage";
 import { PlanProgressPage } from "./PlanProgressPage";
 import { ReadingListeningPage } from "./ReadingListeningPage";
 import { SpeakingPage } from "./SpeakingPage";
 import { TeacherPage } from "./TeacherPage";
 import { WritingPage } from "./WritingPage";
+import { LegalDoc, LegalPage, SiteFooter } from "./SiteFooter";
+
+/** Footer links land at the top of the page they open. */
+function scrollToTop() {
+  try {
+    window.scrollTo({ top: 0 });
+  } catch {
+    // Non-browser environments (tests) have no scrolling.
+  }
+}
 
 /** Practice tab that handles each plan activity skill ("Làm ngay" from T19e). */
 const ACTIVITY_TAB: Record<Skill, NavTab> = {
@@ -19,20 +30,37 @@ const ACTIVITY_TAB: Record<Skill, NavTab> = {
 export function App() {
   const [accounts, setAccounts] = useState<DemoAccount[]>([]);
   const [activeAccount, setActiveAccount] = useState<DemoAccount | null>(null);
-  const [activeTab, setActiveTab] = useState<NavTab>("writing");
+  const [activeTab, setActiveTab] = useState<NavTab>("home");
   const [pendingReviewCount, setPendingReviewCount] = useState(0);
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   // Plan activity being practised: its activity_id is attached to the next submission.
   const [planActivity, setPlanActivity] = useState<PlanActivity | null>(null);
+  // Legal page opened from the footer; any tab navigation closes it.
+  const [legalDoc, setLegalDoc] = useState<LegalDoc | null>(null);
 
   // Manual navigation always detaches the plan activity so unrelated work is not counted.
   const navigateTab = useCallback((tab: NavTab) => {
     setPlanActivity(null);
+    setLegalDoc(null);
     setActiveTab(tab);
   }, []);
 
+  const navigateFromFooter = useCallback(
+    (tab: NavTab) => {
+      navigateTab(tab);
+      scrollToTop();
+    },
+    [navigateTab],
+  );
+
+  const openLegal = useCallback((doc: LegalDoc) => {
+    setLegalDoc(doc);
+    scrollToTop();
+  }, []);
+
   const handleStartActivity = useCallback((activity: PlanActivity) => {
+    setLegalDoc(null);
     setPlanActivity(activity);
     setActiveTab(ACTIVITY_TAB[activity.skill]);
   }, []);
@@ -106,7 +134,7 @@ export function App() {
     planActivity && ACTIVITY_TAB[planActivity.skill] === activeTab ? planActivity.activity_id : null;
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="app-ground flex min-h-screen flex-col text-ink">
       <TopBar
         accounts={accounts}
         activeAccount={activeAccount}
@@ -118,9 +146,12 @@ export function App() {
         onToggleAssistant={() => setAssistantOpen((prev) => !prev)}
       />
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
         {errorMessage && (
-          <div className="mb-4 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900">
+          <div
+            role="alert"
+            className="mb-4 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900"
+          >
             {errorMessage}
           </div>
         )}
@@ -128,7 +159,7 @@ export function App() {
         {planActivity && linkedActivityId && (
           <div
             data-testid="plan-activity-banner"
-            className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-accent-soft px-4 py-3 text-sm text-ink"
+            className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent/25 bg-accent-soft px-4 py-3 text-sm text-ink"
           >
             <span>
               Đang làm hoạt động trong kế hoạch học: <strong>{planActivity.title}</strong>. Bài nộp tiếp
@@ -137,14 +168,24 @@ export function App() {
             <button
               type="button"
               onClick={() => setPlanActivity(null)}
-              className="rounded-md border border-line bg-surface px-3 py-1 text-xs font-medium text-ink hover:bg-subtle"
+              className="min-h-[44px] rounded-xl border border-line bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:border-accent hover:text-accent"
             >
               Bỏ liên kết
             </button>
           </div>
         )}
 
-        {activeTab === "placement" ? (
+        {/* Keyed by view so each tab fades in; every branch below already mounts its own page. */}
+        <div key={legalDoc ?? activeTab} className="page-enter">
+        {legalDoc ? (
+          <LegalPage doc={legalDoc} onSwitch={openLegal} onBack={() => setLegalDoc(null)} />
+        ) : activeTab === "home" ? (
+          <LandingPage
+            activeAccount={activeAccount}
+            onNavigate={navigateTab}
+            onOpenAssistant={() => setAssistantOpen(true)}
+          />
+        ) : activeTab === "placement" ? (
           <PlacementPage activeAccount={activeAccount} onNavigateTab={navigateTab} />
         ) : activeTab === "rl" ? (
           <ReadingListeningPage
@@ -172,7 +213,14 @@ export function App() {
             onPendingCountChange={setPendingReviewCount}
           />
         )}
+        </div>
       </main>
+
+      <SiteFooter
+        onNavigate={navigateFromFooter}
+        onOpenLegal={openLegal}
+        onToggleAssistant={() => setAssistantOpen((prev) => !prev)}
+      />
 
       <AssistantPanel
         open={assistantOpen}

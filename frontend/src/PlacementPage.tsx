@@ -32,10 +32,10 @@ type ConfirmKind =
   | "cancel_restart";
 
 const PHASES: Array<{ id: Skill; label: string; subtitle: string }> = [
-  { id: "reading", label: "1. Reading", subtitle: "2–3 cụm thích ứng" },
-  { id: "listening", label: "2. Listening", subtitle: "2–3 cụm âm thanh" },
+  { id: "reading", label: "1. Reading", subtitle: "2 – 3 cụm thích ứng" },
+  { id: "listening", label: "2. Listening", subtitle: "2 – 3 cụm âm thanh" },
   { id: "writing", label: "3. Writing", subtitle: "Bài viết ngắn ≥ 100 từ" },
-  { id: "speaking", label: "4. Speaking", subtitle: "Phỏng vấn Part 1 (4–6 câu)" },
+  { id: "speaking", label: "4. Speaking", subtitle: "Phỏng vấn Part 1 (4 – 6 câu)" },
 ];
 
 const SKILL_TITLE: Record<Skill, string> = {
@@ -52,9 +52,9 @@ const CONFIDENCE_VI: Record<"low" | "medium" | "high", { label: string; badgeCla
 };
 
 const DIFFICULTY_VI: Record<string, string> = {
-  low: "Cơ bản (4.0–5.0)",
-  mid: "Trung cấp (5.5–6.0)",
-  high: "Nâng cao (6.5–8.0)",
+  low: "Cơ bản (4.0 – 5.0)",
+  mid: "Trung cấp (5.5 – 6.0)",
+  high: "Nâng cao (6.5 – 8.0)",
 };
 
 interface NormalizedOption {
@@ -619,7 +619,7 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
               Kiểm tra đầu vào thích ứng 4 kỹ năng (IELTS Academic)
             </h1>
             <span className="rounded-md bg-subtle px-2.5 py-1 font-mono text-xs font-medium text-muted">
-              UC-01 · Tham khảo 30–40 phút
+              UC-01 · Tham khảo 30 – 40 phút
             </span>
           </div>
 
@@ -800,7 +800,7 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
           countUp
           initialElapsedSeconds={elapsedRef.current}
           onTick={handleTimerTick}
-          label="Thời gian đã làm (tham khảo 30–40 phút)"
+          label="Thời gian đã làm (tham khảo 30 – 40 phút)"
         />
       </section>
 
@@ -1050,7 +1050,7 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
         <section className="space-y-4 rounded-xl border border-line bg-surface p-6">
           <div className="rounded-lg border border-line bg-paper p-4">
             <div className="text-xs font-semibold uppercase tracking-wide text-muted">
-              Đề bài Writing chẩn đoán đầu vào (Khuyến nghị 100–150 từ)
+              Đề bài Writing chẩn đoán đầu vào (Khuyến nghị 100 – 150 từ)
             </div>
             <p className="mt-2 whitespace-pre-wrap text-sm font-medium leading-relaxed text-ink">
               {String(session.current_item.content.prompt ?? "")}

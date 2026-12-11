@@ -20,6 +20,7 @@ import {
   ConfirmModal,
   DataTableViewer,
   EssaySpanHighlighter,
+  displayName,
   HighlightSpan,
   ScoreBadge,
   TimerBar,
@@ -596,7 +597,7 @@ export function WritingPage({ activeAccount, initialActivityId = null }: Writing
 
       {!isLearner && activeAccount && (
         <div className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">
-          Bạn đang đăng nhập bằng tài khoản Giáo viên ({activeAccount.display_name}). Bạn có thể xem
+          Bạn đang đăng nhập bằng tài khoản Giáo viên ({displayName(activeAccount)}). Bạn có thể xem
           đề mẫu và lịch sử bài làm của học viên trong lớp; thao tác lưu nháp và nộp bài luyện tập
           chỉ dành cho Học viên.
         </div>

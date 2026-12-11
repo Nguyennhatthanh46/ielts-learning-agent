@@ -590,6 +590,18 @@ export function PlanProgressPage({ activeAccount, onStartActivity }: PlanProgres
           )}
         </div>
 
+        {mode === "approved" && allActs.length > 0 && (
+          <div
+            aria-hidden="true"
+            className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-white shadow-inner ring-1 ring-line"
+          >
+            <div
+              className="h-full w-full origin-left rounded-full transition-transform duration-300 ease-out [background-image:var(--gradient-action)]"
+              style={{ transform: `scaleX(${doneCount / allActs.length})` }}
+            />
+          </div>
+        )}
+
         {plan.feasibility_warning && (
           <div className="mt-3 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-950">
             <span className="font-semibold">Cảnh báo khả thi: </span>

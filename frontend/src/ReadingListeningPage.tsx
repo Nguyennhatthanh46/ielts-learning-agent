@@ -391,8 +391,8 @@ export function ReadingListeningPage({
                 disabled={generating}
                 className="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink"
               >
-                <option value="reading">Reading (Single Passage · 600–900 từ)</option>
-                <option value="listening">Listening (Single Part · 400–700 từ + TTS)</option>
+                <option value="reading">Reading (Single Passage · 600 – 900 từ)</option>
+                <option value="listening">Listening (Single Part · 400 – 700 từ + TTS)</option>
               </select>
             </div>
 
