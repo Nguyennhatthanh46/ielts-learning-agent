@@ -8,7 +8,6 @@ import {
   ArrowIcon,
   CursorFollower,
   Magnetic,
-  Marquee,
   Reveal,
   ScrollProgress,
   SplitText,
@@ -76,37 +75,6 @@ const MASCOT_LINES = [
   "Đang đối chiếu band descriptors",
   "Đang trích bằng chứng từ bài làm",
   "Xong: Band 6.5 · AI ước lượng",
-];
-
-/** Question types that exist in the practice bank (data/bank), for the ticker. */
-const READING_LISTENING_TYPES = [
-  "True / False / Not Given",
-  "Yes / No / Not Given",
-  "Matching Headings",
-  "Matching Features",
-  "Matching Information",
-  "Sentence Completion",
-  "Note Completion",
-  "Summary Completion",
-  "Table Completion",
-  "Multiple Choice",
-  "Short Answer",
-  "Matching Sentence Endings",
-];
-
-const WRITING_SPEAKING_TYPES = [
-  "Line graph",
-  "Bar chart",
-  "Pie chart",
-  "Table",
-  "Opinion essay",
-  "Discussion essay",
-  "Problem – Solution",
-  "Advantages – Disadvantages",
-  "Two-part question",
-  "Speaking Part 1",
-  "Cue Card Part 2",
-  "Speaking Part 3",
 ];
 
 // ---------------------------------------------------------------------------
@@ -683,15 +651,6 @@ export function LandingPage({ activeAccount, onNavigate, onOpenAssistant }: Land
             <BankStats activeAccount={activeAccount} />
           </div>
         </section>
-
-        {/* Ticker of question types that exist in the bank. */}
-        <div
-          aria-hidden="true"
-          className="ticker relative left-1/2 !mt-0 w-screen -translate-x-1/2 space-y-3 border-b border-line bg-white py-6"
-        >
-          <Marquee items={READING_LISTENING_TYPES} seconds={56} />
-          <Marquee items={WRITING_SPEAKING_TYPES} reverse seconds={64} />
-        </div>
 
         <AgentTeam />
 
