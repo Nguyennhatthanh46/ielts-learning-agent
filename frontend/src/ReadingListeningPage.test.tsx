@@ -144,6 +144,7 @@ describe("ReadingListeningPage (UC-04 practice)", () => {
 
     const otherLearner: DemoAccount = { ...LEARNER, user_id: "learner_a2", display_name: "Trần Bình" };
     rerender(<ReadingListeningPage activeAccount={otherLearner} />);
+    await screen.findByText("RP-TEST");
     expect(screen.queryByText(/Why did the piers get stronger\?/)).toBeNull();
     expect(screen.queryByRole("radio", { name: "B. Crystal growth" })).toBeNull();
   });
