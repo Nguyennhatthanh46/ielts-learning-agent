@@ -12,8 +12,13 @@ import {
   AgentProgressStepper,
   ConfirmModal,
   ScoreBadge,
+  SpeakTextButton,
   TimerBar,
+  VoiceDictationButton,
   formatTopicLabel,
+  readStorage,
+  removeStorage,
+  writeStorage,
 } from "./components";
 import { countWords } from "./textParity";
 
@@ -86,6 +91,22 @@ export function SpeakingPage({
   const [activeRunId, setActiveRunId] = useState<string | null>(null);
   const [prepRemaining, setPrepRemaining] = useState<number | null>(null);
   const elapsedRef = useRef(0);
+
+  const spkDraftKey =
+    activeAccount?.user_id && session?.session_id
+      ? `ila.speaking.draft.${activeAccount.user_id}.${session.session_id}:${session.examiner_turn_count}`
+      : null;
+
+  const [loadedDraftKey, setLoadedDraftKey] = useState<string | null>(null);
+  if (loadedDraftKey !== spkDraftKey) {
+    setLoadedDraftKey(spkDraftKey);
+    setMessage(spkDraftKey ? readStorage(spkDraftKey) ?? "" : "");
+  }
+
+  useEffect(() => {
+    if (!spkDraftKey) return;
+    writeStorage(spkDraftKey, message);
+  }, [message, spkDraftKey]);
 
   // Abandon & Retry-scoring states
   const [abandonOpen, setAbandonOpen] = useState(false);
@@ -208,6 +229,7 @@ export function SpeakingPage({
     const runId = createRunId();
     setActiveRunId(runId);
     try {
+      const prevDraft = spkDraftKey;
       const dto = await api.submitSpeakingTurn(
         session.session_id,
         {
@@ -217,6 +239,7 @@ export function SpeakingPage({
         },
         runId,
       );
+      if (prevDraft) removeStorage(prevDraft);
       syncFromSession(dto);
       setMessage("");
     } catch (err) {
@@ -246,7 +269,9 @@ export function SpeakingPage({
     setAbandoning(true);
     setErrorMessage(null);
     try {
+      const prevDraft = spkDraftKey;
       const dto = await api.abandonSpeaking(session.session_id);
+      if (prevDraft) removeStorage(prevDraft);
       syncFromSession(dto);
       setAbandonOpen(false);
       setMessage("");
@@ -465,12 +490,15 @@ export function SpeakingPage({
                         : "ml-6 border-accent/30 bg-accent/5 text-ink"
                     }`}
                   >
-                    <div className="mb-1 flex items-center justify-between text-[11px] font-semibold text-muted">
+                    <div className="mb-1 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-muted">
                       <span>
                         {isExaminer ? "Giám khảo" : "Thí sinh"} · {PART_LABEL_VI[turn.part]} · Lượt{" "}
                         {turn.turn_index + 1}
                       </span>
-                      <span>{TURN_TYPE_VI[turn.turn_type]}</span>
+                      <div className="flex items-center gap-2">
+                        <span>{TURN_TYPE_VI[turn.turn_type]}</span>
+                        {isExaminer && <SpeakTextButton text={turn.text} />}
+                      </div>
                     </div>
                     <p className="whitespace-pre-line leading-relaxed">{turn.text}</p>
                   </div>
@@ -482,9 +510,16 @@ export function SpeakingPage({
           {/* Candidate response composer */}
           {isOpenSession && (
             <div className="rounded-xl border border-line bg-surface p-4 space-y-3">
-              <div className="flex items-center justify-between text-xs text-muted">
-                <span>Nhập câu trả lời bằng tiếng Anh</span>
-                <span className="font-mono font-semibold">{countWords(message)} từ</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+                <span>Nhập hoặc nói câu trả lời bằng tiếng Anh</span>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <VoiceDictationButton
+                    value={message}
+                    onChange={setMessage}
+                    disabled={submitting}
+                  />
+                  <span className="font-mono font-semibold">{countWords(message)} từ</span>
+                </div>
               </div>
               <textarea
                 rows={session.part === "part2" ? 5 : 3}

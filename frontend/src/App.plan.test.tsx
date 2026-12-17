@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DemoAccount, StudyPlan, api } from "./api";
 import { App } from "./App";
+import { clearStorage } from "./components";
 
 const LEARNER: DemoAccount = {
   user_id: "learner_a1",
@@ -44,6 +45,7 @@ const APPROVED: StudyPlan = {
 
 afterEach(() => {
   cleanup();
+  clearStorage();
   vi.restoreAllMocks();
 });
 
@@ -146,5 +148,25 @@ describe("App - 'Làm ngay' from the study plan (T19e)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Bỏ liên kết" }));
     await waitFor(() => expect(screen.queryByTestId("plan-activity-banner")).toBeNull());
     expect(screen.getByLabelText(/Bài viết của bạn/i)).toHaveValue("My half-written introduction.");
+  });
+
+  it("restores the active tab across a page reload (F5)", async () => {
+    vi.spyOn(api, "listDemoAccounts").mockResolvedValue([LEARNER]);
+    vi.spyOn(api, "selectDemoAccount").mockResolvedValue(LEARNER);
+    vi.spyOn(api, "getActivePlacement").mockResolvedValue(null);
+
+    const first = render(<App />);
+    await waitFor(() => expect(api.selectDemoAccount).toHaveBeenCalled());
+    fireEvent.click(screen.getByRole("button", { name: "Đầu vào" }));
+    expect(
+      await screen.findByText(/Kiểm tra đầu vào thích ứng 4 kỹ năng/i),
+    ).toBeInTheDocument();
+
+    first.unmount();
+
+    render(<App />);
+    expect(
+      await screen.findByText(/Kiểm tra đầu vào thích ứng 4 kỹ năng/i),
+    ).toBeInTheDocument();
   });
 });

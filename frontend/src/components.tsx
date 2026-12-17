@@ -1195,3 +1195,309 @@ export class PageErrorBoundary extends React.Component<PageErrorBoundaryProps, P
     return this.props.children;
   }
 }
+
+// ---------------------------------------------------------------------------
+// Browser storage helper (safe across private mode & Node 22+ jsdom stubs)
+// ---------------------------------------------------------------------------
+
+const fallbackStorage = new Map<string, string>();
+
+function hasNativeStorage(): boolean {
+  try {
+    return typeof window !== "undefined" && typeof window.localStorage?.getItem === "function";
+  } catch {
+    return false;
+  }
+}
+
+export function readStorage(key: string): string | null {
+  if (hasNativeStorage()) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch {
+      /* storage blocked */
+    }
+  }
+  return fallbackStorage.get(key) ?? null;
+}
+
+export function writeStorage(key: string, value: string): void {
+  if (hasNativeStorage()) {
+    try {
+      window.localStorage.setItem(key, value);
+      return;
+    } catch {
+      /* storage blocked */
+    }
+  }
+  fallbackStorage.set(key, value);
+}
+
+export function removeStorage(key: string): void {
+  if (hasNativeStorage()) {
+    try {
+      window.localStorage.removeItem(key);
+    } catch {
+      /* storage blocked */
+    }
+  }
+  fallbackStorage.delete(key);
+}
+
+export function clearStorage(): void {
+  if (hasNativeStorage()) {
+    try {
+      window.localStorage.clear();
+    } catch {
+      /* storage blocked */
+    }
+  }
+  fallbackStorage.clear();
+}
+
+// ---------------------------------------------------------------------------
+// Browser Web Speech widgets (0-quota TTS read-aloud & Mic dictation)
+// ---------------------------------------------------------------------------
+
+export function SpeakTextButton({
+  text,
+  label = "Nghe câu hỏi",
+}: {
+  text: string;
+  label?: string;
+}) {
+  const [speaking, setSpeaking] = useState(false);
+  const canSpeak =
+    typeof window !== "undefined" &&
+    "speechSynthesis" in window &&
+    typeof window.SpeechSynthesisUtterance === "function";
+
+  useEffect(() => {
+    return () => {
+      try {
+        window.speechSynthesis?.cancel?.();
+      } catch {
+        /* ignore */
+      }
+    };
+  }, []);
+
+  const handleToggle = () => {
+    if (!canSpeak || !text.trim()) return;
+    try {
+      if (speaking) {
+        window.speechSynthesis.cancel();
+        setSpeaking(false);
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new window.SpeechSynthesisUtterance(text.trim());
+      utter.lang = "en-GB";
+      utter.rate = 0.95;
+      utter.onend = () => setSpeaking(false);
+      utter.onerror = () => setSpeaking(false);
+      setSpeaking(true);
+      window.speechSynthesis.speak(utter);
+    } catch {
+      setSpeaking(false);
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      data-testid="speak-text-btn"
+      disabled={!canSpeak || !text.trim()}
+      onClick={handleToggle}
+      title={
+        canSpeak
+          ? "Đọc câu hỏi bằng giọng tiếng Anh trên trình duyệt"
+          : "Trình duyệt hiện tại chưa hỗ trợ đọc giọng nói (hãy mở bằng Chrome hoặc Edge)"
+      }
+      className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] font-semibold transition-colors disabled:opacity-45 ${
+        speaking
+          ? "border-accent bg-accent text-white"
+          : "border-line bg-surface text-ink hover:border-accent hover:text-accent"
+      }`}
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-none stroke-current stroke-2">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M11 5L6 9H3v6h3l5 4V5zm4.5 3.5a5 5 0 010 7m2.8-9.8a9 9 0 010 12.6" />
+      </svg>
+      <span>{speaking ? "Dừng đọc" : label}</span>
+    </button>
+  );
+}
+
+interface SpeechRecognitionAlternativeLike {
+  transcript: string;
+}
+
+interface SpeechRecognitionResultLike {
+  readonly isFinal: boolean;
+  readonly length: number;
+  [index: number]: SpeechRecognitionAlternativeLike;
+}
+
+interface SpeechRecognitionEventLike {
+  readonly resultIndex?: number;
+  readonly results: ArrayLike<SpeechRecognitionResultLike>;
+}
+
+interface SpeechRecognitionLike {
+  lang: string;
+  continuous: boolean;
+  interimResults: boolean;
+  onresult: ((ev: SpeechRecognitionEventLike) => void) | null;
+  onerror: ((ev: { error?: string }) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+}
+
+type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
+
+function getSpeechRecognitionCtor(): SpeechRecognitionCtor | null {
+  if (typeof window === "undefined") return null;
+  const w = window as unknown as {
+    SpeechRecognition?: SpeechRecognitionCtor;
+    webkitSpeechRecognition?: SpeechRecognitionCtor;
+  };
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
+}
+
+// shortcut: browser Web Speech API (Chrome/Edge), upgrade to server Whisper/Gemini STT when acoustic Pronunciation scoring is needed
+export function VoiceDictationButton({
+  value,
+  onChange,
+  disabled = false,
+}: {
+  value: string;
+  onChange: (next: string) => void;
+  disabled?: boolean;
+}) {
+  const [listening, setListening] = useState(false);
+  const [voiceError, setVoiceError] = useState<string | null>(null);
+  const recRef = useRef<SpeechRecognitionLike | null>(null);
+  const baseTextRef = useRef("");
+  const finalChunkRef = useRef("");
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+
+  const Ctor = getSpeechRecognitionCtor();
+
+  useEffect(() => {
+    if (disabled && recRef.current) {
+      try {
+        recRef.current.stop();
+      } catch {
+        /* ignore */
+      }
+    }
+  }, [disabled]);
+
+  useEffect(() => {
+    return () => {
+      try {
+        recRef.current?.stop();
+      } catch {
+        /* ignore */
+      }
+      recRef.current = null;
+    };
+  }, []);
+
+  const handleToggle = () => {
+    if (!Ctor || disabled) return;
+    if (listening && recRef.current) {
+      try {
+        recRef.current.stop();
+      } catch {
+        setListening(false);
+      }
+      return;
+    }
+
+    setVoiceError(null);
+    baseTextRef.current = value.trim();
+    finalChunkRef.current = "";
+
+    try {
+      const rec = new Ctor();
+      rec.lang = "en-US";
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.onresult = (ev: SpeechRecognitionEventLike) => {
+        let interim = "";
+        const startIdx = typeof ev.resultIndex === "number" ? ev.resultIndex : 0;
+        for (let i = startIdx; i < ev.results.length; i += 1) {
+          const res = ev.results[i];
+          const piece = res?.[0]?.transcript ?? "";
+          if (res?.isFinal) {
+            finalChunkRef.current = [finalChunkRef.current.trim(), piece.trim()]
+              .filter(Boolean)
+              .join(" ");
+          } else {
+            interim = [interim.trim(), piece.trim()].filter(Boolean).join(" ");
+          }
+        }
+        const combined = [baseTextRef.current, finalChunkRef.current, interim]
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .join(" ");
+        onChangeRef.current(combined);
+      };
+      rec.onerror = (ev) => {
+        const code = ev?.error ?? "";
+        if (code === "not-allowed" || code === "service-not-allowed") {
+          setVoiceError("Chưa cấp quyền Micro cho trình duyệt.");
+        } else if (code === "no-speech") {
+          setVoiceError("Không nghe rõ giọng nói, hãy thử lại.");
+        } else if (code !== "aborted") {
+          setVoiceError("Thu giọng nói bị gián đoạn, bạn có thể thử lại hoặc gõ trực tiếp.");
+        }
+        setListening(false);
+      };
+      rec.onend = () => {
+        recRef.current = null;
+        setListening(false);
+      };
+      recRef.current = rec;
+      setListening(true);
+      rec.start();
+    } catch {
+      setListening(false);
+      setVoiceError("Không thể mở Micro trên trình duyệt này.");
+    }
+  };
+
+  return (
+    <div className="inline-flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        data-testid="voice-dictation-btn"
+        disabled={disabled || !Ctor}
+        onClick={handleToggle}
+        title={
+          Ctor
+            ? "Nói tiếng Anh vào Micro để chuyển thành văn bản"
+            : "Trình duyệt chưa hỗ trợ nhận giọng nói trực tiếp (hãy mở bằng Chrome hoặc Edge)"
+        }
+        className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors disabled:opacity-45 ${
+          listening
+            ? "border-red-500 bg-red-50 text-red-800"
+            : "border-line bg-paper text-ink hover:border-accent hover:text-accent"
+        }`}
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-none stroke-current stroke-2">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 3a3 3 0 00-3 3v5a3 3 0 006 0V6a3 3 0 00-3-3zm-6.5 8a6.5 6.5 0 0013 0M12 17.5V21" />
+        </svg>
+        <span>{listening ? "Đang nghe... (bấm dừng)" : "Nói bằng Micro"}</span>
+      </button>
+      {voiceError && (
+        <span role="status" className="text-[11px] font-medium text-red-700">
+          {voiceError}
+        </span>
+      )}
+    </div>
+  );
+}

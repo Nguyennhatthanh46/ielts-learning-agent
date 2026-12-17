@@ -16,8 +16,13 @@ import {
   NavTab,
   ScoreBadge,
   SharedStimulusView,
+  SpeakTextButton,
   TimerBar,
+  VoiceDictationButton,
+  readStorage,
+  removeStorage,
   renderGapText,
+  writeStorage,
 } from "./components";
 import type { SharedStimulus } from "./components";
 import { countWords } from "./textParity";
@@ -361,30 +366,81 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
   const [essayText, setEssayText] = useState("");
   const [speakingInput, setSpeakingInput] = useState("");
   const [confirmKind, setConfirmKind] = useState<ConfirmKind | null>(null);
+  const [initialElapsed, setInitialElapsed] = useState(0);
   const elapsedRef = useRef(0);
-  const handleTimerTick = useCallback((sec: number) => {
-    elapsedRef.current = sec;
-  }, []);
 
   const isTeacher = activeAccount?.role === "teacher";
+  const userId = activeAccount?.user_id ?? null;
 
   const pageTopRef = useRef<HTMLDivElement | null>(null);
   const lastStepKeyRef = useRef<string | null>(null);
 
   const stepKey = session
-    ? `${session.session_id}:${session.current_phase}:${session.current_item?.item_id ?? ""}`
+    ? `${session.session_id}:${session.current_phase}:${session.current_item?.item_id ?? session.speaking_state?.current_question_index ?? ""}`
     : null;
+  const draftStorageKey = userId && stepKey ? `ila.placement.draft.${userId}.${stepKey}` : null;
+  const timerStorageKey =
+    userId && session ? `ila.placement.timer.${userId}.${session.session_id}` : null;
+  const resultStorageKey = userId ? `ila.placement.lastResult.${userId}` : null;
 
-  // Reset per-step inputs during render when the step changes, so the new questions and the
-  // cleared inputs appear together. A useEffect reset ran one tick later and could wipe an
-  // answer picked right after the step rendered.
-  const [inputsStepKey, setInputsStepKey] = useState<string | null>(stepKey);
+  const handleTimerTick = useCallback(
+    (sec: number) => {
+      elapsedRef.current = sec;
+      if (timerStorageKey) writeStorage(timerStorageKey, String(sec));
+    },
+    [timerStorageKey],
+  );
+
+  // Restore or reset per-step inputs during render when the step changes, so the new questions and
+  // restored/cleared inputs appear together without wiping an answer picked right after render.
+  const [inputsStepKey, setInputsStepKey] = useState<string | null>(null);
   if (inputsStepKey !== stepKey) {
     setInputsStepKey(stepKey);
-    setAnswers({});
-    setEssayText("");
-    setSpeakingInput("");
+    let restored: {
+      answers?: Record<string, string>;
+      essayText?: string;
+      speakingInput?: string;
+    } | null = null;
+    if (draftStorageKey) {
+      const raw = readStorage(draftStorageKey);
+      if (raw) {
+        try {
+          restored = JSON.parse(raw) as {
+            answers?: Record<string, string>;
+            essayText?: string;
+            speakingInput?: string;
+          };
+        } catch {
+          restored = null;
+        }
+      }
+    }
+    setAnswers(restored?.answers && typeof restored.answers === "object" ? restored.answers : {});
+    setEssayText(typeof restored?.essayText === "string" ? restored.essayText : "");
+    setSpeakingInput(typeof restored?.speakingInput === "string" ? restored.speakingInput : "");
   }
+
+  // Restore elapsed seconds for the active session across F5 reloads.
+  const [timerSessionKey, setTimerSessionKey] = useState<string | null>(null);
+  if (timerSessionKey !== timerStorageKey) {
+    setTimerSessionKey(timerStorageKey);
+    const savedSec = timerStorageKey ? Number(readStorage(timerStorageKey)) : 0;
+    const validSec = Number.isFinite(savedSec) && savedSec > 0 ? Math.floor(savedSec) : 0;
+    elapsedRef.current = validSec;
+    setInitialElapsed(validSec);
+  }
+
+  useEffect(() => {
+    if (!draftStorageKey || session?.status !== "in_progress") return;
+    writeStorage(draftStorageKey, JSON.stringify({ answers, essayText, speakingInput }));
+  }, [answers, draftStorageKey, essayText, session?.status, speakingInput]);
+
+  useEffect(() => {
+    if (session?.status === "completed" && session.result && resultStorageKey) {
+      writeStorage(resultStorageKey, JSON.stringify(session));
+      if (timerStorageKey) removeStorage(timerStorageKey);
+    }
+  }, [resultStorageKey, session, timerStorageKey]);
 
   // Bring a newly opened step into view (not on first load).
   useEffect(() => {
@@ -413,8 +469,26 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
       .getActivePlacement()
       .then((active) => {
         if (!mounted) return;
-        setSession(active);
-        setRecoveredNotice(Boolean(active && active.status === "in_progress"));
+        if (active) {
+          setSession(active);
+          setRecoveredNotice(active.status === "in_progress");
+          return;
+        }
+        const rawCompleted = resultStorageKey ? readStorage(resultStorageKey) : null;
+        if (rawCompleted) {
+          try {
+            const parsed = JSON.parse(rawCompleted) as PlacementSessionDTO;
+            if (parsed?.status === "completed" && parsed.result) {
+              setSession(parsed);
+              setRecoveredNotice(false);
+              return;
+            }
+          } catch {
+            /* ignore corrupt cache */
+          }
+        }
+        setSession(null);
+        setRecoveredNotice(false);
       })
       .catch((err) => {
         if (!mounted) return;
@@ -458,37 +532,53 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
 
   const handleStartNew = useCallback(async () => {
     elapsedRef.current = 0;
+    setInitialElapsed(0);
+    if (resultStorageKey) removeStorage(resultStorageKey);
+    if (timerStorageKey) removeStorage(timerStorageKey);
+    if (draftStorageKey) removeStorage(draftStorageKey);
     setRecoveredNotice(false);
     await runMutation((runId) => api.startPlacement(runId));
-  }, [runMutation]);
+  }, [draftStorageKey, resultStorageKey, runMutation, timerStorageKey]);
 
   const handleConfirmAction = useCallback(async () => {
     if (!session || !confirmKind) return;
     const currentKind = confirmKind;
 
     if (currentKind === "submit_rl") {
-      await runMutation((runId) =>
+      const prevDraft = draftStorageKey;
+      const next = await runMutation((runId) =>
         api.submitPlacementStep(session.session_id, { confirmed: true, answers }, runId),
       );
+      if (next && prevDraft) removeStorage(prevDraft);
     } else if (currentKind === "submit_writing") {
-      await runMutation((runId) =>
+      const prevDraft = draftStorageKey;
+      const next = await runMutation((runId) =>
         api.submitPlacementStep(session.session_id, { confirmed: true, essay_text: essayText }, runId),
       );
+      if (next && prevDraft) removeStorage(prevDraft);
     } else if (currentKind === "finish_speaking") {
-      await runMutation((runId) =>
+      const prevDraft = draftStorageKey;
+      const next = await runMutation((runId) =>
         api.submitPlacementStep(session.session_id, { confirmed: true, finish_speaking: true }, runId),
       );
+      if (next && prevDraft) removeStorage(prevDraft);
     } else if (currentKind === "skip") {
-      await runMutation((runId) => api.skipPlacementSkill(session.session_id, runId));
+      const prevDraft = draftStorageKey;
+      const next = await runMutation((runId) => api.skipPlacementSkill(session.session_id, runId));
+      if (next && prevDraft) removeStorage(prevDraft);
     } else if (currentKind === "cancel_restart") {
       const runId = createRunId();
       setBusy(true);
       setActiveRunId(runId);
       setErrorMessage(null);
+      if (draftStorageKey) removeStorage(draftStorageKey);
+      if (timerStorageKey) removeStorage(timerStorageKey);
+      if (resultStorageKey) removeStorage(resultStorageKey);
       try {
         const cancelled = await api.cancelPlacementSession(session.session_id, runId);
         setSession(cancelled);
         elapsedRef.current = 0;
+        setInitialElapsed(0);
         const nextRunId = createRunId();
         setActiveRunId(nextRunId);
         const fresh = await api.startPlacement(nextRunId);
@@ -503,11 +593,12 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
       }
     }
     setConfirmKind(null);
-  }, [answers, confirmKind, essayText, runMutation, session]);
+  }, [answers, confirmKind, draftStorageKey, essayText, resultStorageKey, runMutation, session, timerStorageKey]);
 
   const handleSendSpeakingAnswer = useCallback(async () => {
     if (!session || !speakingInput.trim()) return;
     const text = speakingInput;
+    const prevDraft = draftStorageKey;
     const next = await runMutation((runId) =>
       api.submitPlacementStep(
         session.session_id,
@@ -516,9 +607,10 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
       ),
     );
     if (next) {
+      if (prevDraft) removeStorage(prevDraft);
       setSpeakingInput("");
     }
-  }, [runMutation, session, speakingInput]);
+  }, [draftStorageKey, runMutation, session, speakingInput]);
 
   const rlData = useMemo(() => {
     if (
@@ -783,7 +875,7 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
         <TimerBar
           key={session.session_id}
           countUp
-          initialElapsedSeconds={elapsedRef.current}
+          initialElapsedSeconds={initialElapsed}
           onTick={handleTimerTick}
           label="Thời gian đã làm (tham khảo 30 – 40 phút)"
         />
@@ -1140,8 +1232,11 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
           {session.speaking_state.current_question && (
             <div className="space-y-3">
               <div className="rounded-lg border border-accent/30 bg-accent-soft p-4">
-                <div className="text-xs font-semibold uppercase tracking-wide text-accent">
-                  Câu hỏi hiện tại của Giám khảo
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="text-xs font-semibold uppercase tracking-wide text-accent">
+                    Câu hỏi hiện tại của Giám khảo
+                  </div>
+                  <SpeakTextButton text={session.speaking_state.current_question} />
                 </div>
                 <p className="mt-1 text-sm font-semibold leading-relaxed text-ink">
                   {session.speaking_state.current_question}
@@ -1149,16 +1244,23 @@ export function PlacementPage({ activeAccount, onNavigateTab }: PlacementPagePro
               </div>
 
               <div>
-                <div className="mb-1 flex items-center justify-between">
+                <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
                   <label
                     htmlFor="placement-speaking-input"
                     className="text-sm font-semibold text-ink"
                   >
                     Câu trả lời của bạn (tiếng Anh)
                   </label>
-                  <span className="font-mono text-xs text-muted tabular-nums">
-                    {speakingWordCount} từ
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <VoiceDictationButton
+                      value={speakingInput}
+                      onChange={setSpeakingInput}
+                      disabled={busy}
+                    />
+                    <span className="font-mono text-xs text-muted tabular-nums">
+                      {speakingWordCount} từ
+                    </span>
+                  </div>
                 </div>
                 <textarea
                   id="placement-speaking-input"

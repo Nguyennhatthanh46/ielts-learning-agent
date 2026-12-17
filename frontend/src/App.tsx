@@ -1,6 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, DemoAccount, PlanActivity, Skill, api, setCurrentDemoUser } from "./api";
-import { AssistantPanel, NavTab, PageErrorBoundary, TopBar } from "./components";
+import {
+  AssistantPanel,
+  NavTab,
+  PageErrorBoundary,
+  TopBar,
+  readStorage,
+  writeStorage,
+} from "./components";
 import { LandingPage } from "./LandingPage";
 import { PlacementPage } from "./PlacementPage";
 import { PlanProgressPage } from "./PlanProgressPage";
@@ -27,10 +34,23 @@ const ACTIVITY_TAB: Record<Skill, NavTab> = {
   speaking: "speaking",
 };
 
+const VALID_TABS: ReadonlySet<NavTab> = new Set([
+  "home",
+  "placement",
+  "rl",
+  "writing",
+  "speaking",
+  "plan",
+  "teacher",
+]);
+
 export function App() {
   const [accounts, setAccounts] = useState<DemoAccount[]>([]);
   const [activeAccount, setActiveAccount] = useState<DemoAccount | null>(null);
-  const [activeTab, setActiveTab] = useState<NavTab>("home");
+  const [activeTab, setActiveTab] = useState<NavTab>(() => {
+    const saved = readStorage("ila.activeTab") as NavTab | null;
+    return saved && VALID_TABS.has(saved) ? saved : "home";
+  });
   const [pendingReviewCount, setPendingReviewCount] = useState(0);
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -90,11 +110,7 @@ export function App() {
         const selected = await api.selectDemoAccount(userId);
         setCurrentDemoUser(selected.user_id);
         setActiveAccount(selected);
-        try {
-          window.localStorage.setItem("ila.demoUser", selected.user_id);
-        } catch {
-          /* storage disabled */
-        }
+        writeStorage("ila.demoUser", selected.user_id);
         setPlanActivity(null);
         setLegalDoc(null);
         if (selected.role === "teacher") {
@@ -119,12 +135,7 @@ export function App() {
         const list = await api.listDemoAccounts();
         if (!active || list.length === 0) return;
         setAccounts(list);
-        let saved: string | null = null;
-        try {
-          saved = window.localStorage.getItem("ila.demoUser");
-        } catch {
-          saved = null;
-        }
+        const saved = readStorage("ila.demoUser");
         const initial =
           list.find((acc) => acc.user_id === saved) ??
           list.find((acc) => acc.role === "learner") ??
@@ -133,6 +144,11 @@ export function App() {
         if (!active) return;
         setCurrentDemoUser(selected.user_id);
         setActiveAccount(selected);
+        if (selected.role === "teacher") {
+          setActiveTab("teacher");
+        } else {
+          setActiveTab((prev) => (prev === "teacher" ? "home" : prev));
+        }
         await refreshPendingQueue(selected);
       } catch (err) {
         if (!active) return;
@@ -148,6 +164,10 @@ export function App() {
       active = false;
     };
   }, [refreshPendingQueue]);
+
+  useEffect(() => {
+    writeStorage("ila.activeTab", activeTab);
+  }, [activeTab]);
 
   const linkedActivityId =
     planActivity && ACTIVITY_TAB[planActivity.skill] === activeTab ? planActivity.activity_id : null;

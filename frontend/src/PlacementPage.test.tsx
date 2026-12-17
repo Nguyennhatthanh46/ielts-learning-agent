@@ -8,6 +8,7 @@ import {
   PlacementSessionDTO,
   api,
 } from "./api";
+import { clearStorage } from "./components";
 import { PlacementPage } from "./PlacementPage";
 
 const LEARNER_ACCOUNT: DemoAccount = {
@@ -235,6 +236,7 @@ const COMPLETED_SESSION: PlacementSessionDTO = {
 
 afterEach(() => {
   cleanup();
+  clearStorage();
   vi.restoreAllMocks();
 });
 
@@ -403,6 +405,46 @@ describe("PlacementPage (T19a - UC-01)", () => {
 
       expect(await screen.findByText(/Khởi tạo phiên mới thất bại/i)).toBeInTheDocument();
       expect(screen.getByRole("button", { name: /Bắt đầu kiểm tra đầu vào/i })).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("persists unsent answers, elapsed timer, and completed PlacementResult across F5 reloads", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const getActiveSpy = vi.spyOn(api, "getActivePlacement").mockResolvedValue(READING_SESSION);
+
+      const first = render(<PlacementPage activeAccount={LEARNER_ACCOUNT} />);
+      expect(await screen.findByText("The Bellford Toy Library")).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole("radio", { name: "TRUE" }));
+      fireEvent.change(screen.getByLabelText(/Câu 2/i), { target: { value: "puzzle" } });
+      act(() => {
+        vi.advanceTimersByTime(3000);
+      });
+      expect(screen.getByTestId("timer-clock")).toHaveTextContent("00:03");
+
+      // Simulate F5 while still in the middle of the Reading cluster
+      first.unmount();
+
+      const second = render(<PlacementPage activeAccount={LEARNER_ACCOUNT} />);
+      expect(await screen.findByText("The Bellford Toy Library")).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "TRUE" })).toBeChecked();
+      expect(screen.getByLabelText(/Câu 2/i)).toHaveValue("puzzle");
+      expect(screen.getByTestId("timer-clock")).toHaveTextContent("00:03");
+
+      // Finish placement -> result is cached so F5 on the result screen still shows it
+      vi.spyOn(api, "submitPlacementStep").mockResolvedValueOnce(COMPLETED_SESSION);
+      fireEvent.click(screen.getByRole("button", { name: /Nộp cụm câu hỏi/i }));
+      fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: /Xác nhận nộp/i }));
+      expect(await screen.findByTestId("score-badge")).toHaveTextContent("Band 6.0");
+
+      second.unmount();
+      getActiveSpy.mockResolvedValueOnce(null);
+
+      render(<PlacementPage activeAccount={LEARNER_ACCOUNT} />);
+      expect(await screen.findByTestId("score-badge")).toHaveTextContent("Band 6.0");
     } finally {
       vi.useRealTimers();
     }
