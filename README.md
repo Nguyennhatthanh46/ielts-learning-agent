@@ -1,3 +1,12 @@
+---
+title: IELTS Learning Agent
+emoji: 🎓
+colorFrom: indigo
+colorTo: blue
+sdk: docker
+app_port: 7860
+---
+
 # IELTS Learning Agent (ILA)
 
 ILA là ứng dụng tự luyện IELTS Academic 4 kỹ năng cho đồ án môn SE373 (Agentic AI), phạm vi `P1`. Dự án kết hợp mô hình ngôn ngữ với lớp kiểm soát viết bằng code (theo hướng `Agent = Model + Harness`) và chạy trực tiếp trên máy cá nhân trong một tiến trình duy nhất, không cần Docker.
@@ -129,6 +138,19 @@ Khi khởi động, backend tự nạp sẵn các tài khoản mẫu từ `data/
 * **Nộp bài Writing xong không hiện điểm Band mà báo *"Đang chờ giáo viên thẩm định điểm"*:** Đây là cơ chế bảo vệ của `UC-10` khi điểm nhảy bất thường (`≥ 1.5` band so với lịch sử), nghi vấn trùng bài mẫu (`≥ 0.80`) hoặc Hội đồng không đồng thuận. Đổi tài khoản góc phải trên sang **Cô Hà (Giáo viên)** để duyệt/sửa điểm thì học viên sẽ thấy điểm.
 * **Nút *Tạm dừng* và chế độ Speaking (Micro + Văn bản):** Đồng hồ luyện tập chỉ mang tính tham khảo và lưu nháp (bấm *Tạm dừng* không khóa ô soạn thảo). Ở phần Speaking (`UC-03` và phỏng vấn đầu vào `UC-01`), bạn có thể bấm **Nói bằng Micro** để chuyển giọng nói thành chữ trực tiếp trên Chrome/Edge (hoặc gõ bàn phím) và bấm **Nghe câu hỏi** để nghe giọng giám khảo; điểm chấm dựa trên bản chép lời văn bản nên tiêu chí phát âm âm học vẫn gắn nhãn `Pronunciation = not_assessed`.
 * **Nơi lưu dữ liệu chạy:** Cơ sở dữ liệu SQLite cục bộ nằm tại `data/runtime/ila.db` (tự khởi tạo khi chạy backend). Xóa thư mục `data/runtime/` sẽ reset dữ liệu về trạng thái tài khoản mẫu ban đầu (nhớ chạy lại `python scripts/prepare_assets.py --index` sau khi xóa).
+
+## Triển khai miễn phí lên Hugging Face Spaces (Docker)
+
+Repo đã có sẵn `Dockerfile` đa tầng (tự build React SPA vào `frontend/dist` và phục vụ chung qua FastAPI ở cổng `7860`):
+
+1. Đăng nhập https://huggingface.co/new-space → đặt tên Space (ví dụ `ielts-learning-agent`), chọn **SDK: Docker** (*Blank*) và **Hardware: CPU basic (Free — 2 vCPU, 16 GB RAM)** → bấm **Create Space**.
+2. Vào tab **Settings → Variables and secrets** của Space → bấm **New secret**: thêm `GEMINI_API_KEY` (khuyên dùng khóa gói Free, không gắn thẻ trả sau). *(Nếu dùng Groq thì thêm secret `GROQ_API_KEY` và các variable `LLM_PROVIDER=groq`, `EMBEDDING_PROVIDER=hash`, `EMBEDDING_MODEL_ID=hash-ngram-v1`).*
+3. Đẩy mã nguồn từ máy lên Space (dùng Hugging Face Access Token quyền `Write` làm mật khẩu khi Git hỏi):
+   ```powershell
+   git remote add hf https://huggingface.co/spaces/<ten-tai-khoan-hf>/ielts-learning-agent
+   git push hf main
+   ```
+4. Đợi Space build khoảng 2–3 phút chuyển sang **Running** là có link web độc lập toàn màn hình `https://<ten-tai-khoan-hf>-ielts-learning-agent.hf.space` (hỗ trợ đầy đủ HTTPS, Micro `Web Speech API` và Audio Listening).
 
 ## Kiểm thử và đánh giá
 

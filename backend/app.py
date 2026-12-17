@@ -16,7 +16,9 @@ from contextlib import asynccontextmanager, contextmanager
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 import logging
+from pathlib import Path
 from typing import Any, get_args
+from urllib.parse import unquote
 from zoneinfo import ZoneInfo
 
 from fastapi import Depends, FastAPI, Header, Query, Request
@@ -28,7 +30,7 @@ from sqlalchemy import desc, select, update
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
-from backend.config import Settings, get_settings
+from backend.config import PROJECT_ROOT, Settings, get_settings
 from backend.db import (
     Attempt,
     ExecutionTrace,
@@ -331,6 +333,7 @@ def create_app(
     run_seed: bool = True,
     run_retention: bool = True,
     validate_bank_minimums: bool = True,
+    frontend_dist_dir: str | Path | None = None,
 ) -> FastAPI:
     """Create a configured FastAPI application with isolated lifespan resources."""
     cfg = settings or get_settings()
@@ -1282,6 +1285,24 @@ def create_app(
     ) -> dict[str, Any]:
         validated_run_id = _validate_client_run_id(c, actor, x_run_id)
         return c.assistant.chat(req.message, actor=actor, run_id=validated_run_id)
+
+    # Serve the built React SPA when frontend/dist exists (single-port container / HF Spaces).
+    resolved_dist = Path(
+        frontend_dist_dir if frontend_dist_dir is not None else PROJECT_ROOT / "frontend" / "dist"
+    ).resolve()
+    index_html = resolved_dist / "index.html"
+    if index_html.is_file():
+
+        @app.get("/{spa_path:path}", include_in_schema=False)
+        def serve_frontend_spa(spa_path: str) -> FileResponse:
+            if spa_path == "api" or spa_path.startswith("api/"):
+                raise SecurityError(404, "NOT_FOUND", "Không tìm thấy đường dẫn API.")
+            cleaned = unquote(spa_path).lstrip("/")
+            if cleaned:
+                candidate = (resolved_dist / cleaned).resolve()
+                if candidate.is_relative_to(resolved_dist) and candidate.is_file():
+                    return FileResponse(path=candidate)
+            return FileResponse(path=index_html)
 
     return app
 

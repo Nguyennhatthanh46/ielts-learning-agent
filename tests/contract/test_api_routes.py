@@ -817,3 +817,41 @@ def test_teacher_cannot_generate_uc04_items(tmp_path: Path) -> None:
             ).all()
             assert [row.reason for row in denied] == ["uc04_generate_learner_only"]
     assert llm.calls == []
+
+
+def test_serves_frontend_dist_spa_and_blocks_traversal_without_shadowing_api(tmp_path: Path) -> None:
+    """Single-port container deployment (HF Spaces): serve built SPA while preserving /api/* & path safety."""
+    dist_dir = tmp_path / "dist"
+    (dist_dir / "assets").mkdir(parents=True)
+    (dist_dir / "index.html").write_text("<!doctype html><title>ILA SPA</title>", encoding="utf-8")
+    (dist_dir / "assets" / "app.js").write_text("console.log('ila-bundle');", encoding="utf-8")
+    (tmp_path / "secret.txt").write_text("top-secret-outside-dist", encoding="utf-8")
+
+    app = create_app(
+        settings=_make_settings(tmp_path),
+        llm_client=FakeLLMClient(responses={}),
+        frontend_dist_dir=dist_dir,
+    )
+    with TestClient(app) as client:
+        r_root = client.get("/")
+        assert r_root.status_code == 200
+        assert "ILA SPA" in r_root.text
+
+        r_asset = client.get("/assets/app.js")
+        assert r_asset.status_code == 200
+        assert "ila-bundle" in r_asset.text
+
+        r_spa = client.get("/placement")
+        assert r_spa.status_code == 200
+        assert "ILA SPA" in r_spa.text
+
+        r_trav = client.get("/%2e%2e/secret.txt")
+        assert "top-secret-outside-dist" not in r_trav.text
+
+        r_health = client.get("/api/health")
+        assert r_health.status_code == 200
+        assert r_health.json()["status"] == "ok"
+
+        r_unknown_api = client.get("/api/nonexistent-endpoint")
+        assert r_unknown_api.status_code == 404
+        assert "ILA SPA" not in r_unknown_api.text
