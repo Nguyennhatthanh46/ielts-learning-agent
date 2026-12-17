@@ -91,7 +91,7 @@ EMBEDDING_PROVIDER=hash
 EMBEDDING_MODEL_ID=hash-ngram-v1
 TTS_PROVIDER=groq
 ```
-Groq không có API embeddings. Đặt `EMBEDDING_PROVIDER=hash` để chạy offline (chỉ bắt được sao chép gần nguyên văn), hoặc `EMBEDDING_PROVIDER=gemini` kèm `GEMINI_API_KEY` để so khớp ngữ nghĩa tốt hơn; khi đó giữ `EMBEDDING_MODEL_ID=gemini-embedding-2`. Nếu Groq từ chối định dạng JSON Schema, thêm `GROQ_RESPONSE_FORMAT=json_object`. Sửa điểm yếu và báo cáo lớp cần có embedding hoạt động.
+Groq không có API embeddings. Đặt `EMBEDDING_PROVIDER=hash` để chạy offline (chỉ bắt được sao chép gần nguyên văn), hoặc `EMBEDDING_PROVIDER=gemini` kèm `GEMINI_API_KEY` để so khớp ngữ nghĩa tốt hơn; khi đó giữ `EMBEDDING_MODEL_ID=gemini-embedding-2`. Nếu Groq từ chối định dạng JSON Schema, thêm `GROQ_RESPONSE_FORMAT=json_object`. Nếu bật `TTS_PROVIDER=groq` (`canopylabs/orpheus-v1-english`), lần đầu dùng bạn cần mở Groq Console Playground của model này để bấm chấp nhận điều khoản (*Accept Terms*). Sửa điểm yếu và báo cáo lớp cần có embedding hoạt động.
 
 Sau khi đổi `EMBEDDING_PROVIDER` hoặc `EMBEDDING_MODEL_ID`, chạy lại `python scripts/prepare_assets.py --index`.
 
@@ -101,8 +101,11 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1    # Linux/macOS: source .venv/bin/activate
 pip install -e .
 
-# Tải 120 Band Descriptors, sinh audio TTS còn thiếu, xây index .npz & placement profiles
-python scripts/prepare_assets.py --descriptors --audio --index --placement-profiles
+# Xây chỉ mục vector chống đạo văn & trùng đề (kho đề, 14 file .wav & 120 Band Descriptors đã có sẵn trong repo)
+python scripts/prepare_assets.py --index
+
+# (Tùy chọn) Chỉ chạy đủ 4 cờ nếu bạn tự xóa/sửa kho đề hoặc muốn tải lại PDF IELTS gốc:
+# python scripts/prepare_assets.py --descriptors --audio --index --placement-profiles
 ```
 
 ### Bước 3: Chạy ứng dụng
@@ -120,6 +123,12 @@ npm run dev
 Khi khởi động, backend tự nạp sẵn các tài khoản mẫu từ `data/seed/demo_seed.json`. Bạn có thể đổi vai trò trực tiếp trên thanh `TopBar`:
 * Học viên: `learner_a1`..`learner_a3` (`CLASS-A`), `learner_b1`..`learner_b3` (`CLASS-B`).
 * Giáo viên: `teacher_ha` (`CLASS-A`), `teacher_lan` (`CLASS-B`).
+
+### Lưu ý khi chạy Local & xử lý lỗi thường gặp
+* **Báo *"Dịch vụ AI tạm thời gián đoạn"* khi chấm Hội đồng (`UC-07`) hoặc sinh đề (`UC-04`):** Khóa Gemini Free vào giờ cao điểm có thể phản hồi quá ngưỡng mặc định `45s` hoặc gặp `503 High Demand`. Bạn thêm `LLM_TIMEOUT_SECONDS=90` vào `.env` rồi khởi động lại backend (hoặc chuyển sang cấu hình `LLM_PROVIDER=groq` ở Bước 1). Bài viết đã nộp vẫn được giữ nguyên để bấm *"Thử chấm lại"*, không cần gõ lại.
+* **Nộp bài Writing xong không hiện điểm Band mà báo *"Đang chờ giáo viên thẩm định điểm"*:** Đây là cơ chế bảo vệ của `UC-10` khi điểm nhảy bất thường (`≥ 1.5` band so với lịch sử), nghi vấn trùng bài mẫu (`≥ 0.80`) hoặc Hội đồng không đồng thuận. Đổi tài khoản góc phải trên sang **Cô Hà (Giáo viên)** để duyệt/sửa điểm thì học viên sẽ thấy điểm.
+* **Nút *Tạm dừng* và Speaking gõ văn bản:** Đồng hồ luyện tập chỉ mang tính tham khảo và lưu nháp (bấm *Tạm dừng* không khóa ô soạn thảo). Ở phạm vi `P1`, thi thử Speaking chạy qua văn bản nên tiêu chí phát âm được khóa cố định `Pronunciation = not_assessed`.
+* **Nơi lưu dữ liệu chạy:** Cơ sở dữ liệu SQLite cục bộ nằm tại `data/runtime/ila.db` (tự khởi tạo khi chạy backend). Xóa thư mục `data/runtime/` sẽ reset dữ liệu về trạng thái tài khoản mẫu ban đầu (nhớ chạy lại `python scripts/prepare_assets.py --index` sau khi xóa).
 
 ## Kiểm thử và đánh giá
 

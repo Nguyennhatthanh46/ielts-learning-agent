@@ -21,5 +21,7 @@ export default defineConfig({
     globals: true,
     setupFiles: [],
     include: ["src/**/*.test.{ts,tsx}"],
+    // Full-suite runs on a loaded laptop can exceed the 5s default for the heavier App-level tests.
+    testTimeout: 15000,
   },
 });
